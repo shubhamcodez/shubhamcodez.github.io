@@ -49,28 +49,20 @@ const CompaniesDropdown = () => {
       </button>
       {isOpen && (
         <div className="companies-dropdown-menu">
-          <div className="dropdown-content">
-            <div className="dropdown-column">
-              <h3 className="dropdown-heading">Companies</h3>
-              <ul className="dropdown-list">
-                {companies.map((company, index) => (
-                  <li key={index}>
-                    <a
-                      href={company.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="dropdown-link"
-                    >
-                      <span className="dropdown-link-name">{company.name}</span>
-                      {company.blurb && (
-                        <span className="dropdown-link-desc">{company.blurb}</span>
-                      )}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <ul className="dropdown-list">
+            {companies.map((company) => (
+              <li key={company.name}>
+                <a
+                  href={company.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dropdown-link"
+                >
+                  {company.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </li>

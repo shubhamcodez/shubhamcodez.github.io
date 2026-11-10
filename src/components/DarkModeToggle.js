@@ -16,9 +16,6 @@ const DarkModeToggle = () => {
       document.documentElement.removeAttribute('data-theme');
     }
 
-    const syncDark = () => setIsDarkMode(true);
-    window.addEventListener('meteor-theme-dark', syncDark);
-    return () => window.removeEventListener('meteor-theme-dark', syncDark);
   }, []);
 
   const toggleTheme = () => {

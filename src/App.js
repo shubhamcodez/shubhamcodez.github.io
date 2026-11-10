@@ -1,5 +1,5 @@
 import './App.css';
-import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, NavLink, useLocation } from 'react-router-dom';
 import Quant from './components/Quant';
 import Resume from './components/Resume';
 import Casual from './components/Casual';
@@ -13,16 +13,16 @@ import SEO from './components/SEO';
 import CompaniesDropdown from './components/CompaniesDropdown';
 import PaperDetail from './components/PaperDetail';
 import About, { JourneyChart } from './components/About';
-import MeteorStrike from './components/MeteorStrike';
 
 function AppContent() {
   const location = useLocation();
-  const isQuantPage = location.pathname.startsWith('/quant');
+  const path = location.pathname.replace(/\/+$/, '') || '/';
+  const isQuantPage = path.startsWith('/quant');
 
   // SEO configuration based on current route
   const getSEOConfig = () => {
     const baseUrl = "https://shubhamcodez.github.io";
-    const path = location.pathname;
+    const path = location.pathname.replace(/\/+$/, '') || '/';
 
     switch (path) {
       case '/':
@@ -134,8 +134,8 @@ function AppContent() {
       <DarkModeToggle />
       <div className="app-content">
         <div className="container">
-          {location.pathname !== '/blog' && location.pathname !== '/research' && (
-            <header className="text-center my-4">
+          {path !== '/blog' && path !== '/research' && (
+            <header className="text-center my-4 masthead">
               <h1>Shubham Singh</h1>
             </header>
           )}
@@ -143,8 +143,8 @@ function AppContent() {
           {!isQuantPage && (
             <nav className="container-fluid">
               <ul>
-                <li><Link to="/">Home</Link></li>
-                <li><Link to="/blog">Blog</Link></li>
+                <li><NavLink to="/" end>Home</NavLink></li>
+                <li><NavLink to="/blog">Blog</NavLink></li>
                 <CompaniesDropdown />
               </ul>
             </nav>
@@ -166,11 +166,9 @@ function AppContent() {
                     Email: shubham.singh (at) nyu (dot) edu
                   </p>
                 </article>
-                <MeteorStrike>
-                  <div className="profile-image-container">
-                    <img src="/1-gg-cropped.jpg" alt="Shubham Singh - AI Engineer and Quantitative Researcher" className="profile-image" />
-                  </div>
-                </MeteorStrike>
+                <div className="profile-image-container">
+                  <img src="/santacruz2.jpeg" alt="Shubham Singh - AI Engineer and Quantitative Researcher" className="profile-image" />
+                </div>
               </div>
 
               <JourneyChart />
