@@ -4,6 +4,21 @@ import { Link } from 'react-router-dom';
 const papersList = [
   {
     num: '01',
+    slug: 'cross-scale-recursive-architecture-search',
+    title: 'Cross-Scale Transfer of Recursive Architecture Search in Early Pretraining',
+    fullTitle: 'Cross-Scale Transfer of Recursive Architecture Search in Early Pretraining',
+    authors: 'Shubham Singh',
+    venue: 'Preprint',
+    year: '2026',
+    featured: false,
+    arxiv: null,
+    preprint: '202612.0079',
+    doi: '10.20944/preprints202612.0079.v1',
+    image: 'crossscale.png',
+    tags: 'Recursive Architecture Search · Scaling Transfer · LLM Pretraining',
+  },
+  {
+    num: '02',
     slug: 'alignment-quality-index',
     title: 'Alignment Quality Index (AQI): Intrinsic Alignment Diagnostic via Latent Geometry & Cluster Divergence',
     fullTitle: 'Alignment Quality Index (AQI): Beyond Refusals: AQI as an Intrinsic Alignment Diagnostic via Latent Geometry, Cluster Divergence, and Layer wise Pooled Representations',
@@ -16,7 +31,7 @@ const papersList = [
     tags: 'AI Alignment · Latent Geometry · Safety Auditing',
   },
   {
-    num: '02',
+    num: '03',
     slug: 'systems-engineering-llm',
     title: 'Systems Engineering of Large Language Models for Enterprise Applications',
     fullTitle: 'Systems Engineering of Large Language Models for Enterprise Applications',
@@ -25,11 +40,13 @@ const papersList = [
     year: '2025',
     featured: false,
     arxiv: null,
+    preprint: '202501.0715',
+    doi: '10.20944/preprints202501.0715.v1',
     image: 'syseng.png',
     tags: 'PEFT / LoRA · RAG · LLM Infrastructure',
   },
   {
-    num: '03',
+    num: '04',
     slug: 'kan-autoencoders',
     title: 'KAN-based Autoencoders for Conditional Asset Pricing Factor Models',
     fullTitle: 'KAN based Autoencoders for Factor Models',
@@ -42,7 +59,7 @@ const papersList = [
     tags: 'Kolmogorov-Arnold Networks · Asset Pricing · Factor Models',
   },
   {
-    num: '04',
+    num: '05',
     slug: 'bitcoin-risk-factors',
     title: 'An Empirical Study of Market Risk Factors for Bitcoin',
     fullTitle: 'An empirical study of market risk factors for Bitcoin',
@@ -55,7 +72,7 @@ const papersList = [
     tags: 'Factor Analysis · Systemic Risk · Digital Assets',
   },
   {
-    num: '05',
+    num: '06',
     slug: 'transformer-ethereum',
     title: 'Transformer-based Ethereum Price Forecasting via Cross-Currency Correlation & Sentiment',
     fullTitle: 'Transformer-based approach for ethereum price prediction using crosscurrency correlation and sentiment analysis',
@@ -68,7 +85,7 @@ const papersList = [
     tags: 'Transformers · Time Series · Sentiment Dynamics',
   },
   {
-    num: '06',
+    num: '07',
     slug: 'brainvoxgen',
     title: 'BrainVoxGen: 3D Brain Ultrasound-to-MRI Synthesis via Volumetric GANs',
     fullTitle: 'BrainVoxGen: Deep learning framework for synthesis of Ultrasound to MRI',
@@ -81,7 +98,7 @@ const papersList = [
     tags: '3D Medical Imaging · Generative Synthesis · Neuroimaging',
   },
   {
-    num: '07',
+    num: '08',
     slug: 'climate-resilient-agriculture',
     title: 'Identifying Climate-Resilient Agricultural Practices via Positive Deviance Analysis',
     fullTitle: 'Identifying Climate-resilient Agricultural Practices in India Through Positive Deviance Analysis of Soil Moisture, Temperature, and Precipitation Anomalies in Telangana',
@@ -109,10 +126,11 @@ const Research = ({ hideTitle = false, compact = false }) => {
         datePublished: p.year,
         publisher: {
           '@type': 'Organization',
-          name: p.arxiv ? 'arXiv' : p.venue,
+          name: p.arxiv ? 'arXiv' : p.preprint ? 'Preprints.org' : p.venue,
         },
       };
       if (p.arxiv) item.identifier = `arXiv:${p.arxiv}`;
+      else if (p.doi) item.identifier = `DOI:${p.doi}`;
       return item;
     });
 
@@ -142,7 +160,7 @@ const Research = ({ hideTitle = false, compact = false }) => {
       <section className="home-ledger-section" aria-label="Selected research">
         <div className="section-bar">
           <div className="section-bar-left">
-            <span className="section-index">05 · Research</span>
+            <span className="section-index">04 · Research</span>
             <h2 className="section-heading">Papers &amp; Preprints</h2>
           </div>
           <Link to="/research" className="section-all-link">
@@ -183,7 +201,7 @@ const Research = ({ hideTitle = false, compact = false }) => {
           <span className="page-kicker">Publications &amp; Working Papers</span>
           <h1>Research</h1>
           <p className="page-subtitle">
-            Work across LLM alignment, representation geometry, quantitative factor models, and medical imaging.
+            Work across recursive architecture search, LLM alignment, representation geometry, quantitative factor models, and medical imaging.
           </p>
         </header>
       )}
@@ -213,6 +231,16 @@ const Research = ({ hideTitle = false, compact = false }) => {
                     className="research-arxiv-pill"
                   >
                     arXiv:{paper.arxiv} ↗
+                  </a>
+                )}
+                {!paper.arxiv && paper.preprint && (
+                  <a
+                    href={`https://www.preprints.org/manuscript/${paper.preprint}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="research-arxiv-pill"
+                  >
+                    Preprints:{paper.preprint} ↗
                   </a>
                 )}
               </div>

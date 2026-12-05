@@ -51,6 +51,17 @@ const Resources = () => {
           <li><strong>"Portfolio Selection"</strong> - Markowitz Modern Portfolio Theory (1952)</li>
           <li><strong>"A Closed-Form Solution for Options with Stochastic Volatility"</strong> - Heston Model (1993)</li>
           <li><strong>"Time Series Analysis"</strong> - Hamilton (1994)</li>
+          <li>
+            <strong>"Performative Prediction"</strong> - Perdomo, Zrnic, Mendler-Dünner, and Hardt (2020) ·{' '}
+            <a
+              href="https://arxiv.org/abs/2002.06673"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-accent-link"
+            >
+              arXiv:2002.06673 ↗
+            </a>
+          </li>
         </ul>
       </section>
 

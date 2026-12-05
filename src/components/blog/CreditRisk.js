@@ -9,7 +9,7 @@ const CreditRisk = {
     <p>Structural models, reduced-form approaches, and machine learning for credit risk.</p>
     
     <h3>Introduction to Credit Risk</h3>
-    <p>Credit risk—the possibility that a borrower defaults on obligations—is fundamental to fixed income and banking. Quantitative models range from structural approaches based on firm value to reduced-form models treating default as an exogenous event.</p>
+    <p>Credit risk, the possibility that a borrower defaults on obligations, is fundamental to fixed income and banking. Quantitative models range from structural approaches based on firm value to reduced-form models treating default as an exogenous event.</p>
     
     <h3>Merton's Structural Model</h3>
     <p>Merton models default as occurring when firm value V<sub>t</sub> falls below debt D at maturity T. Under risk-neutral measure:</p>

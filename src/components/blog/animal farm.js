@@ -3,7 +3,7 @@ const AnimalFarmBlog = {
     title: "Animal Farm : Book Review",
     date: "2025-11-29",
     description:
-        "A clear, engaging walkthrough of George Orwell's Animal Farm plot—how an idealistic animal rebellion slowly turns into a new tyranny.",
+        "A clear, engaging walkthrough of George Orwell's Animal Farm plot, how an idealistic animal rebellion slowly turns into a new tyranny.",
     content: `
     <div class="blog-image-container">
       <img 
@@ -32,7 +32,7 @@ const AnimalFarmBlog = {
     </p>
 
     <p>
-      Shortly after Old Major dies, the animals—energized by his message—rise up against Mr. Jones,
+      Shortly after Old Major dies, the animals, energized by his message, rise up against Mr. Jones,
       drive him off the farm, and rename the place <strong>Animal Farm</strong>. For a brief moment, it feels like
       the beginning of a golden age.
     </p>
@@ -62,7 +62,7 @@ const AnimalFarmBlog = {
 
     <p>
       The turning point comes when the two pigs clash publicly over the windmill plan. In the middle of a heated
-      debate, Napoleon gives a signal, and a pack of fierce dogs—secretly raised and trained by him—chase Snowball
+      debate, Napoleon gives a signal, and a pack of fierce dogs, secretly raised and trained by him, chase Snowball
       off the farm. Snowball disappears, and Napoleon seizes complete control.
     </p>
 
@@ -74,7 +74,7 @@ const AnimalFarmBlog = {
     </p>
 
     <p>
-      Napoleon suddenly supports building the windmill—the very idea he once opposed—and claims it was his
+      Napoleon suddenly supports building the windmill, the very idea he once opposed, and claims it was his
       plan all along. Whenever things go wrong, Snowball, now a convenient scapegoat, is blamed for sabotage.
       The animals work harder than ever, often hungry and exhausted, but are told that life is better than it
       was under Mr. Jones.
@@ -98,7 +98,7 @@ const AnimalFarmBlog = {
 
     <p>
       The most heartbreaking example of this corruption is the fate of <strong>Boxer</strong>, the loyal and
-      hardworking cart-horse. Boxer’s mottos—“I will work harder” and “Napoleon is always right”—symbolize the
+      hardworking cart-horse. Boxer’s mottos, “I will work harder” and “Napoleon is always right”, symbolize the
       blind trust of ordinary workers. When he grows too old and weak to work, the pigs send him not to a
       promised retirement, but to the knacker to be slaughtered, in exchange for money to buy whisky.
     </p>

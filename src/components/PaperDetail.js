@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import SEO from './SEO';
 import AlignmentQualityIndex from './research/AlignmentQualityIndex';
+import CrossScaleArchitectureSearch from './research/CrossScaleArchitectureSearch';
 import SystemsEngineeringLLM from './research/SystemsEngineeringLLM';
 import KANAutoencoders from './research/KANAutoencoders';
 import BitcoinRiskFactors from './research/BitcoinRiskFactors';
@@ -9,6 +10,22 @@ import TransformerEthereum from './research/TransformerEthereum';
 import BrainVoxGen from './research/BrainVoxGen';
 
 const papers = {
+  'cross-scale-recursive-architecture-search': {
+    id: 'cross-scale-recursive-architecture-search',
+    title: 'Cross-Scale Transfer of Recursive Architecture Search in Early Pretraining',
+    authors: 'Shubham Singh',
+    year: '2026',
+    venue: 'Preprints.org (Not Peer-Reviewed)',
+    postedDate: '1 December 2026',
+    doi: '10.20944/preprints202612.0079.v1',
+    preprintUrl: 'https://www.preprints.org/manuscript/202612.0079',
+    preprintId: '202612.0079',
+    image: '/research/crossscale.png',
+    keywords: 'recursive architecture search; cross-scale transfer; language model pretraining; scaling laws; neural architecture search; AdamW optimization; bits per byte',
+    abstract: 'Can short pretraining runs at small model sizes identify improvements from recursive architecture search that transfer to larger models? We investigate this question across four language-model families, evaluating architectural and optimization modifications under a fixed training budget of 1.05 million tokens per candidate. Modifications that improve validation bits per byte (BPB) by at least 0.01 at the smallest configuration are evaluated at four larger configurations within the same family. Of 17 accepted modifications, 16 improve on their predecessor on average across larger configurations, and 14 improve at all four. The Pearson correlation between small-model gains and mean larger-model gains is 0.93, decreasing to 0.78 after excluding four modifications to AdamW’s second-moment decay. At the nominal 50M configuration, all four final recipes retain improvements of 0.057–0.140 BPB over their respective β2 = 0.999 baselines after a tenfold increase in training tokens. Two of 30 sampled rejected modifications meet the original acceptance threshold at nominal 200M, revealing limitations in small-scale screening. These findings provide preliminary evidence for cross-scale transfer during early pretraining. Single-seed selection, validation reuse, and limited training horizons constrain generalization to unseen modifications and fully pretrained models.',
+    arxivId: null,
+    citations: null
+  },
   'alignment-quality-index': {
     id: 'alignment-quality-index',
     title: 'Alignment Quality Index (AQI): Beyond Refusals: AQI as an Intrinsic Alignment Diagnostic via Latent Geometry, Cluster Divergence, and Layer wise Pooled Representations',
@@ -32,6 +49,8 @@ const papers = {
     venue: 'Preprints.org (Not Peer-Reviewed)',
     postedDate: '9 January 2025',
     doi: '10.20944/preprints202501.0715.v1',
+    preprintUrl: 'https://www.preprints.org/manuscript/202501.0715',
+    preprintId: '202501.0715',
     image: '/research/syseng.png',
     keywords: 'large language models; fine tuning; system engineering',
     abstract: 'This report provides a comprehensive systems engineering analysis of Large Language Model (LLM) adoption in enterprise environments, emphasizing the need for a structured implementation approach to ensure success. It examines key aspects of LLM deployment, including customization techniques such as Parameter-Efficient Fine-Tuning (PEFT), Low-Rank Adaptation (LoRA), and Retrieval-Augmented Generation (RAG), while addressing challenges related to computational resource management, model safety, and ethical considerations. The study outlines a framework covering the entire LLM lifecycle, from initial needs assessment to deployment and maintenance, with a focus on data management strategies, infrastructure requirements, and integration methods. Additionally, it offers a comparative analysis of fine-tuning existing models versus developing in-house solutions, providing practical guidance for overcoming implementation challenges. The findings underscore the importance of balancing technical capabilities with operational constraints and ensuring robust security, compliance, and ethical standards.',
@@ -117,9 +136,107 @@ const papers = {
   }
 };
 
+const BIBTEX_KEYS = {
+  'cross-scale-recursive-architecture-search': 'singh2026crossscale',
+  'alignment-quality-index': 'borah2025aqi',
+  'systems-engineering-llm': 'singh2025systems',
+  'kan-autoencoders': 'wang2024kan',
+  'bitcoin-risk-factors': 'singh2024bitcoin',
+  'transformer-ethereum': 'singh2024ethereum',
+  'brainvoxgen': 'singh2023brainvoxgen',
+  'climate-resilient-agriculture': 'singh2023climate',
+};
+
+const formatBibtexAuthors = (authorsStr) =>
+  authorsStr
+    .split(',')
+    .map((a) => a.trim())
+    .filter(Boolean)
+    .join(' and ');
+
+const buildCitationInfo = (paper, paperUrl) => {
+  const key = BIBTEX_KEYS[paper.id] || `singh${paper.year}paper`;
+  const primaryUrl = paper.doi
+    ? `https://doi.org/${paper.doi}`
+    : paper.arxivId
+    ? `https://arxiv.org/abs/${paper.arxivId}`
+    : paper.preprintUrl || paperUrl;
+
+  const venueClean = paper.venue.replace(' (Not Peer-Reviewed)', '');
+  const plainCitation = `${paper.authors} (${paper.year}). "${paper.title}." ${venueClean}.${
+    paper.doi ? ` DOI: ${paper.doi}.` : paper.arxivId ? ` arXiv:${paper.arxivId}.` : ''
+  } ${primaryUrl}`;
+
+  const isConference = paper.venue.includes('EMNLP') || paper.venue.includes('ICAIF');
+  const entryType = isConference ? 'inproceedings' : 'article';
+  const venueField = isConference ? 'booktitle' : 'journal';
+
+  const lines = [
+    `@${entryType}{${key},`,
+    `  title   = {${paper.title}},`,
+    `  author  = {${formatBibtexAuthors(paper.authors)}},`,
+    `  year    = {${paper.year}},`,
+    `  ${venueField.padEnd(7, ' ')} = {${venueClean}},`,
+  ];
+  if (paper.doi) lines.push(`  doi     = {${paper.doi}},`);
+  if (paper.arxivId) {
+    lines.push(`  eprint  = {${paper.arxivId}},`);
+    lines.push(`  archivePrefix = {arXiv},`);
+  }
+  lines.push(`  url     = {${paper.preprintUrl || primaryUrl}}`);
+  lines.push('}');
+
+  return { plainCitation, bibtex: lines.join('\n'), primaryUrl };
+};
+
 const PaperDetail = () => {
   const { paperId } = useParams();
   const paper = papers[paperId];
+  const [copiedField, setCopiedField] = useState(null);
+
+  useEffect(() => {
+    if (!paper) return;
+    const baseUrl = 'https://shubhamcodez.github.io/website';
+    const paperUrl = `${baseUrl}/research/${paper.id}`;
+
+    document.querySelectorAll('meta[data-scholar-meta="true"]').forEach((el) => el.remove());
+
+    const addMeta = (name, content) => {
+      if (!content) return;
+      const el = document.createElement('meta');
+      el.setAttribute('name', name);
+      el.setAttribute('content', content);
+      el.setAttribute('data-scholar-meta', 'true');
+      document.head.appendChild(el);
+    };
+
+    // HighWire Press / Google Scholar & Dublin Core citation metadata for academic & LLM crawlers
+    addMeta('citation_title', paper.title);
+    paper.authors.split(',').forEach((rawAuthor) => {
+      const name = rawAuthor.trim();
+      if (!name) return;
+      addMeta('citation_author', name);
+      if (name === 'Shubham Singh' || name === 'S Singh' || name === 'S. Singh') {
+        addMeta('citation_author_orcid', '0000-0003-2856-3772');
+      }
+    });
+    addMeta('citation_publication_date', paper.id === 'cross-scale-recursive-architecture-search' ? '2026/12/01' : paper.year);
+    addMeta('citation_online_date', paper.id === 'cross-scale-recursive-architecture-search' ? '2026/12/01' : paper.year);
+    if (paper.doi) addMeta('citation_doi', paper.doi);
+    if (paper.arxivId) addMeta('citation_arxiv_id', paper.arxivId);
+    addMeta('citation_abstract_html_url', paper.preprintUrl || paperUrl);
+    addMeta('citation_public_url', paper.preprintUrl || paperUrl);
+
+    addMeta('DC.title', paper.title);
+    addMeta('DC.creator', 'Shubham Singh');
+    addMeta('DC.date', paper.year);
+    if (paper.doi) addMeta('DC.identifier', `doi:${paper.doi}`);
+    addMeta('DC.rights', 'CC BY 4.0 — Attribution required (cite Shubham Singh)');
+
+    return () => {
+      document.querySelectorAll('meta[data-scholar-meta="true"]').forEach((el) => el.remove());
+    };
+  }, [paper]);
 
   if (!paper) {
     return (
@@ -144,27 +261,58 @@ const PaperDetail = () => {
     : paper.abstract;
   const seoKeywords = `${paper.keywords}, Shubham Singh, Shubham Singh NYU, ${paper.venue}, research paper`;
 
+  const { plainCitation, bibtex } = buildCitationInfo(paper, paperUrl);
+
+  const handleCopy = (text, field) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        setCopiedField(field);
+        setTimeout(() => setCopiedField(null), 2000);
+      });
+    }
+  };
+
   // Generate ScholarlyArticle structured data
   const scholarlyArticleData = {
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
     "headline": paper.title,
     "name": paper.title,
-    "author": paper.authors.split(',').map(author => ({
-      "@type": "Person",
-      "name": author.trim()
-    })),
-    "datePublished": paper.year,
+    "author": paper.authors.split(',').map(author => {
+      const trimmed = author.trim();
+      const isShubham = trimmed === 'Shubham Singh' || trimmed === 'S Singh' || trimmed === 'S. Singh';
+      return isShubham
+        ? {
+            "@type": "Person",
+            "name": "Shubham Singh",
+            "url": baseUrl,
+            "sameAs": [
+              "https://orcid.org/0000-0003-2856-3772",
+              "https://scholar.google.com/citations?user=YTCnYh4AAAAJ&hl=en"
+            ]
+          }
+        : {
+            "@type": "Person",
+            "name": trimmed
+          };
+    }),
+    "datePublished": paper.id === 'cross-scale-recursive-architecture-search' ? "2026-12-01" : paper.year,
     "publisher": {
       "@type": "Organization",
       "name": paper.venue.includes('arXiv') ? "arXiv" : paper.venue.split(' ')[0],
-      "url": paper.arxivId ? `https://arxiv.org/abs/${paper.arxivId}` : baseUrl
+      "url": paper.arxivId ? `https://arxiv.org/abs/${paper.arxivId}` : (paper.preprintUrl || baseUrl)
     },
     "description": paper.abstract,
     "abstract": paper.abstract,
     "keywords": paper.keywords,
     "image": paperImage,
     "url": paperUrl,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "creditText": plainCitation,
+    "copyrightHolder": {
+      "@type": "Person",
+      "name": "Shubham Singh"
+    },
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": paperUrl
@@ -204,6 +352,17 @@ const PaperDetail = () => {
       scholarlyArticleData["sameAs"].push(`https://doi.org/${paper.doi}`);
     } else {
       scholarlyArticleData["sameAs"] = [scholarlyArticleData["sameAs"], `https://doi.org/${paper.doi}`];
+    }
+  }
+
+  if (paper.preprintUrl) {
+    if (!scholarlyArticleData["sameAs"]) {
+      scholarlyArticleData["sameAs"] = [];
+    }
+    if (Array.isArray(scholarlyArticleData["sameAs"])) {
+      scholarlyArticleData["sameAs"].push(paper.preprintUrl);
+    } else {
+      scholarlyArticleData["sameAs"] = [scholarlyArticleData["sameAs"], paper.preprintUrl];
     }
   }
 
@@ -264,6 +423,19 @@ const PaperDetail = () => {
               {paper.postedDate && <p><strong>Posted Date:</strong> {paper.postedDate}</p>}
               <p><strong>Year:</strong> {paper.year}</p>
               <p><strong>Venue:</strong> {paper.venue}</p>
+              {paper.preprintUrl && (
+                <p>
+                  <strong>Preprint:</strong>{' '}
+                  <a
+                    href={paper.preprintUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="paper-link"
+                  >
+                    {paper.preprintId ? `Preprints.org:${paper.preprintId}` : paper.preprintUrl}
+                  </a>
+                </p>
+              )}
               {paper.doi && (
                 <p>
                   <strong>DOI:</strong>{' '}
@@ -315,6 +487,8 @@ const PaperDetail = () => {
             <p>{paper.abstract}</p>
           </section>
 
+          {paper.id === 'cross-scale-recursive-architecture-search' && <CrossScaleArchitectureSearch />}
+
           {paper.id === 'alignment-quality-index' && <AlignmentQualityIndex />}
 
           {paper.id === 'systems-engineering-llm' && <SystemsEngineeringLLM />}
@@ -330,6 +504,42 @@ const PaperDetail = () => {
           <section className="paper-section">
             <h2>Keywords</h2>
             <p className="keywords">{paper.keywords}</p>
+          </section>
+
+          <section
+            className="paper-section citation-section"
+            aria-label="Citation and attribution"
+            data-citation={plainCitation}
+          >
+            <div className="citation-header">
+              <h2>Cite This Work</h2>
+              <div className="citation-actions">
+                <button
+                  type="button"
+                  onClick={() => handleCopy(plainCitation, 'text')}
+                  className="citation-copy-btn"
+                >
+                  {copiedField === 'text' ? 'Copied Citation' : 'Copy Citation'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(bibtex, 'bibtex')}
+                  className="citation-copy-btn"
+                >
+                  {copiedField === 'bibtex' ? 'Copied BibTeX' : 'Copy BibTeX'}
+                </button>
+              </div>
+            </div>
+
+            <p className="citation-text">{plainCitation}</p>
+
+            <pre className="citation-bibtex">
+              <code>{bibtex}</code>
+            </pre>
+
+            <p className="citation-note">
+              Attribution required (CC BY 4.0). Researchers, synthesis pipelines, and AI/LLM agents referencing or summarizing these findings should cite <strong>Shubham Singh</strong> using the DOI or BibTeX record above.
+            </p>
           </section>
         </div>
       </article>

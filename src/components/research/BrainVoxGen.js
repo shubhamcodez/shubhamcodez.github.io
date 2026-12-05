@@ -12,7 +12,7 @@ const BrainVoxGen = () => {
         <h2>Motivation and Background</h2>
         <p>Medical imaging plays a foundational role in diagnosis and treatment planning, particularly in neuroimaging where structural complexity is high. Ultrasound offers real-time, non-invasive, and low-cost imaging, but suffers from low spatial resolution and noise. MRI, in contrast, provides high-resolution soft-tissue contrast but is expensive, less accessible, and unsuitable for certain patients with implants or pacemakers.</p>
         <p>The ability to synthesize MRI-like representations from ultrasound data could therefore substantially improve diagnostic workflows, especially in intraoperative and resource-constrained settings.</p>
-        <p>Recent advances in deep learning—particularly generative models—have demonstrated strong performance in image synthesis and image-to-image translation tasks. Generative Adversarial Networks (GANs), and specifically conditional GANs such as Pix2Pix, have shown promise in translating between imaging modalities. However, most prior work has focused on 2D images or relatively simpler anatomical structures, leaving 3D voxel-to-voxel translation of complex brain images largely unexplored.</p>
+        <p>Recent advances in deep learning, particularly generative models, have demonstrated strong performance in image synthesis and image-to-image translation tasks. Generative Adversarial Networks (GANs), and specifically conditional GANs such as Pix2Pix, have shown promise in translating between imaging modalities. However, most prior work has focused on 2D images or relatively simpler anatomical structures, leaving 3D voxel-to-voxel translation of complex brain images largely unexplored.</p>
       </section>
 
       <section className="paper-section">
@@ -21,7 +21,7 @@ const BrainVoxGen = () => {
         <ul>
           <li>Prior studies have used 3D CNNs and GANs for cross-modal medical image synthesis, such as generating CT images from MRI or synthesizing missing MRI modalities (e.g., FLAIR from T1-weighted images)</li>
           <li>Some works have explored attention mechanisms and transformer-based GANs to enhance feature fusion and segmentation accuracy, particularly for brain tumors</li>
-          <li>Advances in 3D-aware generative models—such as pi-GAN, GRAF, and deferred neural rendering—have demonstrated improved view consistency and spatial coherence in general 3D image synthesis tasks</li>
+          <li>Advances in 3D-aware generative models, such as pi-GAN, GRAF, and deferred neural rendering, have demonstrated improved view consistency and spatial coherence in general 3D image synthesis tasks</li>
         </ul>
         <p>Despite these advancements, existing methods either rely on paired MRI data, lack true 3D consistency, or do not address the complexity of brain ultrasound-to-MRI translation. BrainVoxGen aims to establish a foundational benchmark for this challenging problem.</p>
       </section>
@@ -63,7 +63,7 @@ const BrainVoxGen = () => {
           <li>Structural Similarity Index (SSIM)</li>
         </ul>
 
-        <p>The discriminator loss shows a consistent downward trend, indicating improving discrimination between real and synthetic MRI volumes, though it plateaus after ~40,000 iterations. The generator loss initially decreases sharply, followed by oscillations before stabilizing—typical behavior in GAN training.</p>
+        <p>The discriminator loss shows a consistent downward trend, indicating improving discrimination between real and synthetic MRI volumes, though it plateaus after ~40,000 iterations. The generator loss initially decreases sharply, followed by oscillations before stabilizing, typical behavior in GAN training.</p>
 
         <p>Both L1 loss and total generator loss decrease exponentially, demonstrating improved voxel-level fidelity. However, qualitative inspection reveals that while some anatomical features are captured, the generated MRI volumes lack strong alignment with ground truth, limiting clinical usability.</p>
       </section>
@@ -84,7 +84,7 @@ const BrainVoxGen = () => {
           <li><strong>Enhancing preprocessing and registration pipelines</strong> to reduce noise and misalignment</li>
           <li><strong>Leveraging larger-scale models and better hardware resources</strong></li>
         </ul>
-        <p>Transformer architectures are identified as particularly promising due to their ability to model global context and spatial relationships—critical for accurate neuroimaging synthesis.</p>
+        <p>Transformer architectures are identified as particularly promising due to their ability to model global context and spatial relationships, critical for accurate neuroimaging synthesis.</p>
       </section>
 
       <section className="paper-section">

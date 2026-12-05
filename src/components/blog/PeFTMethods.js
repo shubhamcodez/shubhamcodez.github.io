@@ -16,7 +16,7 @@ const PeFTMethods = {
     <h3>LoRA: Low-Rank Adaptation</h3>
     <p>LoRA (Low-Rank Adaptation) is the most widely adopted PeFT method. Instead of updating all model weights, LoRA introduces trainable low-rank matrices that approximate weight updates. For a weight matrix W, LoRA learns matrices A and B such that the update ΔW ≈ BA, where B and A have much smaller dimensions.</p>
     
-    <p>In practice, you freeze the original model weights and only train the LoRA adapters. During inference, you compute W' = W + BA and use W' for forward passes. The rank parameter controls the adapter's capacity—higher ranks capture more complex adaptations but require more parameters.</p>
+    <p>In practice, you freeze the original model weights and only train the LoRA adapters. During inference, you compute W' = W + BA and use W' for forward passes. The rank parameter controls the adapter's capacity, higher ranks capture more complex adaptations but require more parameters.</p>
     
     <p>Choosing the right rank is crucial. Start with rank 8 or 16 for most tasks. For complex domain adaptations, try rank 32 or 64. Too low a rank underfits; too high wastes parameters. The optimal rank depends on your task complexity and dataset size.</p>
     
@@ -35,7 +35,7 @@ const PeFTMethods = {
     <p>Implement QLoRA using libraries like bitsandbytes, which handle quantization automatically. Ensure your training framework supports gradient checkpointing, as QLoRA training still requires significant memory for activations.</p>
     
     <h3>Other PeFT Methods</h3>
-    <p>Prefix Tuning prepends trainable tokens to input sequences, allowing the model to learn task-specific prefixes. This works well for few-shot learning and task adaptation. The advantage is simplicity—no weight modifications—but it reduces available context length.</p>
+    <p>Prefix Tuning prepends trainable tokens to input sequences, allowing the model to learn task-specific prefixes. This works well for few-shot learning and task adaptation. The advantage is simplicity, no weight modifications, but it reduces available context length.</p>
     
     <p>P-Tuning v2 improves on prefix tuning by applying trainable parameters to multiple layers, not just the input. This provides more capacity while maintaining the simplicity of prompt-based adaptation. It's particularly effective for instruction following and task-specific fine-tuning.</p>
     
@@ -44,7 +44,7 @@ const PeFTMethods = {
     <h3>Training Considerations</h3>
     <p>Learning rates for PeFT methods are typically higher than full fine-tuning. Start with learning rates around 1e-4 to 1e-3 for LoRA. Since you're training fewer parameters, you can afford higher learning rates without destabilizing training.</p>
     
-    <p>Use a learning rate scheduler. Cosine annealing or linear decay work well. Since PeFT converges faster than full fine-tuning, you may need fewer training steps. Monitor validation loss closely—PeFT can overfit quickly due to the smaller parameter space.</p>
+    <p>Use a learning rate scheduler. Cosine annealing or linear decay work well. Since PeFT converges faster than full fine-tuning, you may need fewer training steps. Monitor validation loss closely, PeFT can overfit quickly due to the smaller parameter space.</p>
     
     <p>Gradient accumulation helps when batch sizes are limited by memory. Since PeFT requires less memory per sample, you can use larger effective batch sizes through accumulation, which often improves training stability.</p>
     
@@ -65,7 +65,7 @@ const PeFTMethods = {
     <h3>Production Deployment</h3>
     <p>Deploying PeFT models is straightforward: load the base model once, then load adapter weights as needed. This enables dynamic model switching without full model reloads. For multi-tenant systems, load tenant-specific adapters on demand.</p>
     
-    <p>Adapter weights are small—typically megabytes rather than gigabytes. This enables fast loading and easy distribution. Consider caching frequently used adapters in memory to minimize latency.</p>
+    <p>Adapter weights are small, typically megabytes rather than gigabytes. This enables fast loading and easy distribution. Consider caching frequently used adapters in memory to minimize latency.</p>
     
     <p>Version your adapters carefully. Track which adapter version works best for which use cases. Implement A/B testing to compare adapter performance, and maintain rollback capabilities if new adapters degrade performance.</p>
     
@@ -86,7 +86,7 @@ const PeFTMethods = {
     <h3>Common Pitfalls</h3>
     <p>Avoid applying LoRA to too many layers unnecessarily. More trainable parameters don't always mean better performance. Start minimal and add capacity only if needed.</p>
     
-    <p>Don't ignore the base model choice. PeFT adapts models but can't overcome fundamental limitations. Choose a base model appropriate for your task—a code model for code tasks, a general model for diverse applications.</p>
+    <p>Don't ignore the base model choice. PeFT adapts models but can't overcome fundamental limitations. Choose a base model appropriate for your task, a code model for code tasks, a general model for diverse applications.</p>
     
     <p>Watch for catastrophic forgetting. While PeFT is designed to preserve base model capabilities, aggressive fine-tuning can still degrade performance on tasks the base model handled well. Monitor base task performance during fine-tuning.</p>
     

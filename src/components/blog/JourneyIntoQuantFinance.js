@@ -9,9 +9,9 @@ const JourneyIntoQuantFinance = {
     <p>How I discovered my passion for quantitative finance and the steps I took to enter this field.</p>
     
     <h3>The Intersection of Mathematics and Markets</h3>
-    <p>Quantitative finance represents one of the most intellectually stimulating fields where advanced mathematics, statistics, and computer science converge to solve real-world financial problems. My journey began with a fascination for how mathematical models could predict and explain market behavior—a curiosity that has evolved into a career dedicated to building robust trading systems.</p>
+    <p>Quantitative finance represents one of the most intellectually stimulating fields where advanced mathematics, statistics, and computer science converge to solve real-world financial problems. My journey began with a fascination for how mathematical models could predict and explain market behavior, a curiosity that has evolved into a career dedicated to building robust trading systems.</p>
     
-    <p>The field demands a unique combination of skills: strong mathematical foundations in stochastic calculus and probability theory, programming proficiency in Python and C++, and an intuitive understanding of market microstructure. What makes quantitative finance particularly compelling is its constant evolution—new techniques from machine learning, reinforcement learning, and even quantum computing are continuously reshaping how we approach trading and risk management.</p>
+    <p>The field demands a unique combination of skills: strong mathematical foundations in stochastic calculus and probability theory, programming proficiency in Python and C++, and an intuitive understanding of market microstructure. What makes quantitative finance particularly compelling is its constant evolution, new techniques from machine learning, reinforcement learning, and even quantum computing are continuously reshaping how we approach trading and risk management.</p>
     
     <h3>Mathematical Foundations: Stochastic Calculus and Itô's Lemma</h3>
     <p>At the heart of quantitative finance lies stochastic calculus, particularly Itô's lemma, which allows us to work with stochastic differential equations. For a stochastic process X<sub>t</sub> following:</p>
@@ -70,7 +70,7 @@ const JourneyIntoQuantFinance = {
     <p>where U<sub>μ</sub> and U<sub>Σ</sub> represent uncertainty sets for expected returns and covariance matrices, respectively.</p>
     
     <h3>Looking Forward: The ML Revolution</h3>
-    <p>As AI and machine learning continue to advance, quantitative finance is experiencing a paradigm shift. Traditional factor models are being augmented—and in some cases replaced—by deep learning architectures that can capture non-linear relationships and regime changes more effectively.</p>
+    <p>As AI and machine learning continue to advance, quantitative finance is experiencing a paradigm shift. Traditional factor models are being augmented, and in some cases replaced, by deep learning architectures that can capture non-linear relationships and regime changes more effectively.</p>
     
     <p>Neural networks can approximate complex functions f: ℝ<sup>n</sup> → ℝ<sup>m</sup> through compositions of non-linear transformations:</p>
     
@@ -80,7 +80,7 @@ const JourneyIntoQuantFinance = {
     
     <p>where σ is a non-linear activation function (e.g., ReLU, tanh), W<sub>i</sub> are weight matrices, and b<sub>i</sub> are bias vectors. These architectures can learn complex mappings from market features to returns or risk measures that linear models cannot capture.</p>
     
-    <p>The future belongs to those who can seamlessly integrate these cutting-edge techniques while maintaining the discipline and rigor that quantitative finance demands. The mathematical foundations remain essential—they provide the framework for understanding what these models are learning and when they might fail.</p>
+    <p>The future belongs to those who can seamlessly integrate these cutting-edge techniques while maintaining the discipline and rigor that quantitative finance demands. The mathematical foundations remain essential, they provide the framework for understanding what these models are learning and when they might fail.</p>
   `
 };
 

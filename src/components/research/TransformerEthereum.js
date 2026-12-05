@@ -81,7 +81,7 @@ const TransformerEthereum = () => {
 
       <section className="paper-section">
         <h2>Takeaway</h2>
-        <p>This paper is an exploratory study showing that transformer architectures have promise for cryptocurrency price forecasting when combining multiple features — but data limitations and the weak predictive signal in sentiment/correlation make the task challenging. The research demonstrates that while transformers can effectively model temporal patterns in cryptocurrency prices, the addition of sentiment and cross-currency features requires more extensive datasets to realize their full predictive potential.</p>
+        <p>This paper is an exploratory study showing that transformer architectures have promise for cryptocurrency price forecasting when combining multiple features, but data limitations and the weak predictive signal in sentiment/correlation make the task challenging. The research demonstrates that while transformers can effectively model temporal patterns in cryptocurrency prices, the addition of sentiment and cross-currency features requires more extensive datasets to realize their full predictive potential.</p>
       </section>
     </>
   );

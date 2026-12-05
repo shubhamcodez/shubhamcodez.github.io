@@ -18,7 +18,7 @@
   },
   "scripts": {
     "predeploy": "npm run build",
-    "postbuild": "node -e \"require('fs').copyFileSync('build/index.html', 'build/404.html')\"",
+    "postbuild": "node scripts/postbuild-seo.js",
     "deploy": "gh-pages -d build",
     "start": "react-scripts start",
     "dev": "react-scripts start",

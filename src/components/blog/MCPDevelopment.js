@@ -14,7 +14,7 @@ const MCPDevelopment = {
     <p>At its core, MCP separates concerns: context management, tool definitions, resource access, and prompt construction. This separation enables modular development where different components can be developed, tested, and deployed independently. Teams can work on different parts of the system without tight coupling.</p>
     
     <h3>Context Management Architecture</h3>
-    <p>Effective context management is the foundation of reliable AI applications. MCP encourages explicit context boundaries—defining what information is available to the model at each stage of processing. This prevents context pollution where irrelevant information degrades performance.</p>
+    <p>Effective context management is the foundation of reliable AI applications. MCP encourages explicit context boundaries, defining what information is available to the model at each stage of processing. This prevents context pollution where irrelevant information degrades performance.</p>
     
     <p>Implement context windows as first-class objects. Each context window should have a clear purpose: user query context, retrieved document context, conversation history, or system instructions. Maintain separate context pools and combine them only when necessary for the specific task.</p>
     
@@ -28,7 +28,7 @@ const MCPDevelopment = {
     <p>Implement tool versioning from the start. As your application evolves, tools will change. Versioning enables gradual migration and maintains backward compatibility. Use semantic versioning and document breaking changes clearly.</p>
     
     <h3>Resource Management</h3>
-    <p>Resources in MCP represent external data sources—databases, APIs, file systems, or other services. Define resource schemas that describe how to access and interpret resources. This abstraction allows swapping implementations without changing application code.</p>
+    <p>Resources in MCP represent external data sources, databases, APIs, file systems, or other services. Define resource schemas that describe how to access and interpret resources. This abstraction allows swapping implementations without changing application code.</p>
     
     <p>Implement resource caching strategically. Some resources change frequently and shouldn't be cached; others are expensive to fetch and benefit from caching. Use MCP's resource metadata to make caching decisions automatically based on resource characteristics.</p>
     

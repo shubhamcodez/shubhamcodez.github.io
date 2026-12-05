@@ -34,7 +34,7 @@ const CubistHackathon = {
       <li>Edge weights incorporate time, cost, and time-of-day factors</li>
     </ul>
 
-    <p>Using graph algorithms—specifically adaptations of Dijkstra's algorithm and A* search—the application could find optimal paths that balanced multiple objectives. The system considered real-time subway timing data, optimal transfer points, and time-of-day variations in service frequency.</p>
+    <p>Using graph algorithms, specifically adaptations of Dijkstra's algorithm and A* search, the application could find optimal paths that balanced multiple objectives. The system considered real-time subway timing data, optimal transfer points, and time-of-day variations in service frequency.</p>
 
     <h3>Technical Implementation</h3>
     <p>The application processed subway schedule data and constructed a dynamic graph representation. The routing algorithm accounted for:</p>

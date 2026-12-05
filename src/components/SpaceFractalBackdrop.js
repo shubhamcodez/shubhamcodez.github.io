@@ -7,7 +7,348 @@ export const FRACTAL_MODES = [
   { id: 'harmonic', label: 'Harmonic' },
 ];
 
-// Generate a recursive Apollonian Gasket via Complex Descartes' Circle Theorem
+const VERT_SRC = `
+attribute vec2 a_pos;
+void main() {
+  gl_Position = vec4(a_pos, 0.0, 1.0);
+}
+`;
+
+// ============================================================================
+// High-Precision Retina GLSL Astrophysical Sky Shader
+// - Pixel-exact 1px Airy pinpoint stars & diffraction spikes (zero bokeh blur)
+// - Viewport-invariant [0..1] landmark anchors with isotropic aspect scaling
+// - Embedded radiative-transfer recreations of M31 (Andromeda), M104 (Sombrero),
+//   M51 (Whirlpool + NGC 5195), NGC 7293 (Helix), and Carina/Orion Nebulae
+// ============================================================================
+const FRAG_SRC = `
+precision highp float;
+
+uniform vec2 u_res;
+uniform float u_dpr;
+uniform float u_time;
+uniform vec2 u_mouse;
+uniform float u_scroll;
+
+vec2 hash2(vec2 p) {
+  p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+  return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
+}
+
+float hash21(vec2 p) {
+  p = fract(p * vec2(234.34, 435.345));
+  p += dot(p, p + 34.23);
+  return fract(p.x * p.y);
+}
+
+float gnoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  return mix(
+    mix(dot(hash2(i + vec2(0.0, 0.0)), f - vec2(0.0, 0.0)),
+        dot(hash2(i + vec2(1.0, 0.0)), f - vec2(1.0, 0.0)), u.x),
+    mix(dot(hash2(i + vec2(0.0, 1.0)), f - vec2(0.0, 1.0)),
+        dot(hash2(i + vec2(1.0, 1.0)), f - vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}
+
+const mat2 mRot = mat2(0.80, -0.60, 0.60, 0.80);
+
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  for (int i = 0; i < 6; i++) {
+    v += a * (0.5 + 0.5 * gnoise(p));
+    p = mRot * p * 2.04 + vec2(1.7, 9.2);
+    a *= 0.5;
+  }
+  return v;
+}
+
+float ridged(vec2 p) {
+  float sum = 0.0;
+  float amp = 0.52;
+  float prev = 1.0;
+  for (int i = 0; i < 6; i++) {
+    float n = 1.0 - abs(gnoise(p));
+    n = n * n;
+    sum += n * amp * prev;
+    prev = clamp(n * 1.45, 0.2, 1.0);
+    p = mRot * p * 2.09 + vec2(3.1, 4.7);
+    amp *= 0.52;
+  }
+  return sum;
+}
+
+vec3 aces(vec3 x) {
+  const float a = 2.51;
+  const float b = 0.03;
+  const float c = 2.43;
+  const float d = 0.59;
+  const float e = 0.14;
+  return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+}
+
+// Pixel-exact pinpoint stars (dPx is true CSS pixels, never bloated!)
+vec3 pixelStarField(vec2 cssPx, float cellPx, float seed, float time, bool spikes) {
+  vec2 id = floor(cssPx / cellPx);
+  vec2 gv = mod(cssPx, cellPx) - 0.5 * cellPx;
+  vec3 acc = vec3(0.0);
+
+  for (int y = -1; y <= 1; y++) {
+    for (int x = -1; x <= 1; x++) {
+      vec2 offs = vec2(float(x), float(y));
+      vec2 cid = id + offs + seed;
+      float n = hash21(cid);
+      if (n < 0.55) continue;
+
+      vec2 jitter = (vec2(hash21(cid + 1.3), hash21(cid + 7.1)) - 0.5) * (cellPx * 0.82);
+      vec2 dPx = gv - offs * cellPx - jitter;
+      float r2 = dot(dPx, dPx);
+
+      float mag = pow(fract(n * 19.37), 4.2);
+      float twinkle = 0.82 + 0.18 * sin(time * (1.1 + fract(n * 7.3) * 2.4) + n * 50.0);
+
+      // Sub-pixel Airy pinpoint core (~0.9px radius) + tight 2.5px micro-glow
+      float core = exp(-r2 * 0.72);
+      float halo = exp(-sqrt(r2) * 0.62) * 0.16 * mag;
+      float lum = (core * (0.14 + mag * 1.35) + halo) * twinkle;
+
+      // Crisp 1px telescope diffraction needles on bright stars only
+      if (spikes && mag > 0.62) {
+        float strength = (mag - 0.62) * 1.45;
+        float spX = exp(-abs(dPx.y) * 1.35) * exp(-abs(dPx.x) * 0.11);
+        float spY = exp(-abs(dPx.x) * 1.35) * exp(-abs(dPx.y) * 0.11);
+        lum += (spX + spY) * strength;
+      }
+
+      float temp = fract(n * 113.1);
+      vec3 sCol = mix(vec3(1.0, 0.83, 0.62), vec3(0.72, 0.86, 1.0), smoothstep(0.18, 0.85, temp));
+      sCol = mix(sCol, vec3(1.0), 0.35);
+      acc += sCol * lum;
+    }
+  }
+  return acc;
+}
+
+// Isotropic landmark coordinates around [0..1] screen anchor (y=1 top, y=0 bottom)
+vec2 landmarkDelta(vec2 scr, vec2 anchor, float minRes) {
+  return (scr - anchor) * u_res / minRes;
+}
+
+// 1. Andromeda Galaxy (M31 + M32 & M110) — Upper-Left Deep Field
+void addAndromeda(vec2 scr, vec2 cssPx, float minRes, float time, inout vec3 col) {
+  vec2 d = landmarkDelta(scr, vec2(0.16, 0.82), minRes);
+  float c = 0.829, s = 0.559;
+  vec2 u = vec2(c * d.x + s * d.y, -s * d.x + c * d.y);
+  if (abs(u.x) > 0.52 || abs(u.y) > 0.26) return;
+
+  vec2 diskP = vec2(u.x / 0.21, u.y / (0.21 * 0.26));
+  float rGal = length(diskP);
+  float rBulge = length(vec2(u.x / 0.072, u.y / 0.038));
+  float softEdge = smoothstep(2.35, 0.95, rGal);
+  if (softEdge <= 0.001 && rBulge > 2.8) return;
+
+  float bulge = 0.46 * exp(-2.65 * pow(rBulge + 0.012, 0.46)) * smoothstep(2.8, 0.8, rBulge);
+
+  float diskLum = 0.0;
+  float armBlue = 0.0;
+  float h2Rose = 0.0;
+  float dustTau = 0.0;
+  float starClusterMask = 0.0;
+
+  if (rGal < 2.35) {
+    float th = atan(diskP.y, diskP.x);
+    float turb = fbm(diskP * 5.8 + vec2(2.4, 6.1));
+    float fine = ridged(diskP * 15.0 + turb * 1.6);
+    float micro = ridged(diskP * 32.0 - turb * 2.1);
+    float logR = log(rGal + 0.07);
+
+    float spiral = 0.5 + 0.5 * cos(2.0 * (th - 3.1 * logR) + (turb - 0.5) * 2.6);
+    float arm = pow(spiral, 2.1) * (0.45 + 0.55 * fine) * (0.7 + 0.45 * micro);
+    float ring = exp(-pow((rGal - 0.55) / 0.28, 2.0));
+    float expEnv = exp(-rGal * 2.05) * softEdge;
+
+    diskLum = expEnv * (0.11 + 0.22 * arm * (0.35 + 0.65 * ring));
+    armBlue = expEnv * arm * ring * (0.18 + 0.20 * fine);
+    h2Rose = expEnv * pow(arm * fine, 2.4) * ring * 0.08;
+    starClusterMask = expEnv * arm * (0.35 + 0.65 * ring);
+
+    float dustWave = pow(0.5 + 0.5 * cos(2.0 * (th - 3.1 * logR + 0.42) + turb * 3.0), 3.2);
+    float nearBias = 0.28 + 0.72 * smoothstep(0.02, -0.028, u.y);
+    dustTau = dustWave * nearBias * exp(-pow((rGal - 0.45) / 0.32, 2.0)) * (0.75 + 0.95 * fine) * 2.0 * softEdge;
+  }
+
+  float rM32 = length((u - vec2(0.038, -0.022)) / vec2(0.011, 0.010));
+  float m32 = 0.34 * exp(-2.8 * pow(rM32 + 0.025, 0.52)) * smoothstep(3.0, 0.8, rM32);
+
+  float rM110 = length((u - vec2(-0.062, 0.042)) / vec2(0.022, 0.013));
+  float m110 = 0.14 * exp(-2.3 * pow(rM110 + 0.05, 0.58)) * smoothstep(3.0, 0.8, rM110);
+
+  float ext = exp(-dustTau);
+  col *= mix(1.0, ext, smoothstep(1.6, 0.3, rGal));
+
+  // Resolved micro-star associations sparkling inside Andromeda's outer arms
+  vec3 resolvedArmStars = pixelStarField(cssPx * 1.35 + 19.0, 14.0, 211.0, time * 0.3, false) * starClusterMask * 0.85;
+
+  float wideHalo = 0.025 * exp(-rGal * 0.85) * smoothstep(2.35, 0.5, rGal);
+  float coreTotal = bulge * 0.42 * (0.44 + 0.56 * ext) + (m32 + m110) * 0.42;
+  col +=
+    wideHalo * vec3(0.72, 0.82, 0.98) +
+    coreTotal * vec3(1.02, 0.90, 0.72) +
+    diskLum * vec3(0.86, 0.88, 0.92) +
+    armBlue * vec3(0.64, 0.80, 1.05) +
+    h2Rose * vec3(0.95, 0.76, 0.62) +
+    resolvedArmStars * 0.40 * ext;
+}
+
+// 2. Whirlpool Galaxy (M51 + interacting NGC 5195) — Lower-Left Deep Field
+void addWhirlpool(vec2 scr, vec2 cssPx, float minRes, float time, inout vec3 col) {
+  vec2 d = landmarkDelta(scr, vec2(0.15, 0.17), minRes);
+  float c = 0.939, s = -0.342;
+  vec2 u = vec2(c * d.x + s * d.y, -s * d.x + c * d.y);
+  if (abs(u.x) > 0.30 || abs(u.y) > 0.30) return;
+
+  vec2 gp = vec2(u.x, u.y / 0.84) / 0.092;
+  float r = length(gp);
+  float softEdge = smoothstep(2.45, 1.05, r);
+  if (softEdge <= 0.001) return;
+
+  float th = atan(gp.y, gp.x);
+  float turb = fbm(gp * 5.8 + vec2(8.1, 1.4));
+  float knots = ridged(gp * 16.0 + turb * 1.5);
+  float micro = ridged(gp * 30.0 - turb * 1.8);
+  float logR = log(r + 0.06);
+
+  float phase = cos(2.0 * (th - 2.55 * logR) + (turb - 0.5) * 1.5);
+  float arm = pow(0.5 + 0.5 * phase, 2.7) * (0.72 + 0.42 * micro);
+  float env = exp(-r * 1.92) * softEdge;
+
+  float dustPhase = pow(0.5 + 0.5 * cos(2.0 * (th - 2.55 * logR - 0.28) + turb * 2.0), 4.2);
+  float dust = dustPhase * exp(-pow((r - 0.44) / 0.35, 2.0)) * 1.45 * softEdge;
+  float ext = exp(-dust);
+
+  float core = 0.44 * exp(-3.0 * pow(r + 0.018, 0.50)) * softEdge;
+  float blueArms = env * arm * (0.28 + 0.32 * knots);
+  float pinkH2 = env * pow(arm * knots, 2.5) * 0.38;
+
+  float tipAng = 2.55 * log(0.95 + 0.06);
+  vec2 compPos = 0.95 * vec2(cos(tipAng), sin(tipAng));
+  float rComp = length((gp - compPos) / vec2(0.28, 0.24));
+  float comp = 0.36 * exp(-2.5 * pow(rComp + 0.03, 0.54)) * smoothstep(2.8, 0.7, rComp);
+
+  vec3 armStars = pixelStarField(cssPx * 1.4 + 71.0, 15.0, 307.0, time * 0.3, false) * (env * arm) * 0.75;
+
+  float wideHalo = 0.02 * exp(-r * 0.82) * softEdge;
+  col = col * mix(1.0, ext, smoothstep(1.4, 0.2, r)) +
+    wideHalo * vec3(0.70, 0.80, 0.96) +
+    (core * ext + comp) * 0.40 * vec3(1.02, 0.90, 0.72) +
+    blueArms * 0.42 * ext * vec3(0.66, 0.82, 1.06) +
+    pinkH2 * 0.20 * vec3(0.96, 0.78, 0.64) +
+    armStars * 0.35 * ext;
+}
+
+// 3. Sombrero Galaxy (M104) — Mid-Right Deep Field
+void addSombrero(vec2 scr, float minRes, inout vec3 col) {
+  vec2 d = landmarkDelta(scr, vec2(0.87, 0.47), minRes);
+  float c = 0.978, s = 0.208;
+  vec2 u = vec2(c * d.x + s * d.y, -s * d.x + c * d.y);
+  if (abs(u.x) > 0.26 || abs(u.y) > 0.18) return;
+
+  float rHalo = length(vec2(u.x / 0.060, u.y / 0.039));
+  float softEdge = smoothstep(2.65, 1.0, rHalo);
+  if (softEdge <= 0.001) return;
+
+  float halo = 0.40 * exp(-2.5 * pow(rHalo + 0.01, 0.45)) * softEdge;
+  float rDisk = length(vec2(u.x / 0.092, u.y / 0.009));
+  float disk = 0.38 * exp(-rDisk * 1.85) * smoothstep(2.2, 0.8, rDisk);
+
+  float rRing = length(vec2(u.x / 0.089, (u.y + 0.0023) / 0.0048));
+  float tex = fbm(vec2(u.x * 120.0, u.y * 400.0) + 3.7);
+  float ringBand = exp(-pow((rRing - 0.82) / 0.16, 2.0)) * smoothstep(0.004, -0.002, u.y) * softEdge;
+  float tau = ringBand * (0.85 + 0.65 * tex) * 3.4;
+  float ext = exp(-tau);
+
+  vec3 m104 = (halo + disk) * ext * vec3(1.04, 0.94, 0.78) +
+              (1.0 - ext) * ringBand * vec3(0.032, 0.018, 0.010);
+  col = col * mix(1.0, ext, ringBand) + m104 * 0.45;
+}
+
+void main() {
+  vec2 cssPx = gl_FragCoord.xy / u_dpr;
+  vec2 cssRes = u_res / u_dpr;
+  float minRes = min(u_res.x, u_res.y);
+
+  // Screen coordinates [0..1] with subtle deep parallax
+  vec2 scrBase = gl_FragCoord.xy / u_res;
+  vec2 parallax = u_mouse * 0.008 + vec2(0.0, u_scroll * 0.00006);
+  vec2 scr = scrBase + parallax;
+
+  // 1. Pure pitch-black cosmic void
+  vec3 col = vec3(0.0);
+
+  // 2. Continuous Volumetric Emission Nebulae (Carina / Veil / Milky Way stream)
+  vec2 np = (scr - 0.5) * (u_res / minRes) * 3.4 + vec2(0.3, -0.1);
+  vec2 q = vec2(fbm(np), fbm(np + vec2(5.2, 1.3)));
+  vec2 r = vec2(fbm(np + 2.0 * q + vec2(1.7, 9.2)), fbm(np + 2.0 * q + vec2(8.3, 2.8)));
+  float gas = fbm(np + 2.1 * r);
+  float ridges = ridged(np * 1.85 + 1.8 * r);
+  float fineFilaments = ridged(np * 4.2 + 2.2 * r);
+  float dustRift = ridged(np * 2.1 - 1.5 * q + vec2(4.1, 7.3));
+
+  // Sweeping galactic stream + subtle Orion/Carina & Veil pockets
+  float pCarina = exp(-dot(landmarkDelta(scr, vec2(0.82, 0.17), minRes) / vec2(0.28, 0.20), landmarkDelta(scr, vec2(0.82, 0.17), minRes) / vec2(0.28, 0.20)) * 1.4);
+  float pVeil   = exp(-dot(landmarkDelta(scr, vec2(0.14, 0.50), minRes) / vec2(0.22, 0.24), landmarkDelta(scr, vec2(0.14, 0.50), minRes) / vec2(0.22, 0.24)) * 1.5);
+  float mwBand  = exp(-pow(((scr.y - 0.14) + (scr.x - 0.10) * 0.60 - 0.50) / 0.26, 2.0)) * 0.42;
+
+  float heroCalm = 1.0 - 0.72 * exp(-length(landmarkDelta(scrBase, vec2(0.32, 0.72), minRes) / vec2(0.26, 0.16)) * 2.5);
+  float env = clamp((pCarina * 0.72 + pVeil * 0.62 + mwBand) * heroCalm, 0.0, 1.0);
+
+  float cloudLum = pow(max(0.0, gas - 0.34) * 1.55, 1.85) * env;
+  float cliffRidge = pow(max(0.0, ridges - 0.28) * 1.50, 2.2) * (0.65 + 0.55 * fineFilaments) * env;
+
+  // Cohesive broadband celestial palette (silver-slate O-III + warm champagne starlight dust, zero clashing hot-pink)
+  vec3 o3 = vec3(0.18, 0.32, 0.56);
+  vec3 ha = vec3(0.36, 0.28, 0.38);
+  vec3 s2Gold = vec3(0.68, 0.54, 0.38);
+
+  float warmZone = smoothstep(0.30, 0.72, r.y + pCarina * 0.22 - pVeil * 0.18);
+  vec3 nebEmission =
+    cloudLum * mix(o3, ha, warmZone) * 0.11 +
+    cliffRidge * mix(vec3(0.42, 0.60, 0.86), s2Gold, warmZone * 0.72) * 0.13;
+
+  float pillarDust = pow(max(0.0, dustRift - 0.42) * 1.85, 2.1) * (pCarina * 0.75 + pVeil * 0.70 + mwBand * 0.55);
+  float dustTrans = exp(-pillarDust * 2.8);
+
+  // 3. Dense pinpoint background starbed (attenuated behind dark dust lanes!)
+  vec2 deepShift = u_mouse * 6.0 + vec2(0.0, -u_scroll * 0.04);
+  vec3 bgStars =
+    pixelStarField(cssPx + deepShift * 0.6, 42.0, 11.7, u_time * 0.5, false) * 0.42 +
+    pixelStarField(cssPx + deepShift, 74.0, 39.3, u_time * 0.7, false) * 0.64;
+
+  col += bgStars * dustTrans + nebEmission * (0.30 + 0.70 * dustTrans);
+
+  // 4. Embedded Famous Galaxies inside the same cosmic medium
+  addAndromeda(scr, cssPx + deepShift * 0.5, minRes, u_time, col);
+  addWhirlpool(scr, cssPx + deepShift * 0.5, minRes, u_time, col);
+  addSombrero(scr, minRes, col);
+
+  // 5. Crisp foreground stars with telescope diffraction spikes
+  vec2 fgShift = u_mouse * 13.0 + vec2(0.0, -u_scroll * 0.08);
+  col += pixelStarField(cssPx + fgShift, 152.0, 83.1, u_time, true) * 0.88;
+
+  // 6. ACES filmic tone-mapping + sRGB + 1/255 dithering
+  col = aces(col * 0.88);
+  col = pow(col, vec3(1.0 / 2.2));
+  float dither = (hash21(gl_FragCoord.xy + fract(u_time)) - hash21(gl_FragCoord.xy * 1.7 + 3.1)) / 255.0;
+  col += dither;
+
+  gl_FragColor = vec4(max(col, 0.0), 1.0);
+}
+`;
+
 function generateApollonianGasket(maxDepth = 5) {
   const circles = [];
 
@@ -97,7 +438,6 @@ function generateApollonianGasket(maxDepth = 5) {
   return circles;
 }
 
-// Cohesive celestial palette for RK4 Lorenz chaotic strands (Champagne Gold, Starlight Silver, Celestial Ice)
 function generateLorenzStrands() {
   const sigma = 10;
   const rho = 28;
@@ -105,9 +445,9 @@ function generateLorenzStrands() {
   const dt = 0.006;
 
   const seeds = [
-    { x: 0.1, y: 0.0, z: 0.0, color: [229, 184, 105], alpha: 0.42 },    // Champagne Gold
-    { x: -0.11, y: 0.07, z: 0.04, color: [226, 232, 240], alpha: 0.30 }, // Starlight Silver
-    { x: 0.05, y: -0.09, z: 0.08, color: [147, 184, 238], alpha: 0.34 }, // Celestial Ice
+    { x: 0.1, y: 0.0, z: 0.0, color: [229, 184, 105], alpha: 0.45 },
+    { x: -0.11, y: 0.07, z: 0.04, color: [226, 232, 240], alpha: 0.32 },
+    { x: 0.05, y: -0.09, z: 0.08, color: [147, 184, 238], alpha: 0.36 },
   ];
 
   const deriv = (x, y, z) => [sigma * (y - x), x * (rho - z) - y, x * y - beta * z];
@@ -135,6 +475,57 @@ function generateLorenzStrands() {
   });
 }
 
+function initSpaceWebGL(canvas) {
+  const gl =
+    canvas.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false }) ||
+    canvas.getContext('experimental-webgl');
+  if (!gl) return null;
+
+  const compile = (type, src) => {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      gl.deleteShader(sh);
+      return null;
+    }
+    return sh;
+  };
+
+  const vs = compile(gl.VERTEX_SHADER, VERT_SRC);
+  const fs = compile(gl.FRAGMENT_SHADER, FRAG_SRC);
+  if (!vs || !fs) return null;
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(
+    gl.ARRAY_BUFFER,
+    new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+    gl.STATIC_DRAW
+  );
+
+  const posLoc = gl.getAttribLocation(prog, 'a_pos');
+  gl.enableVertexAttribArray(posLoc);
+  gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+  return {
+    gl,
+    prog,
+    buf,
+    uRes: gl.getUniformLocation(prog, 'u_res'),
+    uDpr: gl.getUniformLocation(prog, 'u_dpr'),
+    uTime: gl.getUniformLocation(prog, 'u_time'),
+    uMouse: gl.getUniformLocation(prog, 'u_mouse'),
+    uScroll: gl.getUniformLocation(prog, 'u_scroll'),
+  };
+}
+
 const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
   const spaceCanvasRef = useRef(null);
   const fractalCanvasRef = useRef(null);
@@ -149,14 +540,15 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
     const fractalCanvas = fractalCanvasRef.current;
     if (!spaceCanvas || !fractalCanvas) return;
 
-    const sCtx = spaceCanvas.getContext('2d');
+    const glState = initSpaceWebGL(spaceCanvas);
+    const sCtxFallback = !glState ? spaceCanvas.getContext('2d') : null;
     const fCtx = fractalCanvas.getContext('2d');
 
     let width = window.innerWidth;
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let glDpr = dpr;
 
-    // High-resolution Julia Set offscreen buffer with cohesive celestial LUT
     const juliaBuf = document.createElement('canvas');
     const jW = 460;
     const jH = 460;
@@ -168,72 +560,28 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
     const apollonianCircles = generateApollonianGasket(5);
     const lorenzStrands = generateLorenzStrands();
 
-    // Realistic restrained astronomical starlight tints (no neon Skittles)
-    const spectralColors = [
-      '241, 245, 249', // Pure starlight white
-      '214, 228, 252', // Sirius ice-white
-      '248, 232, 202', // Warm champagne star
-      '186, 208, 242', // Distant B-type blue-silver
-    ];
-
-    const createStars = (w, h) => {
-      const count = Math.min(580, Math.floor((w * h) / 2900));
-      const arr = [];
-      let seed = 271828;
-      const rand = () => {
-        seed = (seed * 16807) % 2147483647;
-        return (seed - 1) / 2147483646;
-      };
-      for (let i = 0; i < count; i++) {
-        const depth = rand();
-        const isBand = i % 3 === 0;
-        let sx = rand() * w;
-        let sy = rand() * h;
-        if (isBand) {
-          const tBand = rand();
-          const spread = (rand() - 0.5 + (rand() - 0.5)) * h * 0.26;
-          sx = tBand * w;
-          sy = ((h * (0.12 + 0.70 * (1 - tBand)) + spread) % h + h) % h;
-        }
-        const isBright = rand() > 0.955;
-        arr.push({
-          x: sx,
-          y: sy,
-          r: isBright ? 1.05 + rand() * 0.65 : 0.28 + depth * 0.68,
-          baseAlpha: isBright ? 0.72 + rand() * 0.24 : 0.14 + depth * 0.48,
-          twinkleSpeed: 0.45 + rand() * 1.8,
-          phase: rand() * Math.PI * 2,
-          depth: 0.12 + depth * 0.88,
-          rgb: spectralColors[Math.floor(rand() * spectralColors.length)],
-          cross: isBright && rand() > 0.55,
-        });
-      }
-      return arr;
-    };
-
-    let stars = [];
     let pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     let scrollY = window.scrollY || 0;
-    let meteor = null;
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
+      glDpr = Math.min(dpr, 1.75);
 
-      spaceCanvas.width = Math.floor(width * dpr);
-      spaceCanvas.height = Math.floor(height * dpr);
+      spaceCanvas.width = Math.floor(width * glDpr);
+      spaceCanvas.height = Math.floor(height * glDpr);
       spaceCanvas.style.width = `${width}px`;
       spaceCanvas.style.height = `${height}px`;
-      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (glState) {
+        glState.gl.viewport(0, 0, spaceCanvas.width, spaceCanvas.height);
+      }
 
       fractalCanvas.width = Math.floor(width * dpr);
       fractalCanvas.height = Math.floor(height * dpr);
       fractalCanvas.style.width = `${width}px`;
       fractalCanvas.style.height = `${height}px`;
       fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      stars = createStars(width, height);
     };
 
     resize();
@@ -252,14 +600,13 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
 
     let lastJuliaUpdate = -999;
 
-    // Cohesive celestial gold + starlight silver Julia renderer (zero neon purple/pink)
     const updateJuliaBuffer = (t) => {
       const angle = t * 0.18 + pointer.x * 0.3;
       const cx = -0.745 + 0.038 * Math.cos(angle);
       const cy = 0.186 + 0.038 * Math.sin(angle * 0.85) + pointer.y * 0.02;
       const maxIter = 60;
       const data = jImg.data;
-      const scale = 2.65;
+      const scale = 3.25;
 
       let idx = 0;
       for (let py = 0; py < jH; py++) {
@@ -267,17 +614,8 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
         for (let px = 0; px < jW; px++) {
           const rx = (px / jW) - 0.5;
           const ry = (py / jH) - 0.5;
-          // Circular aperture mask so edges feather invisibly into space
           const radDist = Math.hypot(rx, ry) * 2;
-          if (radDist > 1.0) {
-            data[idx] = 0;
-            data[idx + 1] = 0;
-            data[idx + 2] = 0;
-            data[idx + 3] = 0;
-            idx += 4;
-            continue;
-          }
-          const edgeFade = Math.pow(Math.max(0, 1 - Math.pow(radDist, 3.2)), 1.5);
+          const edgeFade = radDist > 0.98 ? Math.max(0, (1.0 - radDist) * 50) : 1.0;
 
           let zx = rx * scale;
           let zy = zy0;
@@ -302,17 +640,15 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
             const smooth = iter + 1 - nu;
             const norm = Math.min(1, smooth / maxIter);
 
-            // Fine equipotential contour filaments
             const ridge = Math.pow(0.5 + 0.5 * Math.sin(smooth * 1.45), 6);
             const trapGlow = Math.exp(-minTrap * 16) * 0.5;
 
-            // Interpolate from cool celestial ice-silver (outer) -> warm champagne gold (core)
             const goldMix = Math.pow(norm, 1.25);
             const r = Math.floor(138 * (1 - goldMix) + 232 * goldMix + 24 * ridge);
             const g = Math.floor(172 * (1 - goldMix) + 190 * goldMix + 22 * ridge);
             const b = Math.floor(228 * (1 - goldMix) + 118 * goldMix + 18 * ridge);
 
-            const lum = Math.max(0, norm - 0.06) * 0.85 + ridge * 0.38 + trapGlow * 0.25;
+            const lum = Math.max(0, norm - 0.08) * 0.85 + ridge * 0.38 + trapGlow * 0.25;
             const alpha = Math.floor(Math.min(220, lum * 225 * edgeFade));
 
             data[idx] = Math.min(255, r);
@@ -337,52 +673,10 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
       jCtx.putImageData(jImg, 0, 0);
     };
 
-    // Delicate, horology-grade astronomical bezel around the hero fractal
-    const drawVernierBezel = (ctx, cx, cy, radius, t) => {
-      ctx.save();
-      ctx.translate(cx, cy);
-
-      ctx.strokeStyle = 'rgba(226, 232, 240, 0.075)';
-      ctx.lineWidth = 0.75;
-      ctx.beginPath();
-      ctx.arc(0, 0, radius * 1.05, 0, Math.PI * 2);
-      ctx.stroke();
-
-      const tickCount = 96;
-      ctx.rotate(t * 0.02);
-      for (let i = 0; i < tickCount; i++) {
-        const ang = (i / tickCount) * Math.PI * 2;
-        const major = i % 8 === 0;
-        const r0 = radius * (major ? 1.038 : 1.046);
-        const r1 = radius * (major ? 1.068 : 1.057);
-        ctx.strokeStyle = major
-          ? 'rgba(229, 184, 105, 0.28)'
-          : 'rgba(226, 232, 240, 0.10)';
-        ctx.lineWidth = major ? 0.85 : 0.6;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0);
-        ctx.lineTo(Math.cos(ang) * r1, Math.sin(ang) * r1);
-        ctx.stroke();
-      }
-      ctx.restore();
-    };
-
     const drawApollonian = (ctx, cx, cy, radius, t) => {
-      drawVernierBezel(ctx, cx, cy, radius, t);
-
       ctx.save();
       ctx.translate(cx, cy);
       ctx.globalCompositeOperation = 'lighter';
-
-      // Subtle warm starlight core luminance
-      const glow = ctx.createRadialGradient(0, 0, radius * 0.04, 0, 0, radius * 1.02);
-      glow.addColorStop(0, 'rgba(229, 184, 105, 0.065)');
-      glow.addColorStop(0.6, 'rgba(147, 184, 238, 0.035)');
-      glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(0, 0, radius * 1.02, 0, Math.PI * 2);
-      ctx.fill();
 
       const rot = t * 0.055 + pointer.x * 0.15;
       const cosR = Math.cos(rot);
@@ -390,16 +684,14 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
 
       for (let i = 0; i < apollonianCircles.length; i++) {
         const c = apollonianCircles[i];
+        if (c.depth === 0) continue;
         const rx = (c.x * cosR - c.y * sinR) * radius;
         const ry = (c.x * sinR + c.y * cosR) * radius;
         const rr = c.r * radius;
         if (rr < 0.7) continue;
 
         const pulse = 0.84 + 0.16 * Math.sin(t * 0.9 + c.depth * 0.9 + i * 0.05);
-        if (c.depth === 0) {
-          ctx.strokeStyle = `rgba(226, 232, 240, ${0.26 * pulse})`;
-          ctx.lineWidth = 1.0;
-        } else if (c.depth === 1) {
+        if (c.depth === 1) {
           ctx.strokeStyle = `rgba(229, 184, 105, ${0.44 * pulse})`;
           ctx.lineWidth = 0.95;
         } else if (c.depth === 2) {
@@ -418,7 +710,6 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
         ctx.stroke();
       }
 
-      // Fine champagne-gold logarithmic spiral
       ctx.strokeStyle = 'rgba(229, 184, 105, 0.22)';
       ctx.lineWidth = 0.8;
       ctx.beginPath();
@@ -442,20 +733,17 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
         updateJuliaBuffer(t);
         lastJuliaUpdate = t;
       }
-      drawVernierBezel(ctx, cx, cy, radius, t);
 
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(t * 0.03);
       ctx.globalCompositeOperation = 'lighter';
       ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(juliaBuf, -radius * 1.04, -radius * 1.04, radius * 2.08, radius * 2.08);
+      ctx.drawImage(juliaBuf, -radius * 1.12, -radius * 1.12, radius * 2.24, radius * 2.24);
       ctx.restore();
     };
 
     const drawAttractor = (ctx, cx, cy, radius, t) => {
-      drawVernierBezel(ctx, cx, cy, radius, t);
-
       ctx.save();
       ctx.translate(cx, cy);
       ctx.globalCompositeOperation = 'lighter';
@@ -466,7 +754,7 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
       const syaw = Math.sin(yaw);
       const cp = Math.cos(pitch);
       const sp = Math.sin(pitch);
-      const scale = radius * 0.035;
+      const scale = radius * 0.037;
 
       lorenzStrands.forEach((strand, sIdx) => {
         const { pts, color, alpha } = strand;
@@ -513,8 +801,6 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
     };
 
     const drawHarmonic = (ctx, cx, cy, radius, t) => {
-      drawVernierBezel(ctx, cx, cy, radius, t);
-
       ctx.save();
       ctx.translate(cx, cy);
       ctx.globalCompositeOperation = 'lighter';
@@ -522,13 +808,12 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
       const n = 6;
       const d = 71 + Math.sin(t * 0.065 + pointer.x * 0.25) * 0.55;
 
-      // Fine silver-ice modular web
       ctx.strokeStyle = 'rgba(186, 210, 244, 0.22)';
       ctx.lineWidth = 0.7;
       ctx.beginPath();
       for (let i = 0; i <= 360; i++) {
         const k = i * d * (Math.PI / 180);
-        const r = radius * 0.94 * Math.sin(n * k);
+        const r = radius * 0.96 * Math.sin(n * k);
         const x = r * Math.cos(k + t * 0.04);
         const y = r * Math.sin(k + t * 0.04);
         if (i === 0) ctx.moveTo(x, y);
@@ -536,13 +821,12 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
       }
       ctx.stroke();
 
-      // Champagne-gold harmonic rose envelope
       ctx.strokeStyle = 'rgba(229, 184, 105, 0.46)';
       ctx.lineWidth = 1.05;
       ctx.beginPath();
       for (let i = 0; i <= 360; i++) {
         const rad = (i * Math.PI) / 180;
-        const r = radius * 0.94 * Math.sin(n * rad);
+        const r = radius * 0.96 * Math.sin(n * rad);
         const x = r * Math.cos(rad + t * 0.04);
         const y = r * Math.sin(rad + t * 0.04);
         if (i === 0) ctx.moveTo(x, y);
@@ -550,7 +834,6 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
       }
       ctx.stroke();
 
-      // Inner starlight hypotrochoid core
       ctx.strokeStyle = 'rgba(226, 232, 240, 0.28)';
       ctx.lineWidth = 0.75;
       ctx.beginPath();
@@ -577,100 +860,20 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
       pointer.x += (pointer.tx - pointer.x) * 0.045;
       pointer.y += (pointer.ty - pointer.y) * 0.045;
 
-      // 1. Deep Photographic Space Void (restrained, zero neon blobs)
-      sCtx.fillStyle = '#040509';
-      sCtx.fillRect(0, 0, width, height);
-
-      // Subtle diagonal galactic starlight dust band
-      sCtx.save();
-      sCtx.translate(width * 0.52, height * 0.44);
-      sCtx.rotate(-0.46);
-      const mwGrad = sCtx.createRadialGradient(0, 0, 10, 0, 0, Math.max(width, height) * 0.7);
-      mwGrad.addColorStop(0, 'rgba(30, 44, 82, 0.19)');
-      mwGrad.addColorStop(0.45, 'rgba(18, 28, 56, 0.10)');
-      mwGrad.addColorStop(1, 'rgba(4, 5, 9, 0)');
-      sCtx.scale(1.85, 0.38);
-      sCtx.fillStyle = mwGrad;
-      sCtx.beginPath();
-      sCtx.arc(0, 0, Math.max(width, height) * 0.7, 0, Math.PI * 2);
-      sCtx.fill();
-      sCtx.restore();
-
-      // Gentle optical glow behind the fractal horizon
-      const horizonGlow = sCtx.createRadialGradient(
-        width * 0.72 - pointer.x * 16,
-        280 - pointer.y * 14,
-        10,
-        width * 0.72,
-        280,
-        Math.max(width, height) * 0.48
-      );
-      horizonGlow.addColorStop(0, 'rgba(26, 38, 72, 0.24)');
-      horizonGlow.addColorStop(0.5, 'rgba(14, 21, 42, 0.10)');
-      horizonGlow.addColorStop(1, 'rgba(4, 5, 9, 0)');
-      sCtx.fillStyle = horizonGlow;
-      sCtx.fillRect(0, 0, width, height);
-
-      // Pinpoint starfield
-      for (let i = 0; i < stars.length; i++) {
-        const st = stars[i];
-        const px = (st.x - pointer.x * 14 * st.depth + width) % width;
-        const py = (st.y - scrollY * 0.07 * st.depth - pointer.y * 10 * st.depth + height * 100) % height;
-        const tw = 0.72 + 0.28 * Math.sin(t * st.twinkleSpeed + st.phase);
-        const alpha = st.baseAlpha * tw;
-
-        sCtx.fillStyle = `rgba(${st.rgb}, ${alpha.toFixed(3)})`;
-        sCtx.beginPath();
-        sCtx.arc(px, py, st.r, 0, Math.PI * 2);
-        sCtx.fill();
-
-        if (st.cross) {
-          sCtx.strokeStyle = `rgba(${st.rgb}, ${(alpha * 0.32).toFixed(3)})`;
-          sCtx.lineWidth = 0.5;
-          const arm = st.r * 3.8;
-          sCtx.beginPath();
-          sCtx.moveTo(px - arm, py);
-          sCtx.lineTo(px + arm, py);
-          sCtx.moveTo(px, py - arm);
-          sCtx.lineTo(px, py + arm);
-          sCtx.stroke();
-        }
+      if (glState) {
+        const { gl, prog, uRes, uDpr, uTime, uMouse, uScroll } = glState;
+        gl.useProgram(prog);
+        gl.uniform2f(uRes, spaceCanvas.width, spaceCanvas.height);
+        gl.uniform1f(uDpr, glDpr);
+        gl.uniform1f(uTime, t);
+        gl.uniform2f(uMouse, pointer.x, -pointer.y);
+        gl.uniform1f(uScroll, scrollY);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      } else if (sCtxFallback) {
+        sCtxFallback.fillStyle = '#000000';
+        sCtxFallback.fillRect(0, 0, spaceCanvas.width, spaceCanvas.height);
       }
 
-      // Rare faint shooting star
-      if (!meteor && Math.random() < 0.0018) {
-        meteor = {
-          x: Math.random() * width * 0.75 + width * 0.15,
-          y: Math.random() * height * 0.3,
-          vx: -7 - Math.random() * 3.5,
-          vy: 3.2 + Math.random() * 2,
-          life: 0,
-          maxLife: 44,
-        };
-      }
-      if (meteor) {
-        meteor.x += meteor.vx;
-        meteor.y += meteor.vy;
-        meteor.life++;
-        const p = 1 - meteor.life / meteor.maxLife;
-        const grad = sCtx.createLinearGradient(
-          meteor.x,
-          meteor.y,
-          meteor.x - meteor.vx * 8,
-          meteor.y - meteor.vy * 8
-        );
-        grad.addColorStop(0, `rgba(248, 242, 228, ${0.75 * p})`);
-        grad.addColorStop(1, 'rgba(248, 242, 228, 0)');
-        sCtx.strokeStyle = grad;
-        sCtx.lineWidth = 1.0;
-        sCtx.beginPath();
-        sCtx.moveTo(meteor.x, meteor.y);
-        sCtx.lineTo(meteor.x - meteor.vx * 8, meteor.y - meteor.vy * 8);
-        sCtx.stroke();
-        if (meteor.life >= meteor.maxLife) meteor = null;
-      }
-
-      // 2. Foreground Hero Fractal Stage
       fCtx.clearRect(0, 0, width, height);
 
       const mainRadius = width > 900 ? Math.min(210, width * 0.175) : Math.min(155, width * 0.34);
@@ -700,6 +903,10 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('scroll', onScroll);
+      if (glState) {
+        glState.gl.deleteBuffer(glState.buf);
+        glState.gl.deleteProgram(glState.prog);
+      }
     };
   }, []);
 

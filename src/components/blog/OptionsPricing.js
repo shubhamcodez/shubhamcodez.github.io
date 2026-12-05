@@ -9,7 +9,7 @@ const OptionsPricing = {
     <p>Exploring beyond Black-Scholes: stochastic volatility models, jump diffusion, and numerical methods.</p>
     
     <h3>Beyond Black-Scholes</h3>
-    <p>The Black-Scholes-Merton model revolutionized options pricing, but its assumptions—constant volatility and continuous price paths—often fail in real markets. Modern quantitative finance has developed sophisticated extensions that capture volatility clustering, jumps, and other market realities.</p>
+    <p>The Black-Scholes-Merton model revolutionized options pricing, but its assumptions, constant volatility and continuous price paths, often fail in real markets. Modern quantitative finance has developed sophisticated extensions that capture volatility clustering, jumps, and other market realities.</p>
     
     <h3>The Black-Scholes Framework</h3>
     <p>The fundamental Black-Scholes partial differential equation:</p>

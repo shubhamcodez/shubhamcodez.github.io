@@ -11,7 +11,7 @@ const RAGApplications = {
     <h3>Understanding RAG Architecture</h3>
     <p>Retrieval-Augmented Generation (RAG) has become the de facto standard for building AI applications that need to ground responses in specific knowledge bases. Unlike fine-tuning, RAG allows you to update knowledge without retraining models, making it ideal for applications where information changes frequently.</p>
     
-    <p>The core RAG pipeline consists of three main components: a document ingestion system, a retrieval mechanism, and a generation model. The document ingestion system processes your knowledge base—whether it's internal documentation, customer support tickets, or proprietary data—and converts it into embeddings stored in a vector database.</p>
+    <p>The core RAG pipeline consists of three main components: a document ingestion system, a retrieval mechanism, and a generation model. The document ingestion system processes your knowledge base, whether it's internal documentation, customer support tickets, or proprietary data, and converts it into embeddings stored in a vector database.</p>
     
     <h3>Choosing the Right Embedding Model</h3>
     <p>Your choice of embedding model significantly impacts retrieval quality. For general-purpose applications, models like OpenAI's text-embedding-3-large or open-source alternatives like BGE-large-en-v1.5 work well. However, domain-specific models often outperform general ones.</p>
@@ -42,7 +42,7 @@ const RAGApplications = {
     <p>Prompt templates should explicitly instruct the model to use only provided context and cite sources. Include examples of good responses to guide the model's output format. For applications requiring strict factual accuracy, add instructions to respond "I don't know" when information isn't in the context.</p>
     
     <h3>Handling Edge Cases</h3>
-    <p>Production RAG systems must handle queries with no relevant documents gracefully. Set a relevance threshold—if the highest similarity score falls below it, respond that no relevant information was found rather than hallucinating. This prevents the model from generating plausible-sounding but incorrect answers.</p>
+    <p>Production RAG systems must handle queries with no relevant documents gracefully. Set a relevance threshold, if the highest similarity score falls below it, respond that no relevant information was found rather than hallucinating. This prevents the model from generating plausible-sounding but incorrect answers.</p>
     
     <p>Multi-hop reasoning requires retrieving information from multiple documents. Implement iterative retrieval: use initial query results to identify entities or concepts, then perform follow-up retrievals. Alternatively, decompose complex queries into sub-queries, retrieve for each, then synthesize results.</p>
     
@@ -58,9 +58,9 @@ const RAGApplications = {
     <h3>Evaluation and Monitoring</h3>
     <p>Establish evaluation metrics beyond simple accuracy. Track retrieval precision (are retrieved documents relevant?), generation faithfulness (does the answer stay true to retrieved context?), and answer relevance (does it address the query?).</p>
     
-    <p>Implement A/B testing for different retrieval strategies, chunk sizes, or prompt templates. Monitor user feedback through thumbs up/down or explicit corrections. Track which queries fail to retrieve relevant documents—these indicate gaps in your knowledge base or retrieval issues.</p>
+    <p>Implement A/B testing for different retrieval strategies, chunk sizes, or prompt templates. Monitor user feedback through thumbs up/down or explicit corrections. Track which queries fail to retrieve relevant documents, these indicate gaps in your knowledge base or retrieval issues.</p>
     
-    <p>Set up alerting for degradation. Monitor average retrieval scores over time—declining scores might indicate embedding drift or data quality issues. Track hallucination rates by comparing generated answers against source documents.</p>
+    <p>Set up alerting for degradation. Monitor average retrieval scores over time, declining scores might indicate embedding drift or data quality issues. Track hallucination rates by comparing generated answers against source documents.</p>
     
     <h3>Security and Access Control</h3>
     <p>RAG systems often contain sensitive information. Implement document-level access control: filter retrievals based on user permissions before generating responses. Use row-level security in your vector database or filter results in application code.</p>
@@ -84,7 +84,7 @@ const RAGApplications = {
     <p>Document your system thoroughly. Future developers (including yourself) will thank you for clear documentation of chunking strategies, embedding models, and retrieval parameters. Include examples of successful and failed queries to guide troubleshooting.</p>
     
     <h3>Conclusion</h3>
-    <p>Building production RAG systems requires balancing retrieval quality, generation accuracy, and system performance. Start with a solid foundation—good embeddings, appropriate chunking, and clear prompts—then iterate based on real-world usage. The most successful RAG applications are those that continuously improve based on user feedback and performance metrics.</p>
+    <p>Building production RAG systems requires balancing retrieval quality, generation accuracy, and system performance. Start with a solid foundation, good embeddings, appropriate chunking, and clear prompts, then iterate based on real-world usage. The most successful RAG applications are those that continuously improve based on user feedback and performance metrics.</p>
   `
 };
 

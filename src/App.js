@@ -24,6 +24,12 @@ const FRACTAL_EQUATIONS = {
 
 const featuredNotes = [
   {
+    id: 29,
+    date: 'Dec 2026',
+    tag: 'Research',
+    title: 'Towards RSI at pretraining stage...',
+  },
+  {
     id: 28,
     date: 'Jan 2026',
     tag: 'Simulation',
@@ -33,7 +39,7 @@ const featuredNotes = [
     id: 26,
     date: 'Dec 2025',
     tag: 'Film',
-    title: '28 Years Later — A Bold, Thoughtful Reinvention of the Zombie Saga',
+    title: '28 Years Later: A Bold, Thoughtful Reinvention of the Zombie Saga',
   },
   {
     id: 23,
@@ -46,12 +52,6 @@ const featuredNotes = [
     date: 'Nov 2025',
     tag: 'Books',
     title: 'Animal Farm: Book Review',
-  },
-  {
-    id: 19,
-    date: 'Jul 2024',
-    tag: 'Build Log',
-    title: 'Qualcomm LM Studio Hackathon: Building AutoDoc for Codebases',
   },
 ];
 
@@ -84,32 +84,25 @@ function HomePage({ fractalMode, setFractalMode }) {
             <div className="hero-identity-meta">
               <div className="hero-status">
                 <span className="status-pulse" aria-hidden="true" />
-                <span>SpaceX · Post-Training &amp; Evals</span>
+                <span>Pacific Coast · Earth</span>
               </div>
               <span className="hero-coords">36.97° N, 122.03° W</span>
             </div>
           </div>
 
           <h1 className="hero-headline">
-            Obsessed with figuring out how complex things work — then building simpler ones.
+            Obsessed with figuring out how complex things work, then building simpler ones.
           </h1>
 
           <p className="hero-bio">
-            I&apos;m Shubham, an engineer and researcher splitting time between AI systems, market
-            mechanics, and hardware. Currently at{' '}
+            I&apos;m Shubham, an engineer and researcher at{' '}
             <a href="https://www.spacex.com" target="_blank" rel="noopener noreferrer" className="inline-accent-link">
               SpaceX
             </a>{' '}
-            working on post-training &amp; evals — building RL environments and data pipelines to
+            working on post-training &amp; evals, building RL environments and data pipelines to
             make RSI for financial markets. Previously founded <strong>Exituity</strong> (wrapped up
-            Dec 2026), worked on post-training &amp; human data at <strong>xAI</strong>, and did
-            quantitative research at <strong>Blockhouse</strong> &amp; <strong>GoQuant</strong>{' '}
-            after grad school at <strong>NYU</strong>.
-          </p>
-
-          <p className="hero-bio hero-bio-secondary">
-            Most days involve some mix of code, math, road miles, rapid chess, and questionable
-            puns.
+            Dec 2026) and did quantitative research at <strong>Blockhouse</strong> &amp;{' '}
+            <strong>GoQuant</strong> after grad school at <strong>NYU</strong>.
           </p>
 
           <div className="hero-actions">
@@ -173,11 +166,11 @@ function HomePage({ fractalMode, setFractalMode }) {
       <section className="home-ledger-section" aria-label="Recent writing">
         <div className="section-bar">
           <div className="section-bar-left">
-            <span className="section-index">04 · Writing</span>
+            <span className="section-index">03 · Writing</span>
             <h2 className="section-heading">Casual Inference</h2>
           </div>
           <Link to="/blog" className="section-all-link">
-            All 28 entries →
+            All 29 entries →
           </Link>
         </div>
 
@@ -223,9 +216,9 @@ function AppContent() {
         return {
           title: 'Shubham Singh | Engineer & Researcher',
           description:
-            'Shubham Singh — NYU graduate, engineer, and researcher. Working at SpaceX on post-training, evals, RL environments, and data pipelines to make RSI for financial markets. Previously founded Exituity (wrapped up Dec 2026) and worked on Post-Training & Human Data at xAI.',
+            'Shubham Singh, NYU graduate, engineer, and researcher at SpaceX working on post-training, evals, RL environments, and data pipelines to make RSI for financial markets. Previously founded Exituity (wrapped up Dec 2026) and did quantitative research at Blockhouse and GoQuant.',
           keywords:
-            'Shubham Singh, Shubham Singh NYU, Shubham Singh SpaceX, Shubham Singh DAV Kharghar, Shubham Singh Bharati Vidyapeeth, post-training, evals, RL environments, RSI, financial markets, quantitative researcher, machine learning, algorithmic trading, LLM alignment, SpaceX, xAI, Exituity',
+            'Shubham Singh, Shubham Singh NYU, Shubham Singh SpaceX, Shubham Singh DAV Kharghar, Shubham Singh Bharati Vidyapeeth, post-training, evals, RL environments, RSI, financial markets, quantitative researcher, machine learning, algorithmic trading, LLM alignment, SpaceX, Exituity',
           image: `${baseUrl}/img_nvidia.png`,
           type: 'profile',
         };
@@ -284,7 +277,7 @@ function AppContent() {
         };
       case '/blog':
         return {
-          title: 'Casual Inference — Writing | Shubham Singh',
+          title: 'Casual Inference | Writing | Shubham Singh',
           description:
             'Essays, simulations, book & film notes, and build logs by Shubham Singh.',
           keywords: 'Shubham Singh, Casual Inference, blog, quantitative finance, machine learning',
@@ -303,8 +296,8 @@ function AppContent() {
         return {
           title: 'About | Shubham Singh',
           description:
-            'Background, curiosities, and projects of Shubham Singh — Post-training & evals at SpaceX; previously founded Exituity (wrapped up Dec 2026) and worked at xAI.',
-          keywords: 'Shubham Singh, about, SpaceX, xAI, Exituity, NYU, post-training, RL environments, RSI',
+            'Background, curiosities, and projects of Shubham Singh. Post-training & evals at SpaceX; previously founded Exituity (wrapped up Dec 2026).',
+          keywords: 'Shubham Singh, about, SpaceX, Exituity, NYU, post-training, RL environments, RSI',
           image: `${baseUrl}/img_nvidia.png`,
           type: 'profile',
         };
@@ -321,7 +314,7 @@ function AppContent() {
         return {
           title: 'Shubham Singh',
           description: 'Personal workbench, writing, and research of Shubham Singh.',
-          keywords: 'Shubham Singh, SpaceX, xAI, NYU, post-training, RL environments, machine learning, quantitative finance',
+          keywords: 'Shubham Singh, SpaceX, NYU, post-training, RL environments, machine learning, quantitative finance',
           image: `${baseUrl}/img_nvidia.png`,
           type: 'website',
         };

@@ -32,7 +32,7 @@ const GHC2024 = {
     </ul>
 
     <h3>Key Takeaways</h3>
-    <p>GHC 2024 reinforced the importance of creating inclusive environments in technology. The conference showcased incredible talent and innovation from women across all areas of computing—from AI and machine learning to systems engineering and quantitative finance.</p>
+    <p>GHC 2024 reinforced the importance of creating inclusive environments in technology. The conference showcased incredible talent and innovation from women across all areas of computing, from AI and machine learning to systems engineering and quantitative finance.</p>
 
     <p>One of the most valuable aspects was connecting with students at various stages of their careers. Many were exploring graduate programs, considering career transitions, or seeking mentorship. Being able to share my own journey and provide guidance was deeply rewarding.</p>
 

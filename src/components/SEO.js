@@ -3,8 +3,8 @@ import { useLocation } from 'react-router-dom';
 
 const SEO = ({
   title = "Shubham Singh | Engineer & Researcher",
-  description = "Shubham Singh - Engineer and Researcher at SpaceX working on post-training, evals, RL environments, and data pipelines to make RSI for financial markets. Previously founded Exituity (wrapped up Dec 2026) and worked on Post-Training & Human Data at xAI. NYU graduate specializing in machine learning, LLM alignment, and quantitative finance.",
-  keywords = "Shubham Singh, SpaceX, post-training, evals, RL environments, RSI, financial markets, quantitative researcher, machine learning, algorithmic trading, statistical modeling, quantitative finance, LLM alignment, NYU graduate, published researcher, xAI, Exituity",
+  description = "Shubham Singh - Engineer and Researcher at SpaceX working on post-training, evals, RL environments, and data pipelines to make RSI for financial markets. Previously founded Exituity (wrapped up Dec 2026). NYU graduate specializing in machine learning, LLM alignment, and quantitative finance.",
+  keywords = "Shubham Singh, SpaceX, post-training, evals, RL environments, RSI, financial markets, quantitative researcher, machine learning, algorithmic trading, statistical modeling, quantitative finance, LLM alignment, NYU graduate, published researcher, Exituity",
   image = "https://shubhamcodez.github.io/website/img_nvidia.png",
   type = "website",
   author = "Shubham Singh",
@@ -300,7 +300,7 @@ const SEO = ({
               "name": "What does Shubham Singh do?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Shubham Singh works at SpaceX on post-training and evals, building RL environments and data pipelines to make RSI for financial markets. Previously, he founded Exituity (an agentic platform for small-business M&A, wrapped up in Dec 2026) and worked on Post-Training & Human Data at xAI. He has published multiple research papers on AI alignment, LLM finetuning, and quantitative finance."
+                "text": "Shubham Singh works at SpaceX on post-training and evals, building RL environments and data pipelines to make RSI for financial markets. Previously, he founded Exituity (an agentic platform for small-business M&A, wrapped up in Dec 2026) and did quantitative research at Blockhouse and GoQuant. He has published multiple research papers on AI alignment, LLM finetuning, and quantitative finance."
               }
             },
             {

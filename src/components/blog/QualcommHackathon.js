@@ -2,7 +2,7 @@ const QualcommHackathon = {
   id: 19,
   title: "Qualcomm LM Studio Hackathon: Building AutoDoc for Automated Code Documentation",
   date: "2024-07-20",
-  description: "Developing AutoDoc at the Qualcomm LM Studio Hackathon—a tool that automatically creates documentation and tests for code, with an interface to interact and find code snippets.",
+  description: "Developing AutoDoc at the Qualcomm LM Studio Hackathon, a tool that automatically creates documentation and tests for code, with an interface to interact and find code snippets.",
   content: `
     <div class="blog-image-container">
       <img 
@@ -15,7 +15,7 @@ const QualcommHackathon = {
     <h2>Qualcomm LM Studio Hackathon: Building AutoDoc for Automated Code Documentation</h2>
     <p><em>Published on July 20, 2024</em></p>
 
-    <p>At the Qualcomm LM Studio Hackathon, I built AutoDoc—a tool designed to automatically generate documentation and tests for code, while also providing an intuitive interface to interact with and search across entire codebases. The project leveraged language models to automate one of the most time-consuming aspects of software development: maintaining comprehensive documentation.</p>
+    <p>At the Qualcomm LM Studio Hackathon, I built AutoDoc, a tool designed to automatically generate documentation and tests for code, while also providing an intuitive interface to interact with and search across entire codebases. The project leveraged language models to automate one of the most time-consuming aspects of software development: maintaining comprehensive documentation.</p>
 
     <h3>The Problem</h3>
     <p>Documentation is often an afterthought in software development. As codebases grow, documentation becomes outdated, incomplete, or missing entirely. This creates several problems:</p>
@@ -68,7 +68,7 @@ const QualcommHackathon = {
     <h3>Key Features</h3>
     <p>What made AutoDoc particularly useful was its ability to understand context. Rather than generating generic documentation, it analyzed how functions were actually used in the codebase and generated documentation that reflected real-world usage patterns.</p>
 
-    <p>The search interface was especially powerful—developers could ask questions like "How do I authenticate users?" or "Where is error handling implemented?" and get relevant code snippets with explanations.</p>
+    <p>The search interface was especially powerful: developers could ask questions like "How do I authenticate users?" or "Where is error handling implemented?" and get relevant code snippets with explanations.</p>
 
     <h3>Challenges and Learnings</h3>
     <p>Building AutoDoc in a hackathon timeframe required making smart trade-offs. The most challenging aspect was ensuring that generated documentation was accurate and useful, not just syntactically correct. This required careful prompt engineering and validation logic.</p>

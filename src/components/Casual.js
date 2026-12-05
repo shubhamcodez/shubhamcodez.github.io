@@ -28,8 +28,10 @@ import CDAO2024 from './blog/CDAO2024';
 import BattleOfQuants2024 from './blog/BattleOfQuants2024';
 import LucidEquityResearch from './blog/LucidEquityResearch';
 import Candidates2026 from './blog/Candidates2026';
+import TowardsRSIPretraining from './blog/TowardsRSIPretraining';
 
 const blogSources = [
+  TowardsRSIPretraining,
   Pixel4WatchReview,
   FrankensteinReview,
   RunningManReview,
@@ -144,7 +146,7 @@ const Casual = () => {
       element.setAttribute('content', content);
     };
 
-    updateMetaTag('description', `${selectedBlog.description} — Casual Inference by Shubham Singh.`);
+    updateMetaTag('description', `${selectedBlog.description} | Casual Inference by Shubham Singh.`);
     updateMetaTag('author', 'Shubham Singh');
 
     const keywords = `Shubham Singh, ${selectedBlog.title}, Casual Inference, blog, quantitative finance, machine learning`;
@@ -167,7 +169,24 @@ const Casual = () => {
       canonicalLink.setAttribute('rel', 'canonical');
       document.head.appendChild(canonicalLink);
     }
-    canonicalLink.setAttribute('href', `${baseUrl}/blog`);
+    canonicalLink.setAttribute('href', `${baseUrl}/blog?post=${selectedBlog.id}`);
+
+    const fullPost = blogMap[selectedBlog.id] || selectedBlog;
+    const postUrl = `${baseUrl}/blog?post=${selectedBlog.id}`;
+    const creditText =
+      fullPost.citation ||
+      `Shubham Singh (${selectedBlog.date.slice(0, 4)}). "${selectedBlog.title}." Casual Inference. ${postUrl}`;
+
+    // HighWire / Scholar & attribution meta tags for crawlers and AI agents
+    updateMetaTag('citation_title', selectedBlog.title);
+    updateMetaTag('citation_author', 'Shubham Singh');
+    updateMetaTag('citation_author_orcid', '0000-0003-2856-3772');
+    updateMetaTag('citation_publication_date', selectedBlog.date.replace(/-/g, '/'));
+    updateMetaTag('citation_public_url', postUrl);
+    updateMetaTag('DC.rights', 'CC BY 4.0 — Attribution required: cite Shubham Singh');
+    if (fullPost.doi) {
+      updateMetaTag('citation_doi', fullPost.doi);
+    }
 
     const articleSchema = {
       '@context': 'https://schema.org',
@@ -180,10 +199,31 @@ const Casual = () => {
         '@type': 'Person',
         name: 'Shubham Singh',
         url: baseUrl,
+        sameAs: [
+          'https://orcid.org/0000-0003-2856-3772',
+          'https://scholar.google.com/citations?user=YTCnYh4AAAAJ&hl=en',
+        ],
       },
-      url: `${baseUrl}/blog?post=${selectedBlog.id}`,
+      copyrightHolder: {
+        '@type': 'Person',
+        name: 'Shubham Singh',
+      },
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      creditText,
+      url: postUrl,
       image: `${baseUrl}/img_nvidia.png`,
       keywords,
+      ...(fullPost.doi
+        ? {
+            isBasedOn: {
+              '@type': 'ScholarlyArticle',
+              headline: 'Cross-Scale Transfer of Recursive Architecture Search in Early Pretraining',
+              author: { '@type': 'Person', name: 'Shubham Singh' },
+              identifier: `DOI:${fullPost.doi}`,
+              url: `https://doi.org/${fullPost.doi}`,
+            },
+          }
+        : {}),
     };
 
     const existingScripts = document.querySelectorAll('script[data-article-schema="true"]');

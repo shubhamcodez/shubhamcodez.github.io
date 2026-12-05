@@ -6,7 +6,7 @@ const KANAutoencoders = () => {
       <section className="paper-section">
         <h2>Background & Motivation</h2>
         <h3>Factor Models in Finance</h3>
-        <p>Factor models are central to quantitative finance and asset pricing—the study of how various systematic risk factors explain cross-sectional differences in asset returns. Traditional factor models, such as:</p>
+        <p>Factor models are central to quantitative finance and asset pricing, the study of how various systematic risk factors explain cross-sectional differences in asset returns. Traditional factor models, such as:</p>
         <ul>
           <li><strong>CAPM</strong> (Capital Asset Pricing Model)</li>
           <li><strong>Fama-French multi-factor models</strong></li>
@@ -17,13 +17,13 @@ const KANAutoencoders = () => {
           <li>They assume linear mappings from characteristics to exposures, which may miss complex nonlinear effects</li>
           <li>They either require predefined risk factors (like market, size, value) or fail to incorporate rich characteristic information effectively</li>
         </ul>
-        <p>This has motivated researchers to introduce <strong>machine learning (ML)</strong> into asset pricing to capture nonlinearities and latent structure. Deep learning methods such as <strong>autoencoders</strong> have been used to learn latent factors—but these often use <strong>Multilayer Perceptrons (MLPs)</strong> with fixed activations like ReLU, which lack interpretability and may underfit complex relationships.</p>
+        <p>This has motivated researchers to introduce <strong>machine learning (ML)</strong> into asset pricing to capture nonlinearities and latent structure. Deep learning methods such as <strong>autoencoders</strong> have been used to learn latent factors, but these often use <strong>Multilayer Perceptrons (MLPs)</strong> with fixed activations like ReLU, which lack interpretability and may underfit complex relationships.</p>
       </section>
 
       <section className="paper-section">
-        <h2>Kolmogorov–Arnold Networks (KANs)</h2>
+        <h2>Kolmogorov-Arnold Networks (KANs)</h2>
         <h3>What are KANs?</h3>
-        <p>Kolmogorov–Arnold Networks (KANs) are a new class of neural architectures based on the <strong>Kolmogorov–Arnold representation theorem</strong>, which states:</p>
+        <p>Kolmogorov-Arnold Networks (KANs) are a new class of neural architectures based on the <strong>Kolmogorov-Arnold representation theorem</strong>, which states:</p>
         <blockquote>
           Any continuous multivariate function can be exactly represented as a finite sum of continuous univariate functions of linear combinations of variables plus addition.
         </blockquote>
@@ -110,15 +110,15 @@ const KANAutoencoders = () => {
         <ul>
           <li>Asset returns are excess returns (over the risk-free rate)</li>
           <li>Characteristics include lagged variables (size, book-to-market, profitability, etc.)</li>
-          <li>Time period spans decades (1957–2016)</li>
+          <li>Time period spans decades (1957-2016)</li>
           <li>Pre-processing ensures no look-ahead bias by lagging characteristics appropriately</li>
         </ul>
 
         <h3>Baseline Models</h3>
         <p>Comparisons are made against:</p>
         <ul>
-          <li><strong>Fama-French (FF) factor models</strong> — classical linear factor models</li>
-          <li><strong>Conditional Autoencoder (CA)</strong> with MLPs — existing ML approach without KAN</li>
+          <li><strong>Fama-French (FF) factor models</strong>: classical linear factor models</li>
+          <li><strong>Conditional Autoencoder (CA)</strong> with MLPs: existing ML approach without KAN</li>
         </ul>
         <p>Models are evaluated with <strong>1, 3, and 6 latent factors</strong> to assess performance across different complexity levels.</p>
 
@@ -154,7 +154,7 @@ const KANAutoencoders = () => {
         <ul>
           <li>KAN-CA yields <strong>higher Sharpe ratios</strong> than CA, especially in higher factor dimensions</li>
           <li>Notably reaching <strong>Sharpe ratio of 0.96 in the 6-factor case</strong>, compared to 0.91 for CA</li>
-          <li>This demonstrates <strong>practical economic value</strong> — the model's predictions can translate into better risk-adjusted performance</li>
+          <li>This demonstrates <strong>practical economic value</strong>: the model's predictions can translate into better risk-adjusted performance</li>
         </ul>
         <p>Specific results show Sharpe ratios of 0.86-0.96 for KAN-CA compared to 0.84-0.91 for CA models.</p>
 
@@ -211,7 +211,7 @@ const KANAutoencoders = () => {
         <ul>
           <li>Regulatory compliance</li>
           <li>Explainability in automated trading</li>
-          <li>Ethical considerations for model deployment — especially in high-stakes financial contexts</li>
+          <li>Ethical considerations for model deployment: especially in high-stakes financial contexts</li>
         </ul>
       </section>
 
@@ -230,7 +230,7 @@ const KANAutoencoders = () => {
         <ol>
           <li><strong>Integrating modern neural architectures</strong> (KANs) with autoencoder frameworks in asset pricing</li>
           <li><strong>Demonstrating practical value</strong> with better predictive performance and economic utility</li>
-          <li><strong>Strengthening interpretability</strong>—a crucial but often neglected dimension in ML-based finance</li>
+          <li><strong>Strengthening interpretability</strong>, a crucial but often neglected dimension in ML-based finance</li>
         </ol>
         <p>By offering a flexible, interpretable approach to nonlinear factor exposure modeling, this work paves the way for richer, data-driven tools in portfolio management and risk assessment.</p>
       </section>

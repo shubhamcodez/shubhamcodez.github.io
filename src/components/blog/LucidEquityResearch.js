@@ -11,12 +11,12 @@ const LucidEquityResearch = {
         class="blog-image"
       />
     </div>
-    <h2>Equity Research Report – Lucid Group, Inc. (LCID)</h2>
+    <h2>Equity Research Report - Lucid Group, Inc. (LCID)</h2>
     <p><em>Electric Vehicles | United States | November 2025</em></p>
     <p><strong>Rating:</strong> Neutral / Hold</p>
-    <p><strong>Fair Value Estimate:</strong> $11–12 per share</p>
+    <p><strong>Fair Value Estimate:</strong> $11-12 per share</p>
     <p><strong>Current Price:</strong> ~$13.6</p>
-    <p><strong>Margin of Safety Required:</strong> 20–30%</p>
+    <p><strong>Margin of Safety Required:</strong> 20-30%</p>
 
     <div style="background-color: #fff3cd; border: 2px solid #ffc107; border-radius: 5px; padding: 15px; margin: 20px 0;">
       <p style="margin: 0; font-weight: bold; color: #856404;"><strong>⚠️ Disclaimer:</strong> This analysis is for informational and educational purposes only. This is not financial advice, investment advice, or a recommendation to buy, sell, or hold any security. All investments carry risk of loss. Please conduct your own research and consult with a qualified financial advisor before making any investment decisions.</p>
@@ -25,7 +25,7 @@ const LucidEquityResearch = {
     <h3>1. Executive Summary</h3>
     <p>Lucid Motors stands as one of the most technologically ambitious luxury EV manufacturers in the market today. The company has repeatedly demonstrated excellence in powertrain engineering, battery first-principles innovation, aerodynamics, and high-performance software systems. However, despite its engineering edge, Lucid remains fundamentally challenged by scale, unit economics, and persistent cash burn.</p>
     
-    <p>Our discounted cash flow (DCF) valuation—based on optimistic but structured assumptions—indicates a fair value of $11–12/share, implying Lucid is modestly overvalued at its current trading levels. While the company's long-term potential remains compelling, the near-to-medium-term financial profile suggests risk-adjusted returns are limited without a substantial margin-of-safety buffer.</p>
+    <p>Our discounted cash flow (DCF) valuation, based on optimistic but structured assumptions, indicates a fair value of $11-12/share, implying Lucid is modestly overvalued at its current trading levels. While the company's long-term potential remains compelling, the near-to-medium-term financial profile suggests risk-adjusted returns are limited without a substantial margin-of-safety buffer.</p>
     
     <p>Given the juxtaposition of groundbreaking technology and significant execution risk, we initiate coverage with a Neutral/Hold rating.</p>
 
@@ -42,8 +42,8 @@ const LucidEquityResearch = {
     </ul>
     <p>If Lucid executes its vision and achieves sustainable volume scaling, the company could evolve into a high-margin, technology-forward EV player similar to early-stage Tesla.</p>
 
-    <h4>2.2 Why the stock is not cheap—yet</h4>
-    <p>Despite strong engineering, Lucid's unit economics are severely negative. The Q3 2025 free cash flow burn of –$955M in a single quarter underscores the magnitude of operating inefficiencies. Even projecting very optimistic revenue growth (+45% annually for 5 years) and a meaningful improvement in free cash flow margins (-80% → +10%), the intrinsic value still fails to match the current market price.</p>
+    <h4>2.2 Why the stock is not cheap, yet</h4>
+    <p>Despite strong engineering, Lucid's unit economics are severely negative. The Q3 2025 free cash flow burn of -$955M in a single quarter underscores the magnitude of operating inefficiencies. Even projecting very optimistic revenue growth (+45% annually for 5 years) and a meaningful improvement in free cash flow margins (-80% → +10%), the intrinsic value still fails to match the current market price.</p>
     
     <p>Lucid must:</p>
     <ul>
@@ -69,25 +69,25 @@ const LucidEquityResearch = {
         <tr>
           <td style="padding: 10px; border: 1px solid #ddd;">Q3 2025</td>
           <td style="padding: 10px; border: 1px solid #ddd;">$336.6M</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">≈ –$978M</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">Deliveries +47% YoY, FCF –$955M; modest sequential margin improvement.</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">≈ -$978M</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">Deliveries +47% YoY, FCF -$955M; modest sequential margin improvement.</td>
         </tr>
         <tr>
           <td style="padding: 10px; border: 1px solid #ddd;">Q2 2025</td>
           <td style="padding: 10px; border: 1px solid #ddd;">$259.4M</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">≈ –$900M</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">≈ -$900M</td>
           <td style="padding: 10px; border: 1px solid #ddd;">Deliveries +38% YoY; losses remain steep.</td>
         </tr>
         <tr>
           <td style="padding: 10px; border: 1px solid #ddd;">Q1 2025</td>
           <td style="padding: 10px; border: 1px solid #ddd;">$235M</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">≈ –$731M</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">≈ -$731M</td>
           <td style="padding: 10px; border: 1px solid #ddd;">Continued manufacturing inefficiencies.</td>
         </tr>
         <tr>
           <td style="padding: 10px; border: 1px solid #ddd;">Q4 2024</td>
           <td style="padding: 10px; border: 1px solid #ddd;">$234M</td>
-          <td style="padding: 10px; border: 1px solid #ddd;">≈ –$637M</td>
+          <td style="padding: 10px; border: 1px solid #ddd;">≈ -$637M</td>
           <td style="padding: 10px; border: 1px solid #ddd;">Tepid revenue base before 2025 ramp.</td>
         </tr>
       </tbody>
@@ -95,17 +95,17 @@ const LucidEquityResearch = {
     
     <p><strong>TTM revenue:</strong> ≈ $1.07B</p>
     <p><strong>TTM growth:</strong> ~45.9%</p>
-    <p><strong>FCF margin:</strong> deeply negative, around –200–300% depending on quarter.</p>
+    <p><strong>FCF margin:</strong> deeply negative, around -200-300% depending on quarter.</p>
     
     <p>Lucid's financials reflect early-stage, capital-intensive automotive scaling without the demand breadth or operational efficiency seen in Tesla's analogous early ramp.</p>
 
-    <h3>4. Valuation – Discounted Cash Flow (DCF)</h3>
+    <h3>4. Valuation - Discounted Cash Flow (DCF)</h3>
     
     <h4>4.1 Overview of assumptions</h4>
     <ul>
       <li>Starting revenue: $1.07B</li>
       <li>Next 5-year revenue growth: +45% annually</li>
-      <li>FCF margins improve from –80% → +10% by Year 5</li>
+      <li>FCF margins improve from -80% → +10% by Year 5</li>
       <li>Discount rate (r): 11%</li>
       <li>Terminal growth: 3%</li>
       <li>Shares outstanding: 312M</li>
@@ -138,8 +138,8 @@ const LucidEquityResearch = {
         </tr>
       </thead>
       <tbody>
-        <tr><td style="padding: 10px; border: 1px solid #ddd;">1</td><td style="padding: 10px; border: 1px solid #ddd;">–80%</td><td style="padding: 10px; border: 1px solid #ddd;">–$1.25B</td></tr>
-        <tr><td style="padding: 10px; border: 1px solid #ddd;">2</td><td style="padding: 10px; border: 1px solid #ddd;">–40%</td><td style="padding: 10px; border: 1px solid #ddd;">–$0.91B</td></tr>
+        <tr><td style="padding: 10px; border: 1px solid #ddd;">1</td><td style="padding: 10px; border: 1px solid #ddd;">-80%</td><td style="padding: 10px; border: 1px solid #ddd;">-$1.25B</td></tr>
+        <tr><td style="padding: 10px; border: 1px solid #ddd;">2</td><td style="padding: 10px; border: 1px solid #ddd;">-40%</td><td style="padding: 10px; border: 1px solid #ddd;">-$0.91B</td></tr>
         <tr><td style="padding: 10px; border: 1px solid #ddd;">3</td><td style="padding: 10px; border: 1px solid #ddd;">0%</td><td style="padding: 10px; border: 1px solid #ddd;">$0</td></tr>
         <tr><td style="padding: 10px; border: 1px solid #ddd;">4</td><td style="padding: 10px; border: 1px solid #ddd;">+5%</td><td style="padding: 10px; border: 1px solid #ddd;">+$0.24B</td></tr>
         <tr><td style="padding: 10px; border: 1px solid #ddd;">5</td><td style="padding: 10px; border: 1px solid #ddd;">+10%</td><td style="padding: 10px; border: 1px solid #ddd;">+$0.71B</td></tr>
@@ -148,19 +148,19 @@ const LucidEquityResearch = {
 
     <h4>4.4 Terminal value</h4>
     <p>Terminal FCF = 0.73B</p>
-    <p>TV = 0.73B / (0.11 – 0.03) = $9.1B</p>
+    <p>TV = 0.73B / (0.11 - 0.03) = $9.1B</p>
 
     <h4>4.5 Present value</h4>
     <ul>
-      <li>PV of 5-year FCFs: –$1.29B</li>
+      <li>PV of 5-year FCFs: -$1.29B</li>
       <li>PV of terminal value: $4.86B</li>
       <li>Implied equity value: $3.57B</li>
-      <li>Per-share fair value: $11–12</li>
+      <li>Per-share fair value: $11-12</li>
     </ul>
 
     <h4>4.6 Interpretation</h4>
     <p>Even under generous assumptions, Lucid appears fully valued to slightly overvalued.</p>
-    <p>Under more realistic assumptions (slower margin improvement), fair value degenerates toward $5–8/share, and under pessimistic conditions, value approaches zero due to persistent burn.</p>
+    <p>Under more realistic assumptions (slower margin improvement), fair value degenerates toward $5-8/share, and under pessimistic conditions, value approaches zero due to persistent burn.</p>
 
     <h3>5. Competitive Landscape</h3>
     
@@ -204,13 +204,13 @@ const LucidEquityResearch = {
     <ul>
       <li>Severe cash burn and negative FCF.</li>
       <li>Limited scale effects: high manufacturing costs per unit.</li>
-      <li>Pricing limited to luxury segment—restricts addressable market.</li>
+      <li>Pricing limited to luxury segment, restricts addressable market.</li>
       <li>Single plant dependence introduces operational concentration risk.</li>
     </ul>
 
     <h4>Opportunities</h4>
     <ul>
-      <li>Lucid Gravity SUV—potentially unlocks large TAM in premium SUV market.</li>
+      <li>Lucid Gravity SUV, potentially unlocks large TAM in premium SUV market.</li>
       <li>Licensing powertrain tech to other OEMs.</li>
       <li>Middle-market EV offerings to expand volume.</li>
       <li>Global expansion (Middle East, Europe, Asia).</li>
@@ -221,9 +221,9 @@ const LucidEquityResearch = {
     <ul>
       <li>EV macro slowdown (rates, financing, consumer sentiment).</li>
       <li>Price wars triggered by Tesla, BYD, and Chinese EVs.</li>
-      <li>Supply chain constraints—battery materials especially.</li>
-      <li>Capital market dependence—potential future dilution.</li>
-      <li>Execution risk—manufacturing ramp must be flawless.</li>
+      <li>Supply chain constraints, battery materials especially.</li>
+      <li>Capital market dependence, potential future dilution.</li>
+      <li>Execution risk, manufacturing ramp must be flawless.</li>
     </ul>
 
     <h3>7. Management Analysis</h3>
@@ -279,15 +279,15 @@ const LucidEquityResearch = {
       <li>Broader EV slowdown may constrain Lucid's growth narrative.</li>
     </ul>
 
-    <h3>9. Prospective Outlook (2026–2030)</h3>
+    <h3>9. Prospective Outlook (2026-2030)</h3>
     
     <h4>Bull Case (30%)</h4>
     <ul>
       <li>Gravity SUV is a hit; deliveries scale quickly</li>
-      <li>FCF margin improves to +12–15% by 2030</li>
+      <li>FCF margin improves to +12-15% by 2030</li>
       <li>Revenue CAGR exceeds 40%</li>
       <li>Licensing of powertrains becomes sizable</li>
-      <li><strong>Fair value: $20–28/share</strong></li>
+      <li><strong>Fair value: $20-28/share</strong></li>
     </ul>
 
     <h4>Base Case (50%)</h4>
@@ -295,7 +295,7 @@ const LucidEquityResearch = {
       <li>Growth remains strong but profitability lags</li>
       <li>FCF turns positive around 2029</li>
       <li>Market-share remains niche luxury segment</li>
-      <li><strong>Fair value: $11–15/share</strong></li>
+      <li><strong>Fair value: $11-15/share</strong></li>
     </ul>
 
     <h4>Bear Case (20%)</h4>
@@ -303,21 +303,21 @@ const LucidEquityResearch = {
       <li>Persistent negative margins</li>
       <li>Ongoing capital raises + dilution</li>
       <li>Competition overwhelms demand</li>
-      <li><strong>Fair value: $0–5/share</strong></li>
+      <li><strong>Fair value: $0-5/share</strong></li>
     </ul>
 
     <h3>10. Margin of Safety</h3>
     <p>Given Lucid's extremely high uncertainty profile, a prudent long-term investor would demand:</p>
     <ul>
-      <li>20–30% discount to intrinsic value for buying</li>
-      <li>10–20% premium for selling</li>
+      <li>20-30% discount to intrinsic value for buying</li>
+      <li>10-20% premium for selling</li>
     </ul>
-    <p>Since fair value is ~$11–12 and the stock trades at ~$13.6, Lucid does not offer an adequate margin of safety for new capital.</p>
+    <p>Since fair value is ~$11-12 and the stock trades at ~$13.6, Lucid does not offer an adequate margin of safety for new capital.</p>
 
     <h3>11. Final Recommendation</h3>
     <p><strong>Rating: HOLD / NEUTRAL</strong></p>
-    <p><strong>Fair Value: $11–12/share</strong></p>
-    <p><strong>Upside from current: –15% to –20%</strong></p>
+    <p><strong>Fair Value: $11-12/share</strong></p>
+    <p><strong>Upside from current: -15% to -20%</strong></p>
     
     <p>Lucid remains one of the most technologically impressive EV manufacturers in the world. However, superior engineering alone does not guarantee shareholder returns. Without substantial improvements in scale, cost structure, and margin profile, the business cannot justify a materially higher valuation.</p>
     

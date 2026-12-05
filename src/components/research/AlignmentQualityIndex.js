@@ -26,8 +26,8 @@ const AlignmentQualityIndex = () => {
         </ol>
 
         <h3>Clustering Metrics</h3>
-        <p><strong>Xie–Beni Index (XBI):</strong> Favors <strong>compact clusters</strong> that are <strong>well separated</strong> (lower is better).</p>
-        <p><strong>Calinski–Harabasz Index (CHI):</strong> Favors strong <strong>between-cluster dispersion</strong> relative to within-cluster dispersion (higher is better).</p>
+        <p><strong>Xie-Beni Index (XBI):</strong> Favors <strong>compact clusters</strong> that are <strong>well separated</strong> (lower is better).</p>
+        <p><strong>Calinski-Harabasz Index (CHI):</strong> Favors strong <strong>between-cluster dispersion</strong> relative to within-cluster dispersion (higher is better).</p>
 
         <h3>Composite AQI Score</h3>
         <p>The final score combines both metrics:</p>

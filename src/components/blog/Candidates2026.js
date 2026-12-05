@@ -22,7 +22,7 @@ const Candidates2026 = {
     <h3>The ELO Rating System</h3>
     <p>If you're familiar with chess, you've heard of the Elo rating. Elo ratings are often treated as rankings, but at their core, Elo is a probability model.</p>
 
-    <p>Given two players, Elo estimates the expected score of a game — how many points one player should score on average against the other over many games. This expected score accounts for wins, draws, and losses, rather than predicting a single outcome.</p>
+    <p>Given two players, Elo estimates the expected score of a game, how many points one player should score on average against the other over many games. This expected score accounts for wins, draws, and losses, rather than predicting a single outcome.</p>
 
     <p>The standard Elo formula for Player A's expected score is:</p>
 
@@ -32,25 +32,25 @@ const Candidates2026 = {
 
     <p>Here, Rating(PlayerA) and Ratings(PlayerB) are the players' ratings. If both players are equally rated, each is expected to score 0.5 points per game. A higher rating increases expected score, but only gradually, small rating differences create small, persistent advantages.</p>
 
-    <p>In tournaments like the Candidates, those small edges matter. Players face elite opposition, White has a measurable first-move advantage, and tiny rating differences can compound over 14 rounds — making probabilistic modeling far more informative than simple rankings.</p>
+    <p>In tournaments like the Candidates, those small edges matter. Players face elite opposition, White has a measurable first-move advantage, and tiny rating differences can compound over 14 rounds, making probabilistic modeling far more informative than simple rankings.</p>
 
     <p>As of the latest classical ratings, here's the Elo ratings of the Candidate tournament candidates:</p>
 
     <ul style="padding-left: 20px; list-style: disc;">
-      <li><strong>Hikaru Nakamura</strong> — 2810</li>
-      <li><strong>Fabiano Caruana</strong> — 2795</li>
-      <li><strong>Anish Giri</strong> — 2760</li>
-      <li><strong>Rameshbabu Praggnanandhaa</strong> — 2758</li>
-      <li><strong>Wei Yi</strong> — 2754</li>
-      <li><strong>Javokhir Sindarov</strong> — 2726</li>
-      <li><strong>Andrey Esipenko</strong> — 2698</li>
-      <li><strong>Matthias Blübaum</strong> — 2679</li>
+      <li><strong>Hikaru Nakamura</strong>: 2810</li>
+      <li><strong>Fabiano Caruana</strong>: 2795</li>
+      <li><strong>Anish Giri</strong>: 2760</li>
+      <li><strong>Rameshbabu Praggnanandhaa</strong>: 2758</li>
+      <li><strong>Wei Yi</strong>: 2754</li>
+      <li><strong>Javokhir Sindarov</strong>: 2726</li>
+      <li><strong>Andrey Esipenko</strong>: 2698</li>
+      <li><strong>Matthias Blübaum</strong>: 2679</li>
     </ul>
 
     <h3>Monte Carlo Simulation</h3>
     <p>A Monte Carlo simulation is a technique used to model uncertain systems by repeatedly simulating them with random outcomes and observing the distribution of results. Instead of predicting a single outcome, it asks: what happens if we run this scenario many times under the same assumptions?</p>
 
-    <p>In this analysis, each Monte Carlo iteration simulates one full Candidates Tournament. The tournament structure is fixed: eight players compete in a double round-robin, meaning each player faces every other player twice — once with White and once with Black — for a total of 56 games.</p>
+    <p>In this analysis, each Monte Carlo iteration simulates one full Candidates Tournament. The tournament structure is fixed: eight players compete in a double round-robin, meaning each player faces every other player twice, once with White and once with Black, for a total of 56 games.</p>
 
     <p>For every game, the outcome (win, draw, or loss) is sampled randomly based on the players' Elo ratings, adjusted for White's first-move advantage. Higher-rated players have a higher probability of scoring, but upsets and draws remain possible, reflecting real tournament uncertainty.</p>
 
@@ -66,19 +66,19 @@ const Candidates2026 = {
     <p>After running 10,000 Monte Carlo simulations of the full double round-robin Candidates Tournament, we estimate each player's chance of finishing in 1st place as follows:</p>
 
     <ul style="padding-left: 20px; list-style: disc;">
-      <li><strong>Hikaru Nakamura</strong> — 35.69%</li>
-      <li><strong>Fabiano Caruana</strong> — 26.87%</li>
-      <li><strong>Anish Giri</strong> — 11.01%</li>
-      <li><strong>Rameshbabu Praggnanandhaa</strong> — 10.27%</li>
-      <li><strong>Wei Yi</strong> — 9.47%</li>
-      <li><strong>Javokhir Sindarov</strong> — 4.10%</li>
-      <li><strong>Andrey Esipenko</strong> — 1.70%</li>
-      <li><strong>Matthias Blübaum</strong> — 0.90%</li>
+      <li><strong>Hikaru Nakamura</strong>: 35.69%</li>
+      <li><strong>Fabiano Caruana</strong>: 26.87%</li>
+      <li><strong>Anish Giri</strong>: 11.01%</li>
+      <li><strong>Rameshbabu Praggnanandhaa</strong>: 10.27%</li>
+      <li><strong>Wei Yi</strong>: 9.47%</li>
+      <li><strong>Javokhir Sindarov</strong>: 4.10%</li>
+      <li><strong>Andrey Esipenko</strong>: 1.70%</li>
+      <li><strong>Matthias Blübaum</strong>: 0.90%</li>
     </ul>
 
     <p>These values represent the fraction of simulated tournaments where each player ended with the highest score (with ties for first split evenly among tied players). From our simulations, Hikaru Nakamura seems to be the clear favorite to win the tournament.</p>
 
-    <p>This simulation is intentionally simple, It assumes fixed player strength throughout the tournament and treats each game as independent, with outcomes determined only through statistical aspects. It does not model fatigue, psychological pressure, opening preparation, or momentum — all of which matter in real tournaments.</p>
+    <p>This simulation is intentionally simple, It assumes fixed player strength throughout the tournament and treats each game as independent, with outcomes determined only through statistical aspects. It does not model fatigue, psychological pressure, opening preparation, or momentum, all of which matter in real tournaments.</p>
 
     <p>Because of that, the results should not be read as predictions of what will happen, but rather as estimates of what tends to happen under reasonable probabilistic assumptions.</p>
 

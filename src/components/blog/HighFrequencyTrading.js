@@ -9,7 +9,7 @@ const HighFrequencyTrading = {
     <p>Microstructure models, optimal execution, and the physics of market making.</p>
     
     <h3>Introduction to Market Microstructure</h3>
-    <p>High-frequency trading operates at time scales where market microstructure—the mechanics of how orders are matched and prices are formed—becomes the dominant factor. Understanding these dynamics requires models that capture order flow, inventory effects, and information asymmetry.</p>
+    <p>High-frequency trading operates at time scales where market microstructure, the mechanics of how orders are matched and prices are formed, becomes the dominant factor. Understanding these dynamics requires models that capture order flow, inventory effects, and information asymmetry.</p>
     
     <h3>Kyle's Model of Informed Trading</h3>
     <p>Kyle's model provides a framework for understanding how informed traders optimally trade in the presence of market makers. The informed trader's strategy maximizes expected profit:</p>

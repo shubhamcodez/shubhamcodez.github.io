@@ -15,7 +15,7 @@ const AICAF2024 = {
     <h2>Moderating Reinforcement Learning in Finance Panel at AICAF 2024</h2>
     <p><em>Published on May 18, 2024</em></p>
 
-    <p>At AICAF'24 (AI in Computational Finance), I had the opportunity to moderate a panel on Reinforcement Learning in Finance—a topic at the intersection of my research interests in quantitative finance and machine learning. The experience was both challenging and rewarding, as I facilitated discussions among leading researchers and practitioners about the current state and future of RL in financial applications.</p>
+    <p>At AICAF'24 (AI in Computational Finance), I had the opportunity to moderate a panel on Reinforcement Learning in Finance, a topic at the intersection of my research interests in quantitative finance and machine learning. The experience was both challenging and rewarding, as I facilitated discussions among leading researchers and practitioners about the current state and future of RL in financial applications.</p>
 
     <h3>About AICAF</h3>
     <p>AICAF (AI in Computational Finance) is a conference that brings together researchers, practitioners, and students working at the intersection of artificial intelligence and finance. The conference covers topics ranging from algorithmic trading and risk management to market microstructure and regulatory technology.</p>
@@ -35,7 +35,7 @@ const AICAF2024 = {
     <h3>Key Discussion Points</h3>
     <p>As moderator, I guided discussions on several critical topics:</p>
 
-    <p><strong>1. Non-Stationarity in Financial Markets:</strong> Financial markets are inherently non-stationary—the distribution of returns changes over time. This poses significant challenges for RL algorithms trained on historical data. Panelists discussed approaches to address this, including online learning, distributional shift detection, and robust policy design.</p>
+    <p><strong>1. Non-Stationarity in Financial Markets:</strong> Financial markets are inherently non-stationary: the distribution of returns changes over time. This poses significant challenges for RL algorithms trained on historical data. Panelists discussed approaches to address this, including online learning, distributional shift detection, and robust policy design.</p>
 
     <p><strong>2. Sample Efficiency:</strong> Financial data is expensive and limited compared to domains like games or robotics. Panelists explored techniques for improving sample efficiency, including transfer learning, meta-learning, and simulation-based training.</p>
 

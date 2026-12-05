@@ -16,7 +16,7 @@ const PortfolioOptimization = {
       subject to: w<sup>T</sup>μ = μ<sub>p</sub>, w<sup>T</sup>1 = 1
     </p>
     
-    <p>yields the efficient frontier—portfolios that maximize return for a given level of risk. The solution:</p>
+    <p>yields the efficient frontier, portfolios that maximize return for a given level of risk. The solution:</p>
     
     <p style="text-align: center; font-family: 'Courier New', monospace; padding: 15px; background-color: var(--card-background-color); border-left: 3px solid var(--primary); margin: 20px 0;">
       w* = (1/D)[B(Σ<sup>-1</sup>1) - A(Σ<sup>-1</sup>μ)] + (μ<sub>p</sub>/D)[C(Σ<sup>-1</sup>μ) - A(Σ<sup>-1</sup>1)]
@@ -31,7 +31,7 @@ const PortfolioOptimization = {
       E[||w* - ŵ*||²] = O(1/T)
     </p>
     
-    <p>For N assets, we need T >> N² for reliable estimates. With monthly data and 100 assets, this requires centuries of history—clearly impractical.</p>
+    <p>For N assets, we need T >> N² for reliable estimates. With monthly data and 100 assets, this requires centuries of history, clearly impractical.</p>
     
     <h3>Shrinkage Estimators</h3>
     <p>Ledoit-Wolf shrinkage combines sample covariance with a structured target:</p>

@@ -2,7 +2,7 @@ const Pixel4WatchReview = {
     id: 14,
     title: "Google Pixel 4 : Review",
     date: "2025-11-29",
-    description: "A more engaging, story-driven review of the Pixel 4 Watch—covering step tracking, heart rate precision, sleep insights, design, and battery life.",
+    description: "A more engaging, story-driven review of the Pixel 4 Watch, covering step tracking, heart rate precision, sleep insights, design, and battery life.",
     content: `
     <div class="blog-image-container">
       <img 
@@ -15,7 +15,7 @@ const Pixel4WatchReview = {
     <h2>Google Pixel 4 : Review</h2>
     <p><em>Published on November 29, 2025</em></p>
 
-    <p>Over the past few weeks, the <strong>Pixel 4 Watch</strong> has quietly become the most personal piece of tech I own. It’s not just a smartwatch—it feels like a mini wellness coach, accountability partner, and productivity assistant wrapped into one sleek device.</p>
+    <p>Over the past few weeks, the <strong>Pixel 4 Watch</strong> has quietly become the most personal piece of tech I own. It’s not just a smartwatch, it feels like a mini wellness coach, accountability partner, and productivity assistant wrapped into one sleek device.</p>
 
     <p>I’m walking more. I’m sleeping better. And I’m paying real attention to my heart rate during workouts instead of guessing. Here’s why it works so well.</p>
 
@@ -36,7 +36,7 @@ const Pixel4WatchReview = {
 
     <h3>Smart Features Worth Highlighting</h3>
     <ul style="padding-left: 20px; list-style: disc;">
-      <li><strong>Google Assistant:</strong> Perfect for quick commands—timers, texts, reminders, you name it.</li>
+      <li><strong>Google Assistant:</strong> Perfect for quick commands, timers, texts, reminders, you name it.</li>
       <li><strong>Google Maps:</strong> Turn-by-turn navigation on your wrist is more convenient than it looks.</li>
       <li><strong>Google Wallet:</strong> Tap-to-pay is instant and surprisingly addictive.</li>
     </ul>
@@ -45,7 +45,7 @@ const Pixel4WatchReview = {
     <p>The Pixel 4 Watch is lightweight, minimal, and comfortable enough to forget you’re wearing it. The Roboto-inspired interface is clean and the OLED screen is bright outdoors but soft at night.</p>
 
     <h3>Final Verdict</h3>
-    <p>The Pixel 4 Watch isn’t just another smartwatch—it’s a health-first lifestyle companion that blends beautifully into your day. If you’re someone who wants actionable health insights, a polished Android experience, and a clean design, it’s absolutely worth considering.</p>
+    <p>The Pixel 4 Watch isn’t just another smartwatch, it’s a health-first lifestyle companion that blends beautifully into your day. If you’re someone who wants actionable health insights, a polished Android experience, and a clean design, it’s absolutely worth considering.</p>
 
     <h3>Should You Buy It?</h3>
     <p>If you want a stylish, reliable smartwatch that helps improve your habits and integrates seamlessly with Google’s ecosystem, the Pixel 4 Watch is a fantastic choice.</p>
