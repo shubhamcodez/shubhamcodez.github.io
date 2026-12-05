@@ -8,6 +8,7 @@ import KANAutoencoders from './research/KANAutoencoders';
 import BitcoinRiskFactors from './research/BitcoinRiskFactors';
 import TransformerEthereum from './research/TransformerEthereum';
 import BrainVoxGen from './research/BrainVoxGen';
+import ClimateResilientAgriculture from './research/ClimateResilientAgriculture';
 
 const papers = {
   'cross-scale-recursive-architecture-search': {
@@ -125,12 +126,15 @@ const papers = {
   'climate-resilient-agriculture': {
     id: 'climate-resilient-agriculture',
     title: 'Identifying Climate-resilient Agricultural Practices in India Through Positive Deviance Analysis of Soil Moisture, Temperature, and Precipitation Anomalies in Telangana',
-    authors: 'S Singh',
+    authors: 'Shubham Singh',
+    institution: 'Department of Computer Engineering, Bharati Vidyapeeth Deemed to be University, Pune, India',
     year: '2023',
-    venue: 'International Journal of Engineering Applied Sciences and Technology 7(10)',
+    venue: 'International Journal of Engineering Applied Sciences and Technology 7(10), pp. 175–183',
+    doi: '10.33564/IJEAST.2023.v07i10.026',
+    website: 'https://dicra.undp.org.in/',
     image: '/research/geo.png',
-    keywords: 'Climate Resilience, Agriculture, India, Telangana, Soil Moisture, Temperature Analysis, Precipitation, Environmental Science, Data Analysis',
-    abstract: 'This study uses positive deviance analysis to identify climate-resilient agricultural practices in Telangana, India, by analyzing soil moisture, temperature, and precipitation anomalies.',
+    keywords: 'Data Science, Climate Change, Agriculture, Data Powered Positive Deviance, Geospatial Science, Telangana, Soil Moisture, STL Decomposition',
+    abstract: 'This study presents an analysis of the impact of climate change on several factors that affect agricultural output such as soil moisture, temperature anomalies, and precipitation anomalies. The project utilizes data-powered positive deviance (DPPD) to identify farmers who are achieving better values of the aforementioned factors despite similar geographical conditions. The findings are then used to devise policies to assist other farmers in adopting similar practices. The methodology used in the study applies seasonal-trend decomposition using the loess (STL) method to analyze temporal trends of weather variables across a specific region, using data collected from various sources, such as satellite imagery and weather station readings in the state of Telangana. Similar studies done across the world demonstrate an improvement in crop yields and an increase in the resilience of farms from rapid climate change.',
     arxivId: null,
     citations: null
   }
@@ -500,6 +504,8 @@ const PaperDetail = () => {
           {paper.id === 'transformer-ethereum' && <TransformerEthereum />}
 
           {paper.id === 'brainvoxgen' && <BrainVoxGen />}
+
+          {paper.id === 'climate-resilient-agriculture' && <ClimateResilientAgriculture />}
 
           <section className="paper-section">
             <h2>Keywords</h2>

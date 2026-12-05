@@ -147,10 +147,11 @@ const RESEARCH_PAPERS = [
     pubDate: '2023',
     isoDate: '2023',
     venue: 'International Journal of Engineering Applied Sciences and Technology 7(10)',
-    externalUrl: `${BASE_URL}/research/climate-resilient-agriculture`,
+    doi: '10.33564/IJEAST.2023.v07i10.026',
+    externalUrl: 'https://doi.org/10.33564/IJEAST.2023.v07i10.026',
     bibtexKey: 'singh2023climate',
     abstract:
-      'Uses positive deviance analysis across soil moisture, temperature, and precipitation anomalies to identify climate-resilient agricultural practices in Telangana, India.',
+      'Uses positive deviance analysis and Loess STL decomposition across soil moisture, temperature, and precipitation anomalies to identify climate-resilient agricultural practices across mandals in Telangana, India.',
   },
 ];
 

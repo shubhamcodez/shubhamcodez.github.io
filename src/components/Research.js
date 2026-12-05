@@ -107,6 +107,7 @@ const papersList = [
     year: '2023',
     featured: false,
     arxiv: null,
+    doi: '10.33564/IJEAST.2023.v07i10.026',
     image: 'geo.png',
     tags: 'Geospatial Anomalies · Remote Sensing · Positive Deviance',
   },

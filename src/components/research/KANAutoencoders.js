@@ -21,7 +21,7 @@ const ASSET_PRICING_RESULTS = [
   {
     metric: 'Long-Short Sharpe Ratio',
     role: 'Economic utility of decile spread portfolios',
-    ff1: '—', ff3: '—', ff6: '—',
+    ff1: 'N/A', ff3: 'N/A', ff6: 'N/A',
     ca1: '0.84', ca3: '0.87', ca6: '0.91',
     kan1: '0.86', kan3: '0.86', kan6: '0.96',
     best6: 'kan',
