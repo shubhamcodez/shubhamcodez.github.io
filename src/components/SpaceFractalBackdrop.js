@@ -139,8 +139,10 @@ vec2 landmarkDelta(vec2 scr, vec2 anchor, float minRes) {
 }
 
 // 1. Andromeda Galaxy (M31 + M32 & M110) — Upper-Left Deep Field
-void addAndromeda(vec2 scr, vec2 cssPx, float minRes, float time, inout vec3 col) {
-  vec2 d = landmarkDelta(scr, vec2(0.16, 0.82), minRes);
+void addAndromeda(vec2 scr, vec2 anchor, float rot, vec2 cssPx, float minRes, float time, inout vec3 col) {
+  vec2 d0 = landmarkDelta(scr, anchor, minRes);
+  float cr = cos(rot), sr = sin(rot);
+  vec2 d = vec2(cr * d0.x - sr * d0.y, sr * d0.x + cr * d0.y);
   float c = 0.829, s = 0.559;
   vec2 u = vec2(c * d.x + s * d.y, -s * d.x + c * d.y);
   if (abs(u.x) > 0.52 || abs(u.y) > 0.26) return;
@@ -193,20 +195,22 @@ void addAndromeda(vec2 scr, vec2 cssPx, float minRes, float time, inout vec3 col
   // Resolved micro-star associations sparkling inside Andromeda's outer arms
   vec3 resolvedArmStars = pixelStarField(cssPx * 1.35 + 19.0, 14.0, 211.0, time * 0.3, false) * starClusterMask * 0.85;
 
-  float wideHalo = 0.025 * exp(-rGal * 0.85) * smoothstep(2.35, 0.5, rGal);
-  float coreTotal = bulge * 0.42 * (0.44 + 0.56 * ext) + (m32 + m110) * 0.42;
+  float wideHalo = 0.012 * exp(-rGal * 0.85) * smoothstep(2.35, 0.5, rGal);
+  float coreTotal = bulge * 0.22 * (0.44 + 0.56 * ext) + (m32 + m110) * 0.22;
   col +=
     wideHalo * vec3(0.72, 0.82, 0.98) +
     coreTotal * vec3(1.02, 0.90, 0.72) +
-    diskLum * vec3(0.86, 0.88, 0.92) +
-    armBlue * vec3(0.64, 0.80, 1.05) +
-    h2Rose * vec3(0.95, 0.76, 0.62) +
-    resolvedArmStars * 0.40 * ext;
+    diskLum * 0.5 * vec3(0.86, 0.88, 0.92) +
+    armBlue * 0.5 * vec3(0.64, 0.80, 1.05) +
+    h2Rose * 0.5 * vec3(0.95, 0.76, 0.62) +
+    resolvedArmStars * 0.20 * ext;
 }
 
 // 2. Whirlpool Galaxy (M51 + interacting NGC 5195) — Lower-Left Deep Field
-void addWhirlpool(vec2 scr, vec2 cssPx, float minRes, float time, inout vec3 col) {
-  vec2 d = landmarkDelta(scr, vec2(0.15, 0.17), minRes);
+void addWhirlpool(vec2 scr, vec2 anchor, float rot, vec2 cssPx, float minRes, float time, inout vec3 col) {
+  vec2 d0 = landmarkDelta(scr, anchor, minRes);
+  float cr = cos(rot), sr = sin(rot);
+  vec2 d = vec2(cr * d0.x - sr * d0.y, sr * d0.x + cr * d0.y);
   float c = 0.939, s = -0.342;
   vec2 u = vec2(c * d.x + s * d.y, -s * d.x + c * d.y);
   if (abs(u.x) > 0.30 || abs(u.y) > 0.30) return;
@@ -241,39 +245,13 @@ void addWhirlpool(vec2 scr, vec2 cssPx, float minRes, float time, inout vec3 col
 
   vec3 armStars = pixelStarField(cssPx * 1.4 + 71.0, 15.0, 307.0, time * 0.3, false) * (env * arm) * 0.75;
 
-  float wideHalo = 0.02 * exp(-r * 0.82) * softEdge;
+  float wideHalo = 0.01 * exp(-r * 0.82) * softEdge;
   col = col * mix(1.0, ext, smoothstep(1.4, 0.2, r)) +
     wideHalo * vec3(0.70, 0.80, 0.96) +
-    (core * ext + comp) * 0.40 * vec3(1.02, 0.90, 0.72) +
-    blueArms * 0.42 * ext * vec3(0.66, 0.82, 1.06) +
-    pinkH2 * 0.20 * vec3(0.96, 0.78, 0.64) +
-    armStars * 0.35 * ext;
-}
-
-// 3. Sombrero Galaxy (M104) — Mid-Right Deep Field
-void addSombrero(vec2 scr, float minRes, inout vec3 col) {
-  vec2 d = landmarkDelta(scr, vec2(0.87, 0.47), minRes);
-  float c = 0.978, s = 0.208;
-  vec2 u = vec2(c * d.x + s * d.y, -s * d.x + c * d.y);
-  if (abs(u.x) > 0.26 || abs(u.y) > 0.18) return;
-
-  float rHalo = length(vec2(u.x / 0.060, u.y / 0.039));
-  float softEdge = smoothstep(2.65, 1.0, rHalo);
-  if (softEdge <= 0.001) return;
-
-  float halo = 0.40 * exp(-2.5 * pow(rHalo + 0.01, 0.45)) * softEdge;
-  float rDisk = length(vec2(u.x / 0.092, u.y / 0.009));
-  float disk = 0.38 * exp(-rDisk * 1.85) * smoothstep(2.2, 0.8, rDisk);
-
-  float rRing = length(vec2(u.x / 0.089, (u.y + 0.0023) / 0.0048));
-  float tex = fbm(vec2(u.x * 120.0, u.y * 400.0) + 3.7);
-  float ringBand = exp(-pow((rRing - 0.82) / 0.16, 2.0)) * smoothstep(0.004, -0.002, u.y) * softEdge;
-  float tau = ringBand * (0.85 + 0.65 * tex) * 3.4;
-  float ext = exp(-tau);
-
-  vec3 m104 = (halo + disk) * ext * vec3(1.04, 0.94, 0.78) +
-              (1.0 - ext) * ringBand * vec3(0.032, 0.018, 0.010);
-  col = col * mix(1.0, ext, ringBand) + m104 * 0.45;
+    (core * ext + comp) * 0.22 * vec3(1.02, 0.90, 0.72) +
+    blueArms * 0.24 * ext * vec3(0.66, 0.82, 1.06) +
+    pinkH2 * 0.10 * vec3(0.96, 0.78, 0.64) +
+    armStars * 0.18 * ext;
 }
 
 void main() {
@@ -283,14 +261,20 @@ void main() {
 
   // Screen coordinates [0..1] with subtle deep parallax
   vec2 scrBase = gl_FragCoord.xy / u_res;
-  vec2 parallax = u_mouse * 0.008 + vec2(0.0, u_scroll * 0.00006);
+  vec2 parallax = u_mouse * 0.008;
   vec2 scr = scrBase + parallax;
+
+  // Scrolling moves the camera through an endless field. Layers travel at different
+  // speeds so distant gas and galaxies drift slower than the foreground stars.
+  float worldPx = u_scroll * 0.55;
+  vec2 wscr = vec2(scr.x, scr.y - worldPx / cssRes.y);
+  vec2 wAspect = u_res / minRes;
 
   // 1. Pure pitch-black cosmic void
   vec3 col = vec3(0.0);
 
   // 2. Continuous Volumetric Emission Nebulae (Carina / Veil / Milky Way stream)
-  vec2 np = (scr - 0.5) * (u_res / minRes) * 3.4 + vec2(0.3, -0.1);
+  vec2 np = (wscr - 0.5) * wAspect * 3.4 + vec2(0.3, -0.1);
   vec2 q = vec2(fbm(np), fbm(np + vec2(5.2, 1.3)));
   vec2 r = vec2(fbm(np + 2.0 * q + vec2(1.7, 9.2)), fbm(np + 2.0 * q + vec2(8.3, 2.8)));
   float gas = fbm(np + 2.1 * r);
@@ -299,9 +283,12 @@ void main() {
   float dustRift = ridged(np * 2.1 - 1.5 * q + vec2(4.1, 7.3));
 
   // Sweeping galactic stream + subtle Orion/Carina & Veil pockets
-  float pCarina = exp(-dot(landmarkDelta(scr, vec2(0.82, 0.17), minRes) / vec2(0.28, 0.20), landmarkDelta(scr, vec2(0.82, 0.17), minRes) / vec2(0.28, 0.20)) * 1.4);
-  float pVeil   = exp(-dot(landmarkDelta(scr, vec2(0.14, 0.50), minRes) / vec2(0.22, 0.24), landmarkDelta(scr, vec2(0.14, 0.50), minRes) / vec2(0.22, 0.24)) * 1.5);
-  float mwBand  = exp(-pow(((scr.y - 0.14) + (scr.x - 0.10) * 0.60 - 0.50) / 0.26, 2.0)) * 0.42;
+  // Regions of gas and dust are drawn from low-frequency noise in world space, so new
+  // pockets and ribbons keep appearing as the page scrolls.
+  vec2 wp = wscr * wAspect;
+  float pCarina = smoothstep(0.54, 0.70, fbm(wp * 0.62 + vec2(11.3, 2.1)));
+  float pVeil   = smoothstep(0.54, 0.70, fbm(wp * 0.62 + vec2(-4.7, 9.9)));
+  float mwBand  = exp(-pow((fbm(wp * 0.45 + vec2(2.2, -6.3)) - 0.5) / 0.04, 2.0)) * 0.35;
 
   float heroCalm = 1.0 - 0.72 * exp(-length(landmarkDelta(scrBase, vec2(0.32, 0.72), minRes) / vec2(0.26, 0.16)) * 2.5);
   float env = clamp((pCarina * 0.72 + pVeil * 0.62 + mwBand) * heroCalm, 0.0, 1.0);
@@ -316,27 +303,41 @@ void main() {
 
   float warmZone = smoothstep(0.30, 0.72, r.y + pCarina * 0.22 - pVeil * 0.18);
   vec3 nebEmission =
-    cloudLum * mix(o3, ha, warmZone) * 0.11 +
-    cliffRidge * mix(vec3(0.42, 0.60, 0.86), s2Gold, warmZone * 0.72) * 0.13;
+    cloudLum * mix(o3, ha, warmZone) * 0.06 +
+    cliffRidge * mix(vec3(0.42, 0.60, 0.86), s2Gold, warmZone * 0.72) * 0.07;
 
   float pillarDust = pow(max(0.0, dustRift - 0.42) * 1.85, 2.1) * (pCarina * 0.75 + pVeil * 0.70 + mwBand * 0.55);
   float dustTrans = exp(-pillarDust * 2.8);
 
   // 3. Dense pinpoint background starbed (attenuated behind dark dust lanes!)
-  vec2 deepShift = u_mouse * 6.0 + vec2(0.0, -u_scroll * 0.04);
+  vec2 deepShift = u_mouse * 6.0;
   vec3 bgStars =
-    pixelStarField(cssPx + deepShift * 0.6, 42.0, 11.7, u_time * 0.5, false) * 0.42 +
-    pixelStarField(cssPx + deepShift, 74.0, 39.3, u_time * 0.7, false) * 0.64;
+    pixelStarField(cssPx + deepShift * 0.6 - vec2(0.0, u_scroll * 0.25), 42.0, 11.7, u_time * 0.5, false) * 0.42 +
+    pixelStarField(cssPx + deepShift - vec2(0.0, u_scroll * 0.40), 74.0, 39.3, u_time * 0.7, false) * 0.64;
 
   col += bgStars * dustTrans + nebEmission * (0.30 + 0.70 * dustTrans);
 
-  // 4. Embedded Famous Galaxies inside the same cosmic medium
-  addAndromeda(scr, cssPx + deepShift * 0.5, minRes, u_time, col);
-  addWhirlpool(scr, cssPx + deepShift * 0.5, minRes, u_time, col);
-  addSombrero(scr, minRes, col);
+  // 4. Galaxies placed one per world cell, so a fresh one drifts in as you scroll
+  vec2 wCss = cssPx - vec2(0.0, worldPx) + u_mouse * 3.0;
+  const float CELL = 0.95;
+  float cellIdx = floor(wscr.y / CELL);
+  for (int k = -1; k <= 1; k++) {
+    float cid = cellIdx + float(k);
+    float h1 = hash21(vec2(cid, 3.7));
+    float h2 = hash21(vec2(cid, 9.1));
+    float h3 = hash21(vec2(cid, 15.3));
+    float h4 = hash21(vec2(cid, 21.9));
+    vec2 anchor = vec2(0.10 + 0.80 * h2, (cid + 0.25 + 0.50 * h3) * CELL);
+    float rot = (h4 - 0.5) * 1.3;
+    if (h1 < 0.40) {
+      addAndromeda(wscr, anchor, rot, wCss, minRes, u_time, col);
+    } else if (h1 < 0.80) {
+      addWhirlpool(wscr, anchor, rot, wCss, minRes, u_time, col);
+    }
+  }
 
   // 5. Crisp foreground stars with telescope diffraction spikes
-  vec2 fgShift = u_mouse * 13.0 + vec2(0.0, -u_scroll * 0.08);
+  vec2 fgShift = u_mouse * 13.0 - vec2(0.0, u_scroll * 0.95);
   col += pixelStarField(cssPx + fgShift, 152.0, 83.1, u_time, true) * 0.88;
 
   // 6. ACES filmic tone-mapping + sRGB + 1/255 dithering
@@ -562,6 +563,7 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
 
     let pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     let scrollY = window.scrollY || 0;
+    let smoothScroll = scrollY;
 
     const resize = () => {
       width = window.innerWidth;
@@ -859,6 +861,7 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
       const t = (now - startTime) * 0.001;
       pointer.x += (pointer.tx - pointer.x) * 0.045;
       pointer.y += (pointer.ty - pointer.y) * 0.045;
+      smoothScroll += (scrollY - smoothScroll) * 0.14;
 
       if (glState) {
         const { gl, prog, uRes, uDpr, uTime, uMouse, uScroll } = glState;
@@ -867,7 +870,7 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
         gl.uniform1f(uDpr, glDpr);
         gl.uniform1f(uTime, t);
         gl.uniform2f(uMouse, pointer.x, -pointer.y);
-        gl.uniform1f(uScroll, scrollY);
+        gl.uniform1f(uScroll, smoothScroll);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       } else if (sCtxFallback) {
         sCtxFallback.fillStyle = '#000000';
