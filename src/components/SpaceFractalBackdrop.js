@@ -30,6 +30,10 @@ uniform float u_time;
 uniform vec2 u_mouse;
 uniform float u_scroll;
 
+// Background layer opacity (1.0 = original strength, lower = more subtle)
+const float NEBULA_OPACITY = 0.5;  // clouds / nebula gas & dust emission
+const float GALAXY_OPACITY = 0.5;  // Andromeda & Whirlpool emission
+
 vec2 hash2(vec2 p) {
   p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
   return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
@@ -197,13 +201,13 @@ void addAndromeda(vec2 scr, vec2 anchor, float rot, vec2 cssPx, float minRes, fl
 
   float wideHalo = 0.012 * exp(-rGal * 0.85) * smoothstep(2.35, 0.5, rGal);
   float coreTotal = bulge * 0.22 * (0.44 + 0.56 * ext) + (m32 + m110) * 0.22;
-  col +=
+  col += GALAXY_OPACITY * (
     wideHalo * vec3(0.72, 0.82, 0.98) +
     coreTotal * vec3(1.02, 0.90, 0.72) +
     diskLum * 0.5 * vec3(0.86, 0.88, 0.92) +
     armBlue * 0.5 * vec3(0.64, 0.80, 1.05) +
     h2Rose * 0.5 * vec3(0.95, 0.76, 0.62) +
-    resolvedArmStars * 0.20 * ext;
+    resolvedArmStars * 0.20 * ext);
 }
 
 // 2. Whirlpool Galaxy (M51 + interacting NGC 5195) — Lower-Left Deep Field
@@ -246,12 +250,12 @@ void addWhirlpool(vec2 scr, vec2 anchor, float rot, vec2 cssPx, float minRes, fl
   vec3 armStars = pixelStarField(cssPx * 1.4 + 71.0, 15.0, 307.0, time * 0.3, false) * (env * arm) * 0.75;
 
   float wideHalo = 0.01 * exp(-r * 0.82) * softEdge;
-  col = col * mix(1.0, ext, smoothstep(1.4, 0.2, r)) +
+  col = col * mix(1.0, ext, smoothstep(1.4, 0.2, r)) + GALAXY_OPACITY * (
     wideHalo * vec3(0.70, 0.80, 0.96) +
     (core * ext + comp) * 0.22 * vec3(1.02, 0.90, 0.72) +
     blueArms * 0.24 * ext * vec3(0.66, 0.82, 1.06) +
     pinkH2 * 0.10 * vec3(0.96, 0.78, 0.64) +
-    armStars * 0.18 * ext;
+    armStars * 0.18 * ext);
 }
 
 void main() {
@@ -315,7 +319,7 @@ void main() {
     pixelStarField(cssPx + deepShift * 0.6 - vec2(0.0, u_scroll * 0.25), 42.0, 11.7, u_time * 0.5, false) * 0.42 +
     pixelStarField(cssPx + deepShift - vec2(0.0, u_scroll * 0.40), 74.0, 39.3, u_time * 0.7, false) * 0.64;
 
-  col += bgStars * dustTrans + nebEmission * (0.30 + 0.70 * dustTrans);
+  col += bgStars * dustTrans + NEBULA_OPACITY * nebEmission * (0.30 + 0.70 * dustTrans);
 
   // 4. Galaxies placed one per world cell, so a fresh one drifts in as you scroll
   vec2 wCss = cssPx - vec2(0.0, worldPx) + u_mouse * 3.0;
