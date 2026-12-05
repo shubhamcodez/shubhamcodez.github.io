@@ -5,11 +5,13 @@
 .App {
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .cosmic-stage {
   position: fixed;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
   z-index: 0;
 }
@@ -32,6 +34,7 @@
   margin: 0 auto;
   padding: 0 28px;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -135,12 +138,49 @@
 
 @media (max-width: 720px) {
   .app-shell {
-    padding: 0 18px;
+    padding: 0 16px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
   }
   .site-header {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 12px;
+    padding: 16px 0 14px;
+    margin-bottom: var(--space-3);
+  }
+  .site-nav {
+    width: 100%;
+  }
+  /* Evenly spread nav pills across the full width with comfortable tap targets */
+  .site-nav > ul {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+  .site-nav > ul > li {
+    flex: 1 1 auto;
+    display: flex;
+  }
+  .site-nav > ul > li > a,
+  .site-nav > ul > li > .companies-dropdown-toggle {
+    width: 100%;
+    justify-content: center;
+    padding: 9px 6px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .app-shell {
+    padding: 0 12px;
+  }
+  .site-nav > ul > li > a,
+  .site-nav > ul > li > .companies-dropdown-toggle {
+    padding: 9px 4px;
+    font-size: 0.76rem;
+    gap: 3px;
   }
 }
 
@@ -457,10 +497,48 @@
   }
   .hero-fractal-dock {
     order: -1;
-    min-height: 275px;
+    min-height: 310px;
   }
   .fractal-stage-window {
-    min-height: 215px;
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-section {
+    padding: 0 0 36px;
+    gap: 18px;
+  }
+  .hero-headline {
+    max-width: none;
+    font-size: clamp(1.65rem, 7vw, 2rem);
+  }
+  .hero-bio {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .hero-quick-links {
+    gap: 8px 18px;
+  }
+  .hero-quick-links a {
+    padding: 4px 0;
+  }
+  .fractal-eq-caption {
+    max-width: 100%;
+    padding: 0 6px;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 400px) {
+  .fractal-seg-btn {
+    padding: 6px 9px;
+    font-size: 0.74rem;
   }
 }
 
@@ -1386,7 +1464,7 @@ th.paper-num {
    ========================================================================== */
 .blog-layout {
   display: grid;
-  grid-template-columns: 276px 1fr;
+  grid-template-columns: 276px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
@@ -1846,7 +1924,7 @@ th.paper-num {
 
 @media (max-width: 968px) {
   .blog-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .blog-sidebar {
     position: static;
@@ -2422,4 +2500,225 @@ th.paper-num {
 
 .social-link:hover {
   color: var(--ink);
+}
+
+/* ==========================================================================
+   Small-screen refinements (kept last so they win over base rules)
+   ========================================================================== */
+@media (max-width: 720px) {
+  /* Dropdown: bigger tap targets */
+  .companies-dropdown-menu {
+    min-width: 210px;
+  }
+  .dropdown-link {
+    padding: 12px 12px;
+  }
+
+  /* Performance: disable expensive backdrop blur on large translucent cards over the WebGL sky */
+  .module-card,
+  .ledger-list,
+  .research-card,
+  .paper-detail,
+  .blog-sidebar,
+  .blog-reader-card,
+  .quant-subnav,
+  .quant-page section,
+  .table-responsive,
+  .page-card,
+  .resume-sheet {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* Home cards & sections */
+  .module-card {
+    padding: 18px 16px 16px;
+  }
+  .workbench-grid {
+    gap: 14px;
+  }
+  .section-bar {
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .section-heading {
+    font-size: 1.15rem;
+  }
+
+  /* Page headers */
+  .page-header {
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+  }
+
+  /* Research */
+  .research-card {
+    padding: 16px;
+    gap: 14px;
+  }
+  .paper-detail {
+    padding: 18px 16px;
+  }
+  .paper-image-container {
+    width: 120px;
+    height: 104px;
+  }
+  .paper-svg {
+    min-width: 560px;
+  }
+  .paper-figure-canvas,
+  .paper-scan-grid-2,
+  .paper-scan-grid-3 {
+    padding: 14px 12px 10px;
+  }
+  .paper-heatmap-scroll {
+    padding: 12px 10px 8px;
+  }
+  .citation-bibtex {
+    font-size: 0.74rem;
+    padding: 12px;
+  }
+  .formula {
+    padding: 12px;
+    font-size: 0.82rem;
+  }
+
+  /* Blog */
+  .blog-layout {
+    gap: 16px;
+  }
+  .blog-sidebar {
+    max-height: 240px;
+  }
+  .blog-post-link {
+    padding: 11px 10px;
+  }
+  .blog-post-content {
+    font-size: 0.96rem;
+    line-height: 1.72;
+  }
+  .blog-post-content h2 {
+    font-size: 1.28rem;
+  }
+  .blog-post-content h3 {
+    font-size: 1.08rem;
+    margin-top: 24px;
+  }
+  .blog-post-content img,
+  .blog-post-content video,
+  .blog-post-content iframe,
+  .blog-post-content svg {
+    max-width: 100%;
+    height: auto;
+  }
+  .blog-post-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .blog-image {
+    width: 100%;
+  }
+  .blog-figure-head,
+  .blog-figure-body,
+  .blog-figcaption {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* Quant */
+  .quant-subnav {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .quant-subnav a {
+    padding: 8px 12px;
+  }
+  .quant-page section {
+    padding: 16px;
+  }
+  .page-card {
+    padding: 18px 16px;
+  }
+  .filter-container {
+    gap: 8px;
+  }
+  .filter-container select,
+  .filter-container input {
+    max-width: 100%;
+  }
+  .ml-3 {
+    margin-left: 0;
+  }
+
+  /* Resume */
+  .resume-name {
+    font-size: 1.4rem;
+  }
+  .resume-entry-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .resume-period {
+    white-space: normal;
+  }
+
+  /* Footer */
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px 0 calc(28px + env(safe-area-inset-bottom));
+  }
+  .social-links {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-size: 1.05rem;
+    margin-left: -6px;
+  }
+  .social-link + .social-link {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .paper-kpi-grid,
+  .blog-kpi-grid {
+    gap: 8px;
+  }
+  .paper-kpi-card,
+  .blog-kpi-card {
+    padding: 11px 11px 10px;
+  }
+  .paper-kpi-val,
+  .blog-kpi-val {
+    font-size: 0.98rem;
+  }
+  .rsi-funnel-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .research-card-thumb {
+    width: 84px;
+    height: 74px;
+  }
+}
+
+/* Touch devices: no sticky hover states on interactive pills/cards */
+@media (hover: none) {
+  .ledger-row:hover,
+  tr:hover td {
+    background: transparent;
+  }
+  .ledger-row:hover .ledger-arrow {
+    transform: none;
+  }
 }

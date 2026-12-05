@@ -12,6 +12,9 @@ html {
   scroll-behavior: smooth;
   background-color: #000000;
   color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 :root {
@@ -89,7 +92,13 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
+  overflow-wrap: break-word;
+}
+
+img {
+  max-width: 100%;
 }
 
 ::-webkit-scrollbar {
@@ -194,4 +203,35 @@ tr:hover td {
   font-size: 1.04rem;
   color: var(--color);
   line-height: 1.66;
+}
+
+/* ==========================================================================
+   Small-screen global adjustments
+   ========================================================================== */
+@media (max-width: 720px) {
+  :root {
+    --space-4: 20px;
+    --space-5: 28px;
+    --space-6: 40px;
+
+    /* Slightly more opaque glass, since card blur is disabled on small screens for performance */
+    --surface: linear-gradient(180deg, rgba(8, 10, 15, 0.82) 0%, rgba(4, 5, 8, 0.88) 100%);
+  }
+
+  body {
+    font-size: 0.95rem;
+  }
+
+  /* 16px inputs prevent iOS Safari from zooming in on focus */
+  input,
+  select,
+  textarea,
+  .blog-search-input {
+    font-size: 16px !important;
+  }
+
+  th,
+  td {
+    padding: 10px 11px;
+  }
 }

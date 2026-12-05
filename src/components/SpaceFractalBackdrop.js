@@ -554,9 +554,13 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let glDpr = dpr;
 
+    const NARROW_MAX = 900;
+    const isCoarsePointer = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
     const juliaBuf = document.createElement('canvas');
-    const jW = 460;
-    const jH = 460;
+    // Smaller CPU-rendered Julia buffer on phones/tablets
+    const jW = window.innerWidth <= NARROW_MAX ? 320 : 460;
+    const jH = jW;
     juliaBuf.width = jW;
     juliaBuf.height = jH;
     const jCtx = juliaBuf.getContext('2d');
@@ -569,11 +573,27 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
     let scrollY = window.scrollY || 0;
     let smoothScroll = scrollY;
 
+    let lastW = 0;
+    let lastH = 0;
+
     const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
+      const nextW = window.innerWidth;
+      let nextH = window.innerHeight;
+
+      // Mobile browsers fire resize while the URL bar collapses/expands during scroll.
+      // Keep the larger height so the backdrop doesn't reallocate/jump on every scroll.
+      if (isCoarsePointer && lastW === nextW && lastH > 0) {
+        nextH = Math.max(lastH, nextH);
+        if (nextH === lastH) return;
+      }
+
+      lastW = nextW;
+      lastH = nextH;
+      width = nextW;
+      height = nextH;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      glDpr = Math.min(dpr, 1.75);
+      // Cap the heavy procedural sky shader's resolution on small screens
+      glDpr = Math.min(dpr, width <= NARROW_MAX ? 1 : 1.75);
 
       spaceCanvas.width = Math.floor(width * glDpr);
       spaceCanvas.height = Math.floor(height * glDpr);
@@ -859,6 +879,7 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
     };
 
     let rafId = null;
+    let stageEl = null;
     const startTime = performance.now();
 
     const render = (now) => {
@@ -883,9 +904,27 @@ const SpaceFractalBackdrop = ({ mode = 'apollonian' }) => {
 
       fCtx.clearRect(0, 0, width, height);
 
-      const mainRadius = width > 900 ? Math.min(210, width * 0.175) : Math.min(155, width * 0.34);
-      const mainCx = width > 900 ? width * 0.5 + Math.min(width * 0.24, 285) : width * 0.5;
-      const mainCy = width > 900 ? 268 - scrollY * 0.26 : 215 - scrollY * 0.20;
+      let mainRadius = width > NARROW_MAX ? Math.min(210, width * 0.175) : Math.min(155, width * 0.34);
+      let mainCx = width > NARROW_MAX ? width * 0.5 + Math.min(width * 0.24, 285) : width * 0.5;
+      let mainCy = width > NARROW_MAX ? 268 - scrollY * 0.26 : 215 - scrollY * 0.20;
+      let fractalAlpha = 1;
+
+      if (width <= NARROW_MAX) {
+        // On small screens the fractal sits in the hero's stage slot: track its real position
+        if (!stageEl || !stageEl.isConnected) {
+          stageEl = document.querySelector('.fractal-stage-window');
+        }
+        const rect = stageEl ? stageEl.getBoundingClientRect() : null;
+        if (rect && rect.width > 0 && rect.height > 0) {
+          mainRadius = Math.min(170, rect.height * 0.5, rect.width * 0.42);
+          mainCx = rect.left + rect.width / 2;
+          mainCy = rect.top + rect.height / 2;
+        } else {
+          // Inner pages: keep it as a faint decorative backdrop so text stays legible
+          fractalAlpha = 0.35;
+        }
+      }
+      fCtx.globalAlpha = fractalAlpha;
 
       const currentMode = modeRef.current;
       if (mainCy + mainRadius * 1.25 > 0) {

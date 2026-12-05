@@ -13,12 +13,21 @@ const CompaniesDropdown = () => {
 
     if (isOpen) {
       document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener('touchstart', handleClickOutside, { passive: true });
     }
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
     };
   }, [isOpen]);
+
+  // Touch devices emulate mouseenter before click, which would open then instantly close the menu.
+  // Only use hover behavior on devices that can actually hover.
+  const canHover = () =>
+    typeof window !== 'undefined' &&
+    !!window.matchMedia &&
+    window.matchMedia('(hover: hover)').matches;
 
   const companies = [
     {
@@ -36,12 +45,16 @@ const CompaniesDropdown = () => {
     <li
       className="companies-dropdown"
       ref={dropdownRef}
-      onMouseLeave={() => setIsOpen(false)}
+      onMouseLeave={() => {
+        if (canHover()) setIsOpen(false);
+      }}
     >
       <button
         className="companies-dropdown-toggle"
-        onClick={() => setIsOpen(!isOpen)}
-        onMouseEnter={() => setIsOpen(true)}
+        onClick={() => setIsOpen((open) => !open)}
+        onMouseEnter={() => {
+          if (canHover()) setIsOpen(true);
+        }}
         aria-expanded={isOpen}
         aria-haspopup="true"
       >
