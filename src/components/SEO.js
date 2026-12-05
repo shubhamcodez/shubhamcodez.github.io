@@ -5,7 +5,7 @@ const SEO = ({
   title = "Shubham Singh | Quantitative Finance Researcher & Machine Learning Expert",
   description = "Shubham Singh - Exceptional Quantitative Researcher with advanced expertise in statistical modeling, machine learning, and algorithmic trading. Research leader in quantitative finance, LLM finetuning, quantum semantic embeddings, and market making strategies. Founder of Exituity (Agentic Platform for Small Business M&A).",
   keywords = "quantitative researcher, machine learning expert, algorithmic trading, statistical modeling, quantitative finance, LLM finetuning, quantum semantic embedding, market making, arbitrage strategies, optimal control, NYU graduate, published researcher, Exituity founder, founder advisor",
-  image = "https://shubhamcodez.github.io/img_nvidia.png",
+  image = "https://shubhamcodez.github.io/website/img_nvidia.png",
   type = "website",
   author = "Shubham Singh",
   canonicalUrl = null,
@@ -14,7 +14,7 @@ const SEO = ({
   structuredData = null
 }) => {
   const location = useLocation();
-  const baseUrl = "https://shubhamcodez.github.io";
+  const baseUrl = "https://shubhamcodez.github.io/website";
   // Handle hash routes for GitHub Pages
   const path = location.pathname === '/' ? '' : location.pathname;
   const hash = location.hash || '';

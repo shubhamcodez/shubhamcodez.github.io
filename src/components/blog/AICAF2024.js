@@ -6,7 +6,7 @@ const AICAF2024 = {
   content: `
     <div class="blog-image-container">
       <img 
-        src="/events/aicaf24.jpg" 
+        src="${process.env.PUBLIC_URL}/events/aicaf24.jpg" 
         alt="Shubham Singh NYU moderating panel at AICAF 2024" 
         class="blog-image"
       />

@@ -6,7 +6,7 @@ const QualcommHackathon = {
   content: `
     <div class="blog-image-container">
       <img 
-        src="/events/qualcomm lmstudio hackathon.jpg" 
+        src="${process.env.PUBLIC_URL}/events/qualcomm lmstudio hackathon.jpg" 
         alt="Shubham Singh NYU at Qualcomm LM Studio Hackathon" 
         class="blog-image"
       />

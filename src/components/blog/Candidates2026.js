@@ -6,7 +6,7 @@ const Candidates2026 = {
   content: `
     <div class="blog-image-container">
       <img 
-        src="/blog images/Candidates-2026.jpg" 
+        src="${process.env.PUBLIC_URL}/blog images/Candidates-2026.jpg" 
         alt="FIDE Candidates Tournament 2026 - Monte Carlo Prediction" 
         class="blog-image"
       />

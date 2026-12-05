@@ -6,7 +6,7 @@ const CornellCompetition = {
   content: `
     <div class="blog-image-container">
       <img 
-        src="/events/cornell competition.jpg" 
+        src="${process.env.PUBLIC_URL}/events/cornell competition.jpg" 
         alt="Shubham Singh NYU at Cornell Competition - Top 5 placement" 
         class="blog-image" 
       />

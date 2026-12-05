@@ -6,7 +6,7 @@ const Pixel4WatchReview = {
     content: `
     <div class="blog-image-container">
       <img 
-        src="/blog images/pixel 4.jpg" 
+        src="${process.env.PUBLIC_URL}/blog images/pixel 4.jpg" 
         alt="Pixel 4 Watch" 
         class="blog-image"
       />

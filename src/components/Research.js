@@ -146,7 +146,7 @@ const Research = ({ hideTitle = false }) => {
               <li className="aqi-paper">
                 <div className="aqi-content">
                   <div className="aqi-image">
-                    <img src="/research/aqi.png" alt="Alignment Quality Index paper by Shubham Singh NYU - AI Alignment research" className="aqi-paper-image" />
+                    <img src={`${process.env.PUBLIC_URL}/research/aqi.png`} alt="Alignment Quality Index paper by Shubham Singh NYU - AI Alignment research" className="aqi-paper-image" />
                   </div>
                   <div className="aqi-text">
                     <strong>
@@ -162,7 +162,7 @@ const Research = ({ hideTitle = false }) => {
               <li className="syseng-paper">
                 <div className="syseng-content">
                   <div className="syseng-image">
-                    <img src="/research/syseng.png" alt="Systems Engineering of Large Language Models paper by Shubham Singh NYU" className="syseng-paper-image" />
+                    <img src={`${process.env.PUBLIC_URL}/research/syseng.png`} alt="Systems Engineering of Large Language Models paper by Shubham Singh NYU" className="syseng-paper-image" />
                   </div>
                   <div className="syseng-text">
                     <strong>
@@ -178,7 +178,7 @@ const Research = ({ hideTitle = false }) => {
               <li className="kanfac-paper">
                 <div className="kanfac-content">
                   <div className="kanfac-image">
-                    <img src="/research/kanfac.png" alt="KAN based Autoencoders for Factor Models research by Shubham Singh NYU" className="kanfac-paper-image" />
+                    <img src={`${process.env.PUBLIC_URL}/research/kanfac.png`} alt="KAN based Autoencoders for Factor Models research by Shubham Singh NYU" className="kanfac-paper-image" />
                   </div>
                   <div className="kanfac-text">
                     <strong>
@@ -194,7 +194,7 @@ const Research = ({ hideTitle = false }) => {
               <li className="factorsbtc-paper">
                 <div className="factorsbtc-content">
                   <div className="factorsbtc-image">
-                    <img src="/research/factorsbtc.png" alt="Bitcoin market risk factors research paper by Shubham Singh NYU" className="factorsbtc-paper-image" />
+                    <img src={`${process.env.PUBLIC_URL}/research/factorsbtc.png`} alt="Bitcoin market risk factors research paper by Shubham Singh NYU" className="factorsbtc-paper-image" />
                   </div>
                   <div className="factorsbtc-text">
                     <strong>
@@ -210,7 +210,7 @@ const Research = ({ hideTitle = false }) => {
               <li className="transformeteth-paper">
                 <div className="transformeteth-content">
                   <div className="transformeteth-image">
-                    <img src="/research/transformereth.png" alt="Transformer-based Ethereum price prediction research by Shubham Singh NYU" className="transformeteth-paper-image" />
+                    <img src={`${process.env.PUBLIC_URL}/research/transformereth.png`} alt="Transformer-based Ethereum price prediction research by Shubham Singh NYU" className="transformeteth-paper-image" />
                   </div>
                   <div className="transformeteth-text">
                     <strong>
@@ -226,7 +226,7 @@ const Research = ({ hideTitle = false }) => {
               <li className="brainvoxgen-paper">
                 <div className="brainvoxgen-content">
                   <div className="brainvoxgen-image">
-                    <img src="/research/brainvoxgen.png" alt="BrainVoxGen deep learning framework research by Shubham Singh" className="brainvoxgen-paper-image" />
+                    <img src={`${process.env.PUBLIC_URL}/research/brainvoxgen.png`} alt="BrainVoxGen deep learning framework research by Shubham Singh" className="brainvoxgen-paper-image" />
                   </div>
                   <div className="brainvoxgen-text">
                     <strong>
@@ -243,7 +243,7 @@ const Research = ({ hideTitle = false }) => {
               <li className="geo-paper">
                 <div className="geo-content">
                   <div className="geo-image">
-                    <img src="/research/geo.png" alt="Climate-resilient agriculture research paper by Shubham Singh" className="geo-paper-image" />
+                    <img src={`${process.env.PUBLIC_URL}/research/geo.png`} alt="Climate-resilient agriculture research paper by Shubham Singh" className="geo-paper-image" />
                   </div>
                   <div className="geo-text">
                     <strong>

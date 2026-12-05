@@ -21,7 +21,7 @@ function AppContent() {
 
   // SEO configuration based on current route
   const getSEOConfig = () => {
-    const baseUrl = "https://shubhamcodez.github.io";
+    const baseUrl = "https://shubhamcodez.github.io/website";
     const path = location.pathname.replace(/\/+$/, '') || '/';
 
     switch (path) {
@@ -167,7 +167,7 @@ function AppContent() {
                   </p>
                 </article>
                 <div className="profile-image-container">
-                  <img src="/santacruz2.jpeg" alt="Shubham Singh - AI Engineer and Quantitative Researcher" className="profile-image" />
+                  <img src={`${process.env.PUBLIC_URL}/santacruz2.jpeg`} alt="Shubham Singh - AI Engineer and Quantitative Researcher" className="profile-image" />
                 </div>
               </div>
 
@@ -189,8 +189,8 @@ function AppContent() {
         </Routes>
 
         <div className="university-logos text-center mt-4">
-          <img src="/companies/NYU.png" alt="Shubham Singh NYU - New York University" title="Shubham Singh NYU - New York University" className="university-logo" />
-          <img src="/companies/bvp.png" alt="Shubham Singh Bharati Vidyapeeth University" title="Shubham Singh Bharati Vidyapeeth University" className="university-logo" />
+          <img src={`${process.env.PUBLIC_URL}/companies/NYU.png`} alt="Shubham Singh NYU - New York University" title="Shubham Singh NYU - New York University" className="university-logo" />
+          <img src={`${process.env.PUBLIC_URL}/companies/bvp.png`} alt="Shubham Singh Bharati Vidyapeeth University" title="Shubham Singh Bharati Vidyapeeth University" className="university-logo" />
           <svg
             className="university-logo spacexai-logo"
             width="240"
@@ -210,11 +210,11 @@ function AppContent() {
             </g>
           </svg>
           <span className="university-logo-exituity">
-            <img src="/companies/exituity-logo-dark.png" alt="Shubham Singh Exituity - Founder" title="Shubham Singh Exituity - Founder of Exituity" className="university-logo full-width exituity-logo-light" />
-            <img src="/companies/exituity_logo.png" alt="Shubham Singh Exituity - Founder" title="Shubham Singh Exituity - Founder of Exituity" className="university-logo full-width exituity-logo-dark" />
+            <img src={`${process.env.PUBLIC_URL}/companies/exituity-logo-dark.png`} alt="Shubham Singh Exituity - Founder" title="Shubham Singh Exituity - Founder of Exituity" className="university-logo full-width exituity-logo-light" />
+            <img src={`${process.env.PUBLIC_URL}/companies/exituity_logo.png`} alt="Shubham Singh Exituity - Founder" title="Shubham Singh Exituity - Founder of Exituity" className="university-logo full-width exituity-logo-dark" />
           </span>
-          <img src="/companies/aiisc.png" alt="Shubham Singh AIISC - Artificial Intelligence Institute of South Carolina" title="Shubham Singh AIISC - AI Researcher" className="university-logo full-width" />
-          <img src="/companies/undp logo.svg" alt="Shubham Singh United Nations Development Programme" title="Shubham Singh UNDP - Data Science Intern" className="university-logo" />
+          <img src={`${process.env.PUBLIC_URL}/companies/aiisc.png`} alt="Shubham Singh AIISC - Artificial Intelligence Institute of South Carolina" title="Shubham Singh AIISC - AI Researcher" className="university-logo full-width" />
+          <img src={`${process.env.PUBLIC_URL}/companies/undp logo.svg`} alt="Shubham Singh United Nations Development Programme" title="Shubham Singh UNDP - Data Science Intern" className="university-logo" />
         </div>
         
         <footer className="text-center mt-4">
@@ -247,7 +247,7 @@ function AppContent() {
 
 function App() {
   return (
-    <Router>
+    <Router basename={process.env.PUBLIC_URL}>
       <AppContent />
     </Router>
   );

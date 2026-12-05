@@ -5,7 +5,7 @@ const BoyKillsWorldReview = {
   description: "An underrated action thriller that masterfully balances genres, blending goofy comedic scenes with blood-filled gore scenes to create a uniquely entertaining experience.",
   content: `
     <div class="blog-image-container">
-      <img src="/blog images/boy-kills-world.jpg" alt="Boy Kills World movie poster" class="blog-image" />
+      <img src="${process.env.PUBLIC_URL}/blog images/boy-kills-world.jpg" alt="Boy Kills World movie poster" class="blog-image" />
     </div>
     <h2>Boy Kills World Review</h2>
     <p><em>Published on May 26, 2024</em></p>

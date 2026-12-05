@@ -5,7 +5,7 @@ const TwentyEightYearsLaterReview = {
   description: "A creative evolution of the zombie genre that's emotionally resonant, philosophically rich, and narratively ambitious.",
   content: `
     <div class="blog-image-container">
-      <img src="/blog images/28-years-later.avif" alt="28 Years Later movie poster" class="blog-image" />
+      <img src="${process.env.PUBLIC_URL}/blog images/28-years-later.avif" alt="28 Years Later movie poster" class="blog-image" />
     </div>
     <h2>28 Years Later — A Bold, Thoughtful Reinvention of the Zombie Saga</h2>
     <p><em>Published on December 13, 2025</em></p>

@@ -6,7 +6,7 @@ const CubistHackathon = {
   content: `
     <div class="blog-image-container">
       <img 
-        src="/events/cubist hackathon.jpg" 
+        src="${process.env.PUBLIC_URL}/events/cubist hackathon.jpg" 
         alt="Shubham Singh NYU at Cubist Hackathon 2024" 
         class="blog-image"
       />

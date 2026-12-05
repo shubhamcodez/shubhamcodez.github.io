@@ -5,7 +5,7 @@ const RunningManReview = {
   description: "Edgar Wright's 2025 adaptation of Stephen King's dystopian novel is a great movie with a refreshing concept that feels incredibly timely.",
   content: `
     <div class="blog-image-container">
-      <img src="/blog images/running man.jpg" alt="The Running Man (2025) movie poster" class="blog-image" />
+      <img src="${process.env.PUBLIC_URL}/blog images/running man.jpg" alt="The Running Man (2025) movie poster" class="blog-image" />
     </div>
     <h2>The Running Man (2025) Review</h2>
     <p><em>Published on December 13, 2025</em></p>

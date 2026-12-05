@@ -5,7 +5,7 @@ const OneBattleAfterAnotherReview = {
   description: "Paul Thomas Anderson's wild, sprawling black comedy-action flick loosely riffing on Thomas Pynchon's Vineland, set in present day America.",
   content: `
     <div class="blog-image-container">
-      <img src="/blog images/one-battle-after-another.jpg" alt="One Battle After Another (2025) movie poster" class="blog-image" />
+      <img src="${process.env.PUBLIC_URL}/blog images/one-battle-after-another.jpg" alt="One Battle After Another (2025) movie poster" class="blog-image" />
     </div>
     <h2>One Battle After Another (2025) Review</h2>
     <p><em>Published on December 6, 2025</em></p>

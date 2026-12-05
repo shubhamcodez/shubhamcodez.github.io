@@ -133,7 +133,7 @@ const PaperDetail = () => {
     );
   }
 
-  const baseUrl = "https://shubhamcodez.github.io";
+  const baseUrl = "https://shubhamcodez.github.io/website";
   const paperUrl = `${baseUrl}/research/${paper.id}`;
   const paperImage = `${baseUrl}${paper.image}`;
 
@@ -244,7 +244,7 @@ const PaperDetail = () => {
         <article className="paper-detail">
         <div className="paper-header">
           <div className="paper-image-container">
-            <img src={paper.image} alt={paper.title} className="paper-detail-image" />
+            <img src={`${process.env.PUBLIC_URL}${paper.image}`} alt={paper.title} className="paper-detail-image" />
           </div>
           <div className="paper-header-content">
             <h1>{paper.title}</h1>

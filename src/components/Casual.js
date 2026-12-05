@@ -127,7 +127,7 @@ const Casual = () => {
   // Add SEO meta tags and Article schema for blog posts
   useEffect(() => {
     if (selectedBlog) {
-      const baseUrl = "https://shubhamcodez.github.io";
+      const baseUrl = "https://shubhamcodez.github.io/website";
 
       // Update document title
       document.title = `${selectedBlog.title} | Casual Inference | Shubham Singh NYU`;

@@ -6,7 +6,7 @@ const CDAO2024 = {
   content: `
     <div class="blog-image-container">
       <img 
-        src="/events/cdao 2024.jpg" 
+        src="${process.env.PUBLIC_URL}/events/cdao 2024.jpg" 
         alt="Shubham Singh NYU at CDAO 2024 conference" 
         class="blog-image"
       />

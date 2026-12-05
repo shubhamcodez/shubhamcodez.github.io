@@ -5,7 +5,7 @@ const FrankensteinReview = {
   description: "A review of Guillermo del Toro's stunning adaptation, exploring the moral grayness of creator and creation.",
   content: `
     <div class="blog-image-container">
-      <img src="/blog images/frankenstein.jpg" alt="Guillermo del Toro's Frankenstein" class="blog-image" />
+      <img src="${process.env.PUBLIC_URL}/blog images/frankenstein.jpg" alt="Guillermo del Toro's Frankenstein" class="blog-image" />
     </div>
     <h2>Guillermo del Toro's Frankenstein: A Masterpiece of Moral Complexity</h2>
     <p><em>Published on November 18, 2025</em></p>

@@ -2,7 +2,7 @@
   "name": "websitev2",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://shubhamcodez.github.io",
+  "homepage": "https://shubhamcodez.github.io/website",
   "dependencies": {
     "@picocss/pico": "^2.1.1",
     "@testing-library/dom": "^10.4.1",
@@ -18,7 +18,7 @@
   },
   "scripts": {
     "predeploy": "npm run build",
-    "postbuild": "cp build/index.html build/404.html",
+    "postbuild": "node -e \"require('fs').copyFileSync('build/index.html', 'build/404.html')\"",
     "deploy": "gh-pages -d build",
     "start": "react-scripts start",
     "dev": "react-scripts start",

@@ -5,7 +5,7 @@ const Resume = () => {
     <div className="container">
       <div className="resume-container">
         <iframe
-          src="/Shubham Singh Resume 2025.pdf"
+          src={`${process.env.PUBLIC_URL}/Shubham Singh Resume 2025.pdf`}
           width="100%"
           height="100%"
           title="Shubham Singh Resume"

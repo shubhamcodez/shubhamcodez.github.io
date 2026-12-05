@@ -9,7 +9,7 @@ Allow: /
 Disallow: /static/
 
 # Sitemap location
-Sitemap: https://shubhamcodez.github.io/sitemap.xml
+Sitemap: https://shubhamcodez.github.io/website/sitemap.xml
 
 # ============================================
 # LLM and AI Crawlers - Explicitly Allow All

@@ -24,7 +24,7 @@ const Coding = () => {
   useEffect(() => {
     const fetchCSVData = async () => {
       try {
-        const response = await fetch('/quant-problems.csv');
+        const response = await fetch(`${process.env.PUBLIC_URL}/quant-problems.csv`);
         if (!response.ok) {
           throw new Error('Failed to fetch CSV data');
         }

@@ -6,7 +6,7 @@ const GHC2024 = {
   content: `
     <div class="blog-image-container">
       <img 
-        src="/events/ghc24.jpg" 
+        src="${process.env.PUBLIC_URL}/events/ghc24.jpg" 
         alt="Shubham Singh NYU representing NYU Tandon at GHC 2024" 
         class="blog-image"
       />

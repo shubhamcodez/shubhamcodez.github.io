@@ -2,7 +2,7 @@
 
 Personal website showcasing my work in quantitative finance, machine learning, and research.
 
-🌐 **Live Website:** [https://shubhamcodez.github.io](https://shubhamcodez.github.io)
+🌐 **Live Website:** [https://shubhamcodez.github.io/website](https://shubhamcodez.github.io/website)
 
 ## Features
 
