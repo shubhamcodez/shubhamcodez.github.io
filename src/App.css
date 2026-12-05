@@ -1192,7 +1192,7 @@
 }
 
 .blog-post-content {
-  max-width: 66ch;
+  max-width: 74ch;
   font-size: 0.985rem;
   line-height: 1.76;
   color: var(--color);
@@ -1205,19 +1205,117 @@
 }
 
 .blog-post-content h3 {
-  font-size: 1.14rem;
-  margin-top: 26px;
-  margin-bottom: 10px;
+  font-size: 1.16rem;
+  margin-top: 30px;
+  margin-bottom: 12px;
 }
 
 .blog-post-content h4 {
-  font-size: 1.01rem;
-  margin-top: 22px;
+  font-size: 1.02rem;
+  margin-top: 24px;
   margin-bottom: 8px;
 }
 
 .blog-post-content table {
-  margin: 20px 0;
+  margin: 0;
+  width: 100%;
+}
+
+.blog-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0 26px;
+}
+
+.blog-kpi-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 14px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.blog-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.blog-kpi-label {
+  font-size: 0.76rem;
+  line-height: 1.38;
+  color: var(--muted-color);
+}
+
+.blog-figure {
+  margin: 26px 0;
+  background: rgba(8, 11, 17, 0.92);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+
+.blog-figure-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.blog-figcaption {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.81rem;
+  line-height: 1.55;
+  color: var(--muted-color);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.blog-figcaption strong {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.blog-table-wrap {
+  margin: 20px 0 24px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: rgba(10, 13, 20, 0.65);
+  overflow-x: auto;
+}
+
+.blog-table-wrap table th {
+  background: rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+}
+
+.blog-table-wrap table tr:last-child td {
+  border-bottom: none;
+}
+
+.blog-table-caption {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--gold);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: rgba(229, 184, 105, 0.05);
+}
+
+@media (max-width: 760px) {
+  .blog-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .blog-post-content pre {
