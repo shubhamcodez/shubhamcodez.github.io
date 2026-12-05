@@ -23,6 +23,7 @@ const CompaniesDropdown = () => {
   const companies = [
     {
       name: 'Exituity',
+      status: 'Wrapped Dec 2026',
       url: 'https://exituity.com'
     },
     {
@@ -52,13 +53,29 @@ const CompaniesDropdown = () => {
           <ul className="dropdown-list">
             {companies.map((company) => (
               <li key={company.name}>
-                <a
+                  <a
                   href={company.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="dropdown-link"
+                  style={{ gap: '12px', whiteSpace: 'nowrap' }}
                 >
-                  {company.name}
+                  <span>
+                    {company.name}
+                    {company.status && (
+                      <span
+                        style={{
+                          marginLeft: '7px',
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: '0.68rem',
+                          fontWeight: 400,
+                          color: 'var(--muted-color)',
+                        }}
+                      >
+                        · {company.status}
+                      </span>
+                    )}
+                  </span>
                 </a>
               </li>
             ))}

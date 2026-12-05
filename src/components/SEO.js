@@ -2,9 +2,9 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const SEO = ({
-  title = "Shubham Singh | Quantitative Finance Researcher & Machine Learning Expert",
-  description = "Shubham Singh - Exceptional Quantitative Researcher with advanced expertise in statistical modeling, machine learning, and algorithmic trading. Research leader in quantitative finance, LLM finetuning, quantum semantic embeddings, and market making strategies. Founder of Exituity (Agentic Platform for Small Business M&A).",
-  keywords = "quantitative researcher, machine learning expert, algorithmic trading, statistical modeling, quantitative finance, LLM finetuning, quantum semantic embedding, market making, arbitrage strategies, optimal control, NYU graduate, published researcher, Exituity founder, founder advisor",
+  title = "Shubham Singh | Engineer & Researcher",
+  description = "Shubham Singh - Engineer and Researcher at SpaceX working on post-training, evals, RL environments, and data pipelines to make RSI for financial markets. Previously founded Exituity (wrapped up Dec 2026) and worked on Post-Training & Human Data at xAI. NYU graduate specializing in machine learning, LLM alignment, and quantitative finance.",
+  keywords = "Shubham Singh, SpaceX, post-training, evals, RL environments, RSI, financial markets, quantitative researcher, machine learning, algorithmic trading, statistical modeling, quantitative finance, LLM alignment, NYU graduate, published researcher, xAI, Exituity",
   image = "https://shubhamcodez.github.io/website/img_nvidia.png",
   type = "website",
   author = "Shubham Singh",
@@ -33,18 +33,19 @@ const SEO = ({
     ],
     "url": baseUrl,
     "image": `${baseUrl}/img_nvidia.png`,
-    "jobTitle": "Quantitative Researcher & Founder",
+    "jobTitle": "AI Engineer & Researcher",
     "worksFor": [
       {
         "@type": "Organization",
-        "name": "Exituity",
-        "url": baseUrl
+        "name": "SpaceX",
+        "url": "https://www.spacex.com"
       }
     ],
     "founderOf": [
       {
         "@type": "Organization",
-        "name": "Exituity"
+        "name": "Exituity",
+        "dissolutionDate": "2026-12"
       }
     ],
     "alumniOf": [
@@ -87,6 +88,9 @@ const SEO = ({
       "https://www.youtube.com/ShubhamSinghYoutube"
     ],
     "knowsAbout": [
+      "Post-Training & Evaluations",
+      "Reinforcement Learning Environments",
+      "Recursive Self-Improvement (RSI)",
       "Multiplanetary Expansion",
       "Space",
       "Biolongetivity",
@@ -135,7 +139,8 @@ const SEO = ({
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "Exituity",
-      "description": "Agentic Platform for Small Business M&A",
+      "description": "Agentic Platform for Small Business M&A (wrapped up Dec 2026)",
+      "dissolutionDate": "2026-12",
       "founder": {
         "@type": "Person",
         "name": "Shubham Singh",
@@ -295,7 +300,7 @@ const SEO = ({
               "name": "What does Shubham Singh do?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Shubham Singh is the founder of Exituity, an Agentic Platform for Small Business M&A, and previously worked on PostTraining & Human Data at xAI. He specializes in quantitative finance, machine learning, and algorithmic trading. He has published multiple research papers on AI alignment, LLM finetuning, and quantitative finance."
+                "text": "Shubham Singh works at SpaceX on post-training and evals, building RL environments and data pipelines to make RSI for financial markets. Previously, he founded Exituity (an agentic platform for small-business M&A, wrapped up in Dec 2026) and worked on Post-Training & Human Data at xAI. He has published multiple research papers on AI alignment, LLM finetuning, and quantitative finance."
               }
             },
             {

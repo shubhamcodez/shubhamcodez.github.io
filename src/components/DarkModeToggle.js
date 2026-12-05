@@ -4,30 +4,36 @@ const DarkModeToggle = () => {
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
-    // Check if user has a saved preference
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-      setIsDarkMode(true);
+    const useDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+
+    setIsDarkMode(useDark);
+    if (useDark) {
       document.documentElement.setAttribute('data-theme', 'dark');
     } else {
-      setIsDarkMode(false);
       document.documentElement.removeAttribute('data-theme');
     }
-
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', useDark ? '#101114' : '#F3EFE6');
+    }
   }, []);
 
   const toggleTheme = () => {
-    const newTheme = !isDarkMode;
-    setIsDarkMode(newTheme);
-    
-    if (newTheme) {
+    const nextDark = !isDarkMode;
+    setIsDarkMode(nextDark);
+
+    if (nextDark) {
       document.documentElement.setAttribute('data-theme', 'dark');
       localStorage.setItem('theme', 'dark');
     } else {
       document.documentElement.removeAttribute('data-theme');
       localStorage.setItem('theme', 'light');
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', nextDark ? '#101114' : '#F3EFE6');
     }
   };
 
@@ -36,11 +42,13 @@ const DarkModeToggle = () => {
       type="button"
       onClick={toggleTheme}
       className="theme-toggle"
-      aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+      aria-label={isDarkMode ? 'Switch to warm paper theme' : 'Switch to dark CRT theme'}
+      title={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
     >
-      {isDarkMode ? 'Light' : 'Dark'}
+      <span className="theme-toggle-led" aria-hidden="true" />
+      <span>{isDarkMode ? 'PAPER' : 'CRT'}</span>
     </button>
   );
 };
 
-export default DarkModeToggle; 
+export default DarkModeToggle;

@@ -1,134 +1,143 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 
-const stations = [
+const workbenchItems = [
   {
-    id: 'origins',
-    phase: 'Origins',
-    place: 'DAV Kharghar',
-    role: 'High school · Navi Mumbai',
+    key: 'Day',
+    text: 'Post-training & evals, RL environments, and data pipelines to make RSI for financial markets at SpaceX.',
+    href: 'https://www.spacex.com',
+    highlight: true,
   },
   {
-    id: 'undergrad',
-    phase: 'Origins',
-    place: 'Bharati Vidyapeeth University',
-    role: 'B.S. Computer Science',
-    detail: 'DSC BVUCEOP · Entrepreneurship Development Cell',
+    key: 'Night',
+    text: 'Exploring hardware programming — wiring sensors, microcontrollers, and low-level code.',
   },
   {
-    id: 'early-labs',
-    phase: 'Early labs',
-    place: 'Internships & collaborations',
-    role: 'ML · imaging · geospatial · trading',
-    detail:
-      'UNDP · Symbiosis Institute of Medical Imaging · QuantFarming · Dexterity Global Group · Algorithmic Biologics',
+    key: 'Study',
+    text: 'Studying latent-space geometry of LLM alignment and noisy market microstructure.',
   },
   {
-    id: 'nyu',
-    phase: 'NYU',
-    place: 'New York University',
-    role: 'M.S. Computer Engineering',
-    detail: 'AI Product Management Mentor',
-  },
-  {
-    id: 'research',
-    phase: 'Research',
-    place: 'AI Institute of South Carolina',
-    role: 'AI Researcher',
-    detail: 'Alignment Quality Index · LLM finetuning & alignment',
-  },
-  {
-    id: 'quant',
-    phase: 'Quant',
-    place: 'GoQuant → Blockhouse',
-    role: 'Quant Researcher',
-    detail: 'Alpha research · systematic trading strategies',
-  },
-  {
-    id: 'xai',
-    phase: 'xAI',
-    place: 'xAI',
-    role: 'PostTraining & Human Data',
-  },
-  {
-    id: 'exituity',
-    phase: 'Now',
-    place: 'Exituity',
-    role: 'Founder',
-    detail: 'Agentic Platform for Small Business M&A',
-    link: 'https://exituity.com',
-    current: true,
+    key: 'Reset',
+    text: 'Long road runs and rapid chess games that usually go one move too fast.',
   },
 ];
 
-const interests = [
-  'Multiplanetary Expansion',
-  'Space',
-  'Biolongetivity',
-  'Posthumanism',
-  'AI',
-  'Economic Systems and Financial Markets',
+const horizonThemes = [
+  {
+    name: 'Multiplanetary expansion',
+    note: 'What engineering and infrastructure look like beyond Earth.',
+  },
+  {
+    name: 'Biolongevity & posthumanism',
+    note: 'Treating human biology with an engineer’s curiosity.',
+  },
+  {
+    name: 'Economic & market mechanics',
+    note: 'How incentives, liquidity, and prices aggregate messy beliefs.',
+  },
+  {
+    name: 'Internal model alignment',
+    note: 'Auditing what AI systems represent internally, not just what they refuse.',
+  },
 ];
 
-const stationsWithPhase = stations.map((stop, index) => ({
-  ...stop,
-  index,
-  showPhase: index === 0 || stop.phase !== stations[index - 1].phase,
-}));
+const fieldNotes = [
+  'Hardware programming has taught me humility: physical electrons do not care about Ctrl+Z.',
+  'My rapid chess rating is strictly inversely correlated with how past midnight it is.',
+  'An 8 km run without headphones has solved more bugs for me than any profiler.',
+  'Still trying to get friends to adopt words I made up mid-conversation.',
+];
 
 export const JourneyChart = () => {
+  const [noteIdx, setNoteIdx] = useState(0);
+
   return (
-    <section id="about" className="journey-section" aria-label="About journey">
-      <header className="journey-section-header">
-        <h2 className="journey-section-title">About</h2>
-        <p className="journey-section-kicker">Journey</p>
-      </header>
+    <section id="about" className="workbench-section" aria-label="About and current focus">
+      <div className="workbench-grid">
+        {/* Card 01 */}
+        <article className="module-card">
+          <header className="module-header">
+            <span className="module-index">01 · Focus</span>
+            <h2 className="module-title">What I&apos;m Up To</h2>
+          </header>
 
-      <ol className="journey-stack" aria-label="Career journey">
-        {stationsWithPhase.map((stop) => (
-          <li
-            key={stop.id}
-            id={stop.id}
-            className={`journey-item${stop.current ? ' is-current' : ''}${stop.showPhase ? ' is-phase-start' : ''}`}
-            style={{ '--i': stop.index }}
-          >
-            {stop.showPhase && (
-              <div className="journey-phase">{stop.phase}</div>
-            )}
-            <div className="journey-item-row">
-              <div className="journey-spine" aria-hidden="true">
-                <span className="journey-dot" />
-              </div>
-              <div className="journey-body">
-                <div className="journey-body-top">
-                  <h3 className="journey-place">
-                    {stop.link ? (
-                      <a href={stop.link} target="_blank" rel="noopener noreferrer">
-                        {stop.place}
+          <ul className="bench-list">
+            {workbenchItems.map((item) => (
+              <li key={item.key} className={`bench-row${item.highlight ? ' is-primary' : ''}`}>
+                <span className="bench-key">{item.key}</span>
+                <span className="bench-val">
+                  {item.href ? (
+                    <>
+                      Post-training &amp; evals, RL environments, and data pipelines to make RSI for
+                      financial markets at{' '}
+                      <a href={item.href} target="_blank" rel="noopener noreferrer" className="inline-accent-link">
+                        SpaceX
                       </a>
-                    ) : (
-                      stop.place
-                    )}
-                  </h3>
-                  {stop.current && <span className="journey-now">Now</span>}
-                </div>
-                <p className="journey-role">{stop.role}</p>
-                {stop.detail && <p className="journey-detail">{stop.detail}</p>}
-              </div>
-            </div>
-          </li>
-        ))}
-      </ol>
+                      .
+                    </>
+                  ) : (
+                    item.text
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </article>
 
-      <section id="orbit" className="journey-branch">
-        <h3 className="journey-branch-title">Orbit</h3>
-        <p className="journey-branch-sub">Interests</p>
-        <ul className="journey-track" aria-label="Interests">
-          {interests.map((topic) => (
-            <li key={topic}>{topic}</li>
-          ))}
-        </ul>
-      </section>
+        {/* Card 02 */}
+        <article className="module-card">
+          <header className="module-header">
+            <span className="module-index">02 · Horizons</span>
+            <h2 className="module-title">Rabbit Holes</h2>
+          </header>
+
+          <ul className="horizon-list">
+            {horizonThemes.map((item) => (
+              <li key={item.name} className="horizon-row">
+                <span className="horizon-name">{item.name}</span>
+                <p className="horizon-note">{item.note}</p>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        {/* Card 03 */}
+        <article className="module-card">
+          <header className="module-header">
+            <span className="module-index">03 · Off-Duty</span>
+            <h2 className="module-title">Off the Clock</h2>
+          </header>
+
+          <p className="module-prose">
+            Big fan of running, chess, sci-fi movies with teeth, coining unnecessary new words, and
+            bad jokes. Equally happy running Monte Carlo sims on chess tournaments or arguing about
+            Orwell.
+          </p>
+
+          <div className="quirk-tags" aria-label="Hobbies">
+            <span className="retro-chip">Running</span>
+            <span className="retro-chip">Rapid Chess</span>
+            <span className="retro-chip">Hardware</span>
+            <span className="retro-chip">Neologisms</span>
+            <span className="retro-chip">Bad Jokes</span>
+          </div>
+
+          <div className="bench-note-box">
+            <div className="bench-note-top">
+              <span className="bench-note-label">Note {noteIdx + 1} / {fieldNotes.length}</span>
+              <button
+                type="button"
+                onClick={() => setNoteIdx((prev) => (prev + 1) % fieldNotes.length)}
+                className="bench-note-btn"
+                aria-label="Cycle personal note"
+              >
+                Next ↻
+              </button>
+            </div>
+            <p className="bench-note-text">{fieldNotes[noteIdx]}</p>
+          </div>
+        </article>
+      </div>
     </section>
   );
 };
