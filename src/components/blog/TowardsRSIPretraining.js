@@ -12,20 +12,20 @@ const TowardsRSIPretraining = {
 
     <div class="blog-kpi-grid" role="region" aria-label="Headline empirical findings">
       <div class="blog-kpi-card">
-        <span class="blog-kpi-val">16 / 17 (94.1%)</span>
-        <span class="blog-kpi-label">Accepted recursive steps transfer on average across 4 larger scales (14/17 at all 4)</span>
+        <span class="blog-kpi-val"><span class="kpi-accent">16 / 17</span> · 94.1%</span>
+        <span class="blog-kpi-label">Accepted steps improve on average across 4 larger scales (14/17 at all 4)</span>
       </div>
       <div class="blog-kpi-card">
-        <span class="blog-kpi-val">r = 0.93 / 0.78</span>
-        <span class="blog-kpi-label">Small-to-large ΔBPB correlation (all steps vs. excluding 4 AdamW β₂ steps)</span>
+        <span class="blog-kpi-val"><span class="kpi-accent">0.93</span> → 0.78</span>
+        <span class="blog-kpi-label">Small-to-large ΔBPB Pearson r (all steps vs. excluding 4 AdamW β₂ steps)</span>
       </div>
       <div class="blog-kpi-card">
-        <span class="blog-kpi-val">0.057–0.140</span>
-        <span class="blog-kpi-label">BPB gain retained across all 4 families at nominal 50M after 10× tokens</span>
+        <span class="blog-kpi-val"><span class="kpi-accent">+0.057</span>–0.140</span>
+        <span class="blog-kpi-label">BPB improvement retained across all 4 families at 50M after 10× tokens</span>
       </div>
       <div class="blog-kpi-card">
-        <span class="blog-kpi-val">2 / 30 (6.7%)</span>
-        <span class="blog-kpi-label">Sampled rejected candidates meeting ≥ 0.01 BPB when re-tested at 200M</span>
+        <span class="blog-kpi-val"><span class="kpi-accent">2 / 30</span> · 6.7%</span>
+        <span class="blog-kpi-label">Sampled rejected candidates clearing ≥ 0.01 BPB when audited at 200M</span>
       </div>
     </div>
 
@@ -37,14 +37,74 @@ const TowardsRSIPretraining = {
 
     <p>Does that bet actually hold, or does recursive small-scale search simply overfit to tiny-model quirks and short-horizon warmup dynamics? That is the core empirical question investigated in <a href="https://www.preprints.org/manuscript/202612.0079" target="_blank" rel="noopener noreferrer" class="inline-accent-link">Cross-Scale Transfer of Recursive Architecture Search in Early Pretraining</a>.</p>
 
-    <figure class="blog-figure">
-      <img
-        src="${process.env.PUBLIC_URL}/blog-figures/fig1-recursive-protocol.png"
-        alt="Diagram of the two-stage Recursive Small-Scale Screening and Cross-Scale Transfer Protocol across four language-model families"
-        class="blog-figure-img"
-      />
+    <figure class="blog-figure" role="group" aria-labelledby="fig1-title">
+      <div class="blog-figure-head">
+        <span class="blog-figure-title" id="fig1-title">Recursive screening and cross-scale verification protocol</span>
+        <span class="blog-figure-meta">4 model families · 1.05M tokens / candidate</span>
+      </div>
+      <div class="blog-figure-body">
+        <svg class="blog-svg" viewBox="0 0 760 268" role="img" aria-label="Schematic of recursive small-scale screening loop feeding cross-scale, 10x token horizon, and 200M false-negative audits">
+          <defs>
+            <marker id="arr-muted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.2 L 7 4 L 0 6.8 z" fill="#687385" />
+            </marker>
+            <marker id="arr-gold" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.2 L 7 4 L 0 6.8 z" fill="#E5B869" />
+            </marker>
+          </defs>
+
+          <!-- Node 1: Predecessor Recipe -->
+          <rect x="14" y="34" width="154" height="84" rx="6" fill="rgba(255,255,255,0.022)" stroke="rgba(255,255,255,0.11)" stroke-width="1" />
+          <text x="28" y="54" fill="#667082" font-family="JetBrains Mono, monospace" font-size="10">01 · STATE R(t−1)</text>
+          <text x="28" y="75" fill="#F4F6FA" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="500">Predecessor recipe</text>
+          <text x="28" y="94" fill="#A2ACBD" font-family="Inter, sans-serif" font-size="11">Starts at β₂ = 0.999</text>
+          <text x="28" y="109" fill="#667082" font-family="Inter, sans-serif" font-size="10.5">Updated on each accept</text>
+
+          <!-- Connector Node 1 -> Node 2 -->
+          <line x1="168" y1="76" x2="198" y2="76" stroke="#687385" stroke-width="1.15" marker-end="url(#arr-muted)" />
+
+          <!-- Node 2: Small-Scale Screening Gate -->
+          <rect x="202" y="24" width="198" height="104" rx="6" fill="rgba(255,255,255,0.028)" stroke="rgba(229,184,105,0.34)" stroke-width="1" />
+          <text x="216" y="44" fill="#E5B869" font-family="JetBrains Mono, monospace" font-size="10">02 · PROXY GATE (1.05M TOK)</text>
+          <text x="216" y="65" fill="#F4F6FA" font-family="Space Grotesk, Inter, sans-serif" font-size="13" font-weight="500">Smallest family config</text>
+          <text x="216" y="84" fill="#A2ACBD" font-family="Inter, sans-serif" font-size="11">Apply candidate m(t) to R(t−1)</text>
+          <text x="216" y="101" fill="#A2ACBD" font-family="Inter, sans-serif" font-size="11">Measure validation BPB</text>
+          <text x="216" y="118" fill="#E5B869" font-family="JetBrains Mono, monospace" font-size="10.5">Accept iff ΔBPB ≥ 0.01</text>
+
+          <!-- Recursive feedback loop: Node 2 bottom-left -> Node 1 bottom -->
+          <path d="M 262 128 L 262 162 L 91 162 L 91 122" fill="none" stroke="#E5B869" stroke-width="1.15" marker-end="url(#arr-gold)" />
+          <rect x="108" y="151" width="138" height="20" rx="4" fill="#0B0D13" stroke="rgba(229,184,105,0.28)" stroke-width="1" />
+          <text x="177" y="164.5" text-anchor="middle" fill="#E5B869" font-family="JetBrains Mono, monospace" font-size="9.8">Commit R(t) · n = 17</text>
+
+          <!-- Accept promotion manifold: Node 2 right -> Node 3A & Node 3B -->
+          <path d="M 400 62 L 428 62 L 428 48 L 452 48" fill="none" stroke="#E5B869" stroke-width="1.15" marker-end="url(#arr-gold)" />
+          <path d="M 428 62 L 428 136 L 452 136" fill="none" stroke="#687385" stroke-width="1.15" marker-end="url(#arr-muted)" />
+
+          <!-- Reject audit path: Node 2 bottom-right -> Node 3C -->
+          <path d="M 338 128 L 338 222 L 452 222" fill="none" stroke="#687385" stroke-width="1.1" stroke-dasharray="3.5 3" marker-end="url(#arr-muted)" />
+          <text x="346" y="214" fill="#667082" font-family="JetBrains Mono, monospace" font-size="9.8">Rejected (&lt; 0.01 BPB)</text>
+
+          <!-- Node 3A: Scale Verification Ladder -->
+          <rect x="456" y="12" width="290" height="74" rx="6" fill="rgba(255,255,255,0.022)" stroke="rgba(255,255,255,0.11)" stroke-width="1" />
+          <text x="470" y="31" fill="#667082" font-family="JetBrains Mono, monospace" font-size="9.8">03A · CROSS-SCALE LADDER (4 LARGER CONFIGS)</text>
+          <text x="470" y="51" fill="#F4F6FA" font-family="Inter, sans-serif" font-size="12" font-weight="500">16/17 (94.1%) mean gain · 14/17 (82.4%) all 4</text>
+          <text x="470" y="70" fill="#A2ACBD" font-family="Inter, sans-serif" font-size="11">Pearson r = 0.93 overall · r = 0.78 excl. 4 β₂ steps</text>
+
+          <!-- Node 3B: Extended Token Horizon -->
+          <rect x="456" y="99" width="290" height="74" rx="6" fill="rgba(255,255,255,0.022)" stroke="rgba(255,255,255,0.11)" stroke-width="1" />
+          <text x="470" y="118" fill="#667082" font-family="JetBrains Mono, monospace" font-size="9.8">03B · HORIZON CHECK (NOMINAL 50M · 10× TOKENS)</text>
+          <text x="470" y="138" fill="#F4F6FA" font-family="Inter, sans-serif" font-size="12" font-weight="500">All 4/4 final recipes retain +0.057–0.140 BPB</text>
+          <text x="470" y="157" fill="#A2ACBD" font-family="Inter, sans-serif" font-size="11">Measured against respective β₂ = 0.999 baselines</text>
+
+          <!-- Node 3C: False-Negative Recall Audit -->
+          <rect x="456" y="186" width="290" height="70" rx="6" fill="rgba(255,255,255,0.018)" stroke="rgba(255,255,255,0.09)" stroke-width="1" />
+          <text x="470" y="205" fill="#667082" font-family="JetBrains Mono, monospace" font-size="9.8">03C · RECALL AUDIT (30 REJECTIONS @ 200M)</text>
+          <text x="470" y="225" fill="#F4F6FA" font-family="Inter, sans-serif" font-size="12" font-weight="500">2/30 (6.7%) meet ΔBPB ≥ 0.01 at nominal 200M</text>
+          <text x="470" y="243" fill="#A2ACBD" font-family="Inter, sans-serif" font-size="11">28/30 (93.3%) confirmed below threshold at scale</text>
+        </svg>
+      </div>
       <figcaption class="blog-figcaption">
-        <strong>FIG. 01 // EXPERIMENTAL PIPELINE:</strong> Stage 1 screens sequential architectural and optimization mutations at the smallest family configuration under a strict <code>1.05M</code>-token budget, committing candidates that improve validation loss by at least <code>0.01 BPB</code>. Stage 2 audits accepted steps across four larger configurations per family, tests final recipes under a <code>10×</code> token increase at nominal <code>50M</code>, and audits <code>30</code> rejected candidates at nominal <code>200M</code>.
+        <strong>Figure 1.</strong> Sequential candidate screening at the smallest model configuration updates the active predecessor recipe recursively whenever validation BPB improves by at least <code>0.01</code>. Accepted steps and a sample of rejected proposals are then audited across model scale, token horizon, and capacity recall.
       </figcaption>
     </figure>
 
@@ -52,7 +112,7 @@ const TowardsRSIPretraining = {
     <p>A common failure mode in neural architecture search studies is tuning a single backbone at one tiny scale and declaring victory when validation loss nudges downward within seed noise. To test whether sequential small-scale search discovers genuinely transferable improvements, the study enforces strict controls across model families, token budgets, and scale steps.</p>
 
     <div class="blog-table-wrap">
-      <div class="blog-table-caption">Table 1 · Controlled Experimental Protocol &amp; Screening Parameters</div>
+      <div class="blog-table-caption">Table 1 · Controlled experimental protocol and screening parameters</div>
       <table>
         <thead>
           <tr>
@@ -140,19 +200,79 @@ horizon_gain_50m = eval_bpb(baseline_50m, tokens=10 * B) - eval_bpb(recipe_50m, 
 
     <h3>2. Empirical Results: What Transfers, What Inflates Correlation, and What Gets Missed</h3>
 
-    <figure class="blog-figure">
-      <img
-        src="${process.env.PUBLIC_URL}/blog-figures/fig2-empirical-transfer.png"
-        alt="Three-panel bar chart showing 94.1% mean directional transfer, Pearson r = 0.93 vs 0.78 excluding AdamW beta2, and 6.7% false negatives at 200M"
-        class="blog-figure-img"
-      />
+    <figure class="blog-figure" role="group" aria-labelledby="fig2-title">
+      <div class="blog-figure-head">
+        <span class="blog-figure-title" id="fig2-title">Cross-scale directional transfer, optimizer decomposition, and 200M recall</span>
+        <span class="blog-figure-meta">Singh (2026) · 10.20944/preprints202612.0079.v1</span>
+      </div>
+      <div class="blog-figure-body">
+        <div class="metric-chart-group">
+          <div class="metric-group-header">
+            <span class="metric-group-title">A · Directional transfer of accepted steps across 4 larger configs (n = 17)</span>
+            <span class="metric-group-scale">0% — 100%</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Mean gain &gt; 0 across larger scales</span>
+            <div class="metric-track"><div class="metric-fill metric-fill-gold" style="width: 94.12%;"></div></div>
+            <span class="metric-val">16/17 · 94.1%</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Simultaneous gain at all 4 larger scales</span>
+            <div class="metric-track"><div class="metric-fill metric-fill-silver" style="width: 82.35%;"></div></div>
+            <span class="metric-val">14/17 · 82.4%</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Failed mean transfer across larger scales</span>
+            <div class="metric-track"><div class="metric-fill metric-fill-slate" style="width: 5.88%;"></div></div>
+            <span class="metric-val metric-val-muted">1/17 · 5.9%</span>
+          </div>
+        </div>
+
+        <div class="metric-chart-group">
+          <div class="metric-group-header">
+            <span class="metric-group-title">B · Effect-size correlation between small-scale and mean large-scale ΔBPB</span>
+            <span class="metric-group-scale">Pearson r (0.00 — 1.00)</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">All accepted modifications (n = 17)</span>
+            <div class="metric-track"><div class="metric-fill metric-fill-gold" style="width: 93%;"></div></div>
+            <span class="metric-val">r = 0.93</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Excluding 4 AdamW β₂ decay steps (n = 13)</span>
+            <div class="metric-track">
+              <div class="metric-fill metric-fill-silver" style="width: 78%;"></div>
+              <div class="metric-ref-tick" style="left: 93%;" title="r = 0.93 including AdamW β₂ steps"></div>
+            </div>
+            <span class="metric-val">r = 0.78</span>
+          </div>
+          <div class="metric-delta-note">Tick mark at <code>0.93</code> shows the <code>−0.15</code> shift after removing short-horizon AdamW <code>β₂</code> second-moment decay steps.</div>
+        </div>
+
+        <div class="metric-chart-group">
+          <div class="metric-group-header">
+            <span class="metric-group-title">C · False-negative audit of rejected candidates at nominal 200M (n = 30 sampled)</span>
+            <span class="metric-group-scale">0% — 100%</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Confirmed &lt; 0.01 BPB at nominal 200M</span>
+            <div class="metric-track"><div class="metric-fill metric-fill-slate" style="width: 93.33%;"></div></div>
+            <span class="metric-val metric-val-muted">28/30 · 93.3%</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Cleared ≥ 0.01 BPB gate at nominal 200M</span>
+            <div class="metric-track"><div class="metric-fill metric-fill-gold" style="width: 6.67%;"></div></div>
+            <span class="metric-val">2/30 · 6.7%</span>
+          </div>
+        </div>
+      </div>
       <figcaption class="blog-figcaption">
-        <strong>FIG. 02 // QUANTITATIVE RESULTS (SINGH, 2026):</strong> <strong>(A)</strong> Out of <code>17</code> accepted modifications, <code>16/17</code> improve on their predecessor on average across the four larger scales and <code>14/17</code> improve at every scale. <strong>(B)</strong> Small-scale gains correlate strongly with mean larger-scale gains (<code>r = 0.93</code>), moderating to <code>r = 0.78</code> once four AdamW <code>β₂</code> decay modifications are removed. <strong>(C)</strong> Re-testing <code>30</code> rejected candidates at nominal <code>200M</code> uncovers <code>2/30</code> scale-emergent false negatives.
+        <strong>Figure 2.</strong> Empirical summary across the three cross-scale audits: directional precision among accepted recursive steps (top), Pearson correlation before and after removing four AdamW <code>β₂</code> modifications (middle), and false-negative screening rate among sampled rejections re-tested at nominal <code>200M</code> (bottom).
       </figcaption>
     </figure>
 
     <div class="blog-table-wrap">
-      <div class="blog-table-caption">Table 2 · Summary of Quantitative Experiments &amp; Measured Outcomes</div>
+      <div class="blog-table-caption">Table 2 · Summary of quantitative experiments and measured outcomes</div>
       <table>
         <thead>
           <tr>
@@ -228,7 +348,7 @@ horizon_gain_50m = eval_bpb(baseline_50m, tokens=10 * B) - eval_bpb(recipe_50m, 
     <p>By pairing the 17 accepted steps with the 30 sampled rejected candidates re-tested at nominal <code>200M</code>, we can view small-scale screening as a binary classifier for larger-scale utility:</p>
 
     <div class="blog-table-wrap">
-      <div class="blog-table-caption">Table 3 · Small-Scale Proxy Gate vs. Larger-Scale Verification Matrix</div>
+      <div class="blog-table-caption">Table 3 · Small-scale proxy gate vs. larger-scale verification matrix</div>
       <table>
         <thead>
           <tr>
@@ -267,14 +387,79 @@ horizon_gain_50m = eval_bpb(baseline_50m, tokens=10 * B) - eval_bpb(recipe_50m, 
 
     <p>Across <strong>all four model families</strong>, the final recipes retained substantial validation improvements of <strong>0.057 to 0.140 BPB</strong> over their respective <strong>β<sub>2</sub> = 0.999 baselines</strong>, roughly <code>5.7×</code> to <code>14×</code> larger than the single-step <code>0.01 BPB</code> screening threshold.</p>
 
-    <figure class="blog-figure">
-      <img
-        src="${process.env.PUBLIC_URL}/blog-figures/fig3-horizon-and-funnel.png"
-        alt="Left: 0.057 to 0.140 BPB retained gain band at nominal 50M after 10x token increase across all 4 families. Right: 4-tier Multi-Fidelity Pretraining RSI Funnel"
-        class="blog-figure-img"
-      />
+    <figure class="blog-figure" role="group" aria-labelledby="fig3-title">
+      <div class="blog-figure-head">
+        <span class="blog-figure-title" id="fig3-title">Retained BPB gain after 10× token expansion (50M) and multi-fidelity funnel</span>
+        <span class="blog-figure-meta">All 4/4 model families vs. β₂ = 0.999 baseline</span>
+      </div>
+      <div class="blog-figure-body">
+        <svg class="blog-svg" viewBox="0 0 740 132" role="img" aria-label="Interval chart showing retained validation BPB gains of +0.057 to +0.140 across all four final family recipes at nominal 50M after a 10x increase in training tokens, compared to the +0.010 single-step screening threshold">
+          <!-- Subtle vertical gridlines from 0.00 to 0.16 BPB (x = 40 to 700, 41.25px per 0.01 BPB) -->
+          <line x1="40"  y1="20" x2="40"  y2="92" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+          <line x1="122.5" y1="20" x2="122.5" y2="92" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+          <line x1="205" y1="20" x2="205" y2="92" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+          <line x1="287.5" y1="20" x2="287.5" y2="92" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+          <line x1="370" y1="20" x2="370" y2="92" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+          <line x1="452.5" y1="20" x2="452.5" y2="92" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+          <line x1="535" y1="20" x2="535" y2="92" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+          <line x1="617.5" y1="20" x2="617.5" y2="92" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+          <line x1="700" y1="20" x2="700" y2="92" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+
+          <!-- Horizontal axis hairline -->
+          <line x1="40" y1="92" x2="700" y2="92" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+
+          <!-- Tick labels -->
+          <text x="40"    y="110" text-anchor="middle" fill="#667082" font-family="JetBrains Mono, monospace" font-size="10">0.00</text>
+          <text x="122.5" y="110" text-anchor="middle" fill="#667082" font-family="JetBrains Mono, monospace" font-size="10">+0.02</text>
+          <text x="205"   y="110" text-anchor="middle" fill="#667082" font-family="JetBrains Mono, monospace" font-size="10">+0.04</text>
+          <text x="287.5" y="110" text-anchor="middle" fill="#667082" font-family="JetBrains Mono, monospace" font-size="10">+0.06</text>
+          <text x="370"   y="110" text-anchor="middle" fill="#667082" font-family="JetBrains Mono, monospace" font-size="10">+0.08</text>
+          <text x="452.5" y="110" text-anchor="middle" fill="#667082" font-family="JetBrains Mono, monospace" font-size="10">+0.10</text>
+          <text x="535"   y="110" text-anchor="middle" fill="#667082" font-family="JetBrains Mono, monospace" font-size="10">+0.12</text>
+          <text x="617.5" y="110" text-anchor="middle" fill="#667082" font-family="JetBrains Mono, monospace" font-size="10">+0.14</text>
+          <text x="700"   y="110" text-anchor="middle" fill="#667082" font-family="JetBrains Mono, monospace" font-size="10">+0.16</text>
+          <text x="370"   y="128" text-anchor="middle" fill="#667082" font-family="Inter, sans-serif" font-size="10.5">Validation BPB improvement over β₂ = 0.999 baseline at nominal 50M (10× training tokens)</text>
+
+          <!-- +0.010 single-step screening threshold reference (x = 40 + 41.25 = 81.25) -->
+          <line x1="81.25" y1="16" x2="81.25" y2="92" stroke="#C8D0DC" stroke-width="1.15" stroke-dasharray="3 3" />
+          <text x="87" y="28" fill="#A2ACBD" font-family="JetBrains Mono, monospace" font-size="9.8">1-step gate (+0.010)</text>
+
+          <!-- Retained range across 4/4 families: +0.057 (x = 275.1) to +0.140 (x = 617.5) -->
+          <rect x="275.1" y="43" width="342.4" height="24" rx="3" fill="rgba(229,184,105,0.13)" stroke="rgba(229,184,105,0.32)" stroke-width="1" />
+          <line x1="275.1" y1="55" x2="617.5" y2="55" stroke="#E5B869" stroke-width="2.5" />
+          <circle cx="275.1" cy="55" r="4.5" fill="#E5B869" />
+          <circle cx="617.5" cy="55" r="4.5" fill="#E5B869" />
+
+          <text x="275.1" y="36" text-anchor="middle" fill="#F4F6FA" font-family="JetBrains Mono, monospace" font-size="10.2">+0.057 BPB</text>
+          <text x="617.5" y="36" text-anchor="middle" fill="#F4F6FA" font-family="JetBrains Mono, monospace" font-size="10.2">+0.140 BPB</text>
+          <text x="446.3" y="81" text-anchor="middle" fill="#E5B869" font-family="Inter, sans-serif" font-size="10.8" font-weight="500">Span across all 4/4 final family recipes (5.7× to 14.0× screening gate)</text>
+        </svg>
+
+        <div class="rsi-funnel-strip" aria-label="Four-tier multi-fidelity pretraining RSI funnel">
+          <div class="rsi-funnel-step">
+            <span class="rsi-funnel-num">STAGE 01 · 1.05M TOK</span>
+            <span class="rsi-funnel-name">Micro-proxy triage</span>
+            <span class="rsi-funnel-desc">Prune weak mutations rapidly against step-matched β₂ baselines.</span>
+          </div>
+          <div class="rsi-funnel-step">
+            <span class="rsi-funnel-num">STAGE 02 · K-SEED</span>
+            <span class="rsi-funnel-name">Holdout promotion</span>
+            <span class="rsi-funnel-desc">Confirm borderline gains across seeds on rotated validation shards.</span>
+          </div>
+          <div class="rsi-funnel-step">
+            <span class="rsi-funnel-num">STAGE 03 · 50M–200M</span>
+            <span class="rsi-funnel-name">Horizon &amp; recall probe</span>
+            <span class="rsi-funnel-desc">Run 10× token horizon checks and sample 5–10% of rejected ideas.</span>
+          </div>
+          <div class="rsi-funnel-step">
+            <span class="rsi-funnel-num">STAGE 04 · FRONTIER</span>
+            <span class="rsi-funnel-name">Full-schedule commit</span>
+            <span class="rsi-funnel-desc">Promote verified compound recipes into main pretraining runs.</span>
+          </div>
+        </div>
+      </div>
       <figcaption class="blog-figcaption">
-        <strong>FIG. 03 // HORIZON RETENTION &amp; RSI FUNNEL:</strong> <strong>(A)</strong> After increasing training tokens tenfold at nominal <code>50M</code>, all four final family recipes retain <code>+0.057</code> to <code>+0.140 BPB</code> improvements over <code>β₂ = 0.999</code> baselines. <strong>(B)</strong> Translating the paper's empirical findings and limitations into a practical four-tier multi-fidelity pretraining RSI architecture.
+        <strong>Figure 3.</strong> Top: validation BPB improvements retained by the four final recipes at nominal <code>50M</code> after a tenfold increase in training tokens relative to the single-step <code>+0.010 BPB</code> screening gate. Bottom: multi-fidelity search funnel designed around the paper's measured precision, optimizer sensitivity, and false-negative rate.
       </figcaption>
     </figure>
 
@@ -282,7 +467,7 @@ horizon_gain_50m = eval_bpb(baseline_50m, tokens=10 * B) - eval_bpb(recipe_50m, 
     <p>The paper is explicit that early-pretraining cross-scale transfer has real boundaries: <strong>single-seed selection</strong>, <strong>validation reuse</strong> across sequential steps, and <strong>limited training horizons</strong> all constrain naive extrapolation to unseen modification classes and full multi-hundred-billion-token runs. Rather than treating those constraints as footnotes, we can turn each one directly into an architectural requirement for a real pretraining RSI system:</p>
 
     <div class="blog-table-wrap">
-      <div class="blog-table-caption">Table 4 · From Empirical Limitations to Multi-Fidelity Pretraining RSI Safeguards</div>
+      <div class="blog-table-caption">Table 4 · From empirical limitations to multi-fidelity pretraining RSI safeguards</div>
       <table>
         <thead>
           <tr>
@@ -300,7 +485,7 @@ horizon_gain_50m = eval_bpb(baseline_50m, tokens=10 * B) - eval_bpb(recipe_50m, 
           <tr>
             <td><strong>Single-Seed Screening Variance</strong></td>
             <td>Candidates near the <code>0.01 BPB</code> gate can pass via initialization luck (winner's curse)</td>
-            <td>Use single-seed runs only as Tier-1 triage, requiring multi-seed confirmation before committing a recursive state update</td>
+            <td>Use single-seed runs only as Stage-01 triage, requiring multi-seed confirmation before committing a recursive state update</td>
           </tr>
           <tr>
             <td><strong>Sequential Validation Reuse</strong></td>

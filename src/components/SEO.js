@@ -193,21 +193,8 @@ const SEO = ({
         }
       ];
 
-      if (location.pathname === '/quant') {
-        breadcrumbs.push({
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Quantitative Finance Resources",
-          "item": `${baseUrl}/quant`
-        });
-      } else if (location.pathname.startsWith('/quant/')) {
-        breadcrumbs.push({
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Quantitative Finance Resources",
-          "item": `${baseUrl}/quant`
-        });
-        const pageName = location.pathname.split('/').pop();
+      if (location.pathname.startsWith('/quant')) {
+        const pageName = location.pathname.replace(/\/+$/, '').split('/').pop();
         const pageNames = {
           'coding': 'Coding Challenges',
           'resources': 'Learning Resources',
@@ -215,10 +202,18 @@ const SEO = ({
         };
         breadcrumbs.push({
           "@type": "ListItem",
-          "position": 3,
-          "name": pageNames[pageName] || pageName,
-          "item": `${baseUrl}${location.pathname}`
+          "position": 2,
+          "name": "Quantitative Finance Resources",
+          "item": `${baseUrl}/quant/coding`
         });
+        if (pageNames[pageName] && pageName !== 'coding') {
+          breadcrumbs.push({
+            "@type": "ListItem",
+            "position": 3,
+            "name": pageNames[pageName],
+            "item": `${baseUrl}${location.pathname}`
+          });
+        }
       } else if (location.pathname === '/research') {
         breadcrumbs.push({
           "@type": "ListItem",

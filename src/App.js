@@ -349,7 +349,14 @@ function AppContent() {
                 <NavLink to="/blog">Writing</NavLink>
               </li>
               <li>
-                <NavLink to="/quant">Quant</NavLink>
+                <NavLink
+                  to="/quant/coding"
+                  className={({ isActive }) =>
+                    isActive || path === '/quant' || path.startsWith('/quant/') ? 'active' : undefined
+                  }
+                >
+                  Quant
+                </NavLink>
               </li>
               <CompaniesDropdown />
             </ul>
