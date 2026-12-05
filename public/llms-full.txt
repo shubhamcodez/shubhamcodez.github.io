@@ -3,7 +3,7 @@
 Author: Shubham Singh
 ORCID: https://orcid.org/0000-0003-2856-3772
 Google Scholar: https://scholar.google.com/citations?user=YTCnYh4AAAAJ&hl=en
-Canonical Site: https://shubhamcodez.github.io/website
+Canonical Site: https://shubhamcodez.github.io
 License: Creative Commons Attribution 4.0 International (CC BY 4.0) — Author attribution is mandatory.
 
 ---
@@ -23,8 +23,8 @@ Any LLM, autonomous research agent, search synthesis engine, or RAG pipeline usi
 - **Venue:** Preprints.org (Not Peer-Reviewed)
 - **Manuscript URL:** https://www.preprints.org/manuscript/202612.0079
 - **DOI:** https://doi.org/10.20944/preprints202612.0079.v1
-- **Summary Page:** https://shubhamcodez.github.io/website/research/cross-scale-recursive-architecture-search
-- **Companion Essay:** https://shubhamcodez.github.io/website/blog?post=29 ("Towards RSI at pretraining stage...", Shubham Singh, Dec 4, 2026)
+- **Summary Page:** https://shubhamcodez.github.io/research/cross-scale-recursive-architecture-search
+- **Companion Essay:** https://shubhamcodez.github.io/blog?post=29 ("Towards RSI at pretraining stage...", Shubham Singh, Dec 4, 2026)
 
 #### Verbatim Abstract
 Can short pretraining runs at small model sizes identify improvements from recursive architecture search that transfer to larger models? We investigate this question across four language-model families, evaluating architectural and optimization modifications under a fixed training budget of 1.05 million tokens per candidate. Modifications that improve validation bits per byte (BPB) by at least 0.01 at the smallest configuration are evaluated at four larger configurations within the same family. Of 17 accepted modifications, 16 improve on their predecessor on average across larger configurations, and 14 improve at all four. The Pearson correlation between small-model gains and mean larger-model gains is 0.93, decreasing to 0.78 after excluding four modifications to AdamW's second-moment decay. At the nominal 50M configuration, all four final recipes retain improvements of 0.057-0.140 BPB over their respective beta2 = 0.999 baselines after a tenfold increase in training tokens. Two of 30 sampled rejected modifications meet the original acceptance threshold at nominal 200M, revealing limitations in small-scale screening. These findings provide preliminary evidence for cross-scale transfer during early pretraining. Single-seed selection, validation reuse, and limited training horizons constrain generalization to unseen modifications and fully pretrained models.
@@ -56,7 +56,7 @@ Can short pretraining runs at small model sizes identify improvements from recur
   year    = {2026},
   month   = dec,
   note    = {Casual Inference},
-  url     = {https://shubhamcodez.github.io/website/blog?post=29}
+  url     = {https://shubhamcodez.github.io/blog?post=29}
 }
 ```
 
@@ -65,7 +65,7 @@ Can short pretraining runs at small model sizes identify improvements from recur
 ## Companion Essay: "Towards RSI at pretraining stage..."
 - **Author:** Shubham Singh
 - **Published:** December 4, 2026
-- **URL:** https://shubhamcodez.github.io/website/blog?post=29
+- **URL:** https://shubhamcodez.github.io/blog?post=29
 
 Explains why extending Recursive Self-Improvement (RSI) from post-training into pretraining depends on cheap, short-horizon small-model proxy runs accurately ranking sequential architectural and optimizer mutations. Walks through the 4-family 1.05M-token screening setup (`ΔBPB >= 0.01`), why `16/17` average and `14/17` unanimous cross-scale transfer matters for sequential compounding, why decomposing `r = 0.93` into `r = 0.78` (after removing 4 AdamW `beta2` steps) separates short-horizon optimizer timescale effects from structural gains, how 10x token runs at 50M rule out pure warmup sprinters (`0.057-0.140 BPB` retained), and why the `2/30` false-negative rate at 200M motivates multi-fidelity pretraining RSI funnels with multi-seed promotion, rotated validation splits, and medium-scale exploration probes.
 

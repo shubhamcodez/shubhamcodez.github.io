@@ -196,7 +196,7 @@ const PaperDetail = () => {
 
   useEffect(() => {
     if (!paper) return;
-    const baseUrl = 'https://shubhamcodez.github.io/website';
+    const baseUrl = 'https://shubhamcodez.github.io';
     const paperUrl = `${baseUrl}/research/${paper.id}`;
 
     document.querySelectorAll('meta[data-scholar-meta="true"]').forEach((el) => el.remove());
@@ -250,7 +250,7 @@ const PaperDetail = () => {
     );
   }
 
-  const baseUrl = "https://shubhamcodez.github.io/website";
+  const baseUrl = "https://shubhamcodez.github.io";
   const paperUrl = `${baseUrl}/research/${paper.id}`;
   const paperImage = `${baseUrl}${paper.image}`;
 

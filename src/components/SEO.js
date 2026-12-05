@@ -5,7 +5,7 @@ const SEO = ({
   title = "Shubham Singh | Engineer & Researcher",
   description = "Shubham Singh - Engineer and Researcher at SpaceX working on post-training, evals, RL environments, and data pipelines to make RSI for financial markets. Previously founded Exituity (wrapped up Dec 2026). NYU graduate specializing in machine learning, LLM alignment, and quantitative finance.",
   keywords = "Shubham Singh, SpaceX, post-training, evals, RL environments, RSI, financial markets, quantitative researcher, machine learning, algorithmic trading, statistical modeling, quantitative finance, LLM alignment, NYU graduate, published researcher, Exituity",
-  image = "https://shubhamcodez.github.io/website/img_nvidia.png",
+  image = "https://shubhamcodez.github.io/img_nvidia.png",
   type = "website",
   author = "Shubham Singh",
   canonicalUrl = null,
@@ -14,7 +14,7 @@ const SEO = ({
   structuredData = null
 }) => {
   const location = useLocation();
-  const baseUrl = "https://shubhamcodez.github.io/website";
+  const baseUrl = "https://shubhamcodez.github.io";
   // Handle hash routes for GitHub Pages
   const path = location.pathname === '/' ? '' : location.pathname;
   const hash = location.hash || '';

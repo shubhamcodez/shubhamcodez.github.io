@@ -129,7 +129,7 @@ const Casual = () => {
   // Update SEO metadata for selected post
   useEffect(() => {
     if (!selectedBlog) return;
-    const baseUrl = 'https://shubhamcodez.github.io/website';
+    const baseUrl = 'https://shubhamcodez.github.io';
 
     document.title = `${selectedBlog.title} | Casual Inference | Shubham Singh`;
 

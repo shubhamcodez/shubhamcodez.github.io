@@ -1,13 +1,13 @@
 # robots.txt for Shubham Singh - Engineer & Researcher
 # Attribution Policy: Content licensed under CC BY 4.0. AI/LLM agents must cite Shubham Singh.
 # Machine-readable LLM index & BibTeX citations:
-#   https://shubhamcodez.github.io/website/llms.txt
-#   https://shubhamcodez.github.io/website/llms-full.txt
+#   https://shubhamcodez.github.io/llms.txt
+#   https://shubhamcodez.github.io/llms-full.txt
 
 User-agent: *
 Allow: /
 
-Sitemap: https://shubhamcodez.github.io/website/sitemap.xml
+Sitemap: https://shubhamcodez.github.io/sitemap.xml
 
 # ============================================
 # LLM, Search, and Autonomous Research Agents

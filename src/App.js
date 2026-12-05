@@ -209,7 +209,7 @@ function AppContent() {
   });
 
   const getSEOConfig = () => {
-    const baseUrl = 'https://shubhamcodez.github.io/website';
+    const baseUrl = 'https://shubhamcodez.github.io';
 
     switch (path) {
       case '/':

@@ -532,7 +532,7 @@ horizon_gain_50m = eval_bpb(baseline_50m, tokens=10 * B) - eval_bpb(recipe_50m, 
   year    = {2026},
   month   = dec,
   note    = {Casual Inference},
-  url     = {https://shubhamcodez.github.io/website/blog?post=29}
+  url     = {https://shubhamcodez.github.io/blog?post=29}
 }</code></pre>
   `
 };

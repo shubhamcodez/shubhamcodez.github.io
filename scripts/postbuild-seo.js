@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 
 const BUILD_DIR = path.join(__dirname, '..', 'build');
-const BASE_URL = 'https://shubhamcodez.github.io/website';
+const BASE_URL = 'https://shubhamcodez.github.io';
 const ORCID = '0000-0003-2856-3772';
 
 const escapeHtml = (str) =>
