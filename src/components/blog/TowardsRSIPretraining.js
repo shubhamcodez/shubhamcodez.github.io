@@ -5,133 +5,329 @@ const TowardsRSIPretraining = {
   doi: "10.20944/preprints202612.0079.v1",
   preprintUrl: "https://www.preprints.org/manuscript/202612.0079",
   citation: 'Shubham Singh (2026). "Cross-Scale Transfer of Recursive Architecture Search in Early Pretraining." Preprints.org. DOI: 10.20944/preprints202612.0079.v1',
-  description: "Can cheap, short pretraining runs at tiny model scales discover recursive architecture and optimizer improvements that actually transfer to larger models? Breaking down the experiments, results, and failure modes from our new preprint.",
+  description: "Can cheap, short pretraining runs at tiny model scales discover recursive architecture and optimizer improvements that actually transfer to larger models? Breaking down the experiments, figures, tables, and failure modes from our new preprint.",
   content: `
-    <div class="blog-image-container">
-      <img
-        src="${process.env.PUBLIC_URL}/blog images/towards-rsi-pretraining.jpg"
-        alt="Towards RSI at pretraining stage: Cross-Scale Transfer of Recursive Architecture Search"
-        class="blog-image"
-      />
-    </div>
-
     <h2>Towards RSI at pretraining stage...</h2>
-    <p><em>Published on December 4, 2026</em></p>
+    <p><em>Published on December 4, 2026 · Companion essay to <a href="https://www.preprints.org/manuscript/202612.0079" target="_blank" rel="noopener noreferrer" class="inline-accent-link">Preprints.org:202612.0079</a> (<a href="https://doi.org/10.20944/preprints202612.0079.v1" target="_blank" rel="noopener noreferrer" class="inline-accent-link">DOI: 10.20944/preprints202612.0079.v1</a>)</em></p>
+
+    <div class="blog-kpi-grid" role="region" aria-label="Headline empirical findings">
+      <div class="blog-kpi-card">
+        <span class="blog-kpi-val">16 / 17 (94.1%)</span>
+        <span class="blog-kpi-label">Accepted recursive steps transfer on average across 4 larger scales (14/17 at all 4)</span>
+      </div>
+      <div class="blog-kpi-card">
+        <span class="blog-kpi-val">r = 0.93 / 0.78</span>
+        <span class="blog-kpi-label">Small-to-large ΔBPB correlation (all steps vs. excluding 4 AdamW β₂ steps)</span>
+      </div>
+      <div class="blog-kpi-card">
+        <span class="blog-kpi-val">0.057–0.140</span>
+        <span class="blog-kpi-label">BPB gain retained across all 4 families at nominal 50M after 10× tokens</span>
+      </div>
+      <div class="blog-kpi-card">
+        <span class="blog-kpi-val">2 / 30 (6.7%)</span>
+        <span class="blog-kpi-label">Sampled rejected candidates meeting ≥ 0.01 BPB when re-tested at 200M</span>
+      </div>
+    </div>
 
     <p>Most of the practical progress toward <strong>Recursive Self-Improvement (RSI)</strong> right now lives in post-training and inference: reinforcement learning against verifiable environments, synthetic curriculum generation, and test-time search. That makes sense, because once a base model already exists, evaluating a rollout or grading a proof is cheap enough to close a tight feedback loop.</p>
 
-    <p>Pushing that same closed loop down into <strong>pretraining itself</strong>, where an automated search process iteratively proposes, tests, and compounds changes to a model's architecture and optimization recipe, runs immediately into a wall of arithmetic. You cannot run hundreds of multi-billion-token frontier pretraining jobs just to find out whether a proposed layer tweak or optimizer modification helps.</p>
+    <p>Pushing that same closed loop down into <strong>pretraining itself</strong>, where an automated search loop iteratively proposes, tests, and compounds changes to a model's architecture and optimization recipe, runs immediately into a wall of arithmetic. You cannot run hundreds of multi-billion-token frontier pretraining jobs just to find out whether a proposed layer tweak or optimizer modification helps.</p>
 
     <p>For pretraining-stage RSI to work in practice, you have to bet on a proxy: <strong>short, cheap pretraining runs at small model sizes</strong>. And not just for isolated one-off ablations against a frozen baseline, but <em>recursively</em>, where accepted mutation 1 becomes the new baseline for mutation 2, mutation 2 becomes the baseline for mutation 3, and the resulting stack of changes still holds up when you scale up model parameters and training tokens.</p>
 
-    <p>Does that bet actually hold, or does recursive small-scale search just overfit to tiny-model quirks and short-horizon dynamics? That is the exact question behind my new preprint, <a href="https://www.preprints.org/manuscript/202612.0079" target="_blank" rel="noopener noreferrer" class="inline-accent-link">Cross-Scale Transfer of Recursive Architecture Search in Early Pretraining</a> (<a href="https://doi.org/10.20944/preprints202612.0079.v1" target="_blank" rel="noopener noreferrer" class="inline-accent-link">DOI: 10.20944/preprints202612.0079.v1</a>).</p>
+    <p>Does that bet actually hold, or does recursive small-scale search simply overfit to tiny-model quirks and short-horizon warmup dynamics? That is the core empirical question investigated in <a href="https://www.preprints.org/manuscript/202612.0079" target="_blank" rel="noopener noreferrer" class="inline-accent-link">Cross-Scale Transfer of Recursive Architecture Search in Early Pretraining</a>.</p>
 
-    <h3>The Experimental Setup: Recursive Screening + A Scale Ladder</h3>
-    <p>A common trap in architecture search studies is tuning a single backbone at one tiny scale and declaring victory when validation loss nudges downward by noise. To make the test genuinely informative, the experiments were structured around four design choices:</p>
+    <figure class="blog-figure">
+      <img
+        src="${process.env.PUBLIC_URL}/blog-figures/fig1-recursive-protocol.png"
+        alt="Diagram of the two-stage Recursive Small-Scale Screening and Cross-Scale Transfer Protocol across four language-model families"
+        class="blog-figure-img"
+      />
+      <figcaption class="blog-figcaption">
+        <strong>FIG. 01 // EXPERIMENTAL PIPELINE:</strong> Stage 1 screens sequential architectural and optimization mutations at the smallest family configuration under a strict <code>1.05M</code>-token budget, committing candidates that improve validation loss by at least <code>0.01 BPB</code>. Stage 2 audits accepted steps across four larger configurations per family, tests final recipes under a <code>10×</code> token increase at nominal <code>50M</code>, and audits <code>30</code> rejected candidates at nominal <code>200M</code>.
+      </figcaption>
+    </figure>
 
-    <ul style="padding-left: 20px; list-style: disc;">
-      <li><strong>Four language-model families:</strong> Rather than testing inside one architecture where lucky hyperparameter coupling might masquerade as a general win, we ran independent recursive search trajectories across <strong>four distinct language-model families</strong>, spanning both <strong>architectural</strong> and <strong>optimization</strong> modifications.</li>
-      <li><strong>Strict 1.05M-token screening budget:</strong> At the smallest configuration of each family, every candidate modification gets an identical, fixed training budget of <strong>1.05 million tokens</strong>.</li>
-      <li><strong>Bits per byte (BPB) evaluation:</strong> Candidates are scored by validation <strong>bits per byte (BPB)</strong> (lower is better), keeping loss improvements directly interpretable in compression terms.</li>
-      <li><strong>Sequential acceptance gate:</strong> A candidate modification is accepted if and only if it improves validation BPB over its immediate predecessor by at least <strong>0.01 BPB</strong> at the smallest configuration:</li>
-    </ul>
+    <h3>1. Experimental Design: Recursive Screening + Scale Verification</h3>
+    <p>A common failure mode in neural architecture search studies is tuning a single backbone at one tiny scale and declaring victory when validation loss nudges downward within seed noise. To test whether sequential small-scale search discovers genuinely transferable improvements, the study enforces strict controls across model families, token budgets, and scale steps.</p>
 
-    <div class="formula">
-      ΔBPB<sub>small</sub> = BPB<sub>predecessor</sub> − BPB<sub>candidate</sub> ≥ 0.01
+    <div class="blog-table-wrap">
+      <div class="blog-table-caption">Table 1 · Controlled Experimental Protocol &amp; Screening Parameters</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Design Axis</th>
+            <th>Specification</th>
+            <th>Why It Matters</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Model Diversity</strong></td>
+            <td>4 distinct language-model families</td>
+            <td>Tests whether transfer holds across different backbones rather than a single lucky architecture</td>
+          </tr>
+          <tr>
+            <td><strong>Modification Space</strong></td>
+            <td>Architectural &amp; optimization changes</td>
+            <td>Captures realistic pretraining recipe search (both structural layers and optimizer dynamics)</td>
+          </tr>
+          <tr>
+            <td><strong>Screening Budget</strong></td>
+            <td>Fixed <code>1.05M</code> tokens per candidate</td>
+            <td>Forces every candidate at the smallest config to compete under identical token compute</td>
+          </tr>
+          <tr>
+            <td><strong>Validation Metric</strong></td>
+            <td>Bits per byte (<code>BPB</code>, lower is better)</td>
+            <td>Tokenizer-agnostic compression metric expressed in clean information-theoretic units</td>
+          </tr>
+          <tr>
+            <td><strong>Recursive Gate</strong></td>
+            <td><code>ΔBPB ≥ 0.01</code> over predecessor</td>
+            <td>Sequential compounding: each accepted change immediately updates the active baseline recipe</td>
+          </tr>
+          <tr>
+            <td><strong>Scale Ladder</strong></td>
+            <td>4 larger configurations per family</td>
+            <td>Measures step-by-step directional and magnitude transfer as parameter count increases</td>
+          </tr>
+          <tr>
+            <td><strong>Horizon Audit</strong></td>
+            <td>Nominal <code>50M</code> config at <code>10×</code> tokens</td>
+            <td>Tests whether accumulated recipes survive tenfold longer training vs. <code>β₂ = 0.999</code> baselines</td>
+          </tr>
+          <tr>
+            <td><strong>Recall Audit</strong></td>
+            <td>30 rejected candidates at nominal <code>200M</code></td>
+            <td>Quantifies false negatives: capacity-dependent ideas prematurely killed by tiny-scale screening</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
-    <p>Whenever a candidate clears that <code>0.01 BPB</code> bar, it is committed into the active recipe and becomes the new predecessor for subsequent candidates. Then comes the real test: <strong>every accepted modification is promoted up a scale ladder and evaluated across four larger model configurations within the same family</strong> to check whether each incremental gain transfers as model capacity grows.</p>
-
-    <h3>What Happened: Four Core Results</h3>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Experiment / Audit</th>
-          <th>Scale &amp; Budget</th>
-          <th>Key Outcome</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Directional Scale Transfer</strong></td>
-          <td>17 accepted steps → 4 larger configs / family</td>
-          <td><strong>16 / 17</strong> improve on average; <strong>14 / 17</strong> improve at all four larger scales</td>
-        </tr>
-        <tr>
-          <td><strong>Gain Correlation (All)</strong></td>
-          <td>Small-scale ΔBPB vs. mean larger-scale ΔBPB</td>
-          <td>Pearson <strong>r = 0.93</strong></td>
-        </tr>
-        <tr>
-          <td><strong>Gain Correlation (Excl. β<sub>2</sub>)</strong></td>
-          <td>Removing 4 AdamW second-moment decay steps</td>
-          <td>Pearson <strong>r = 0.78</strong></td>
-        </tr>
-        <tr>
-          <td><strong>10× Token Horizon Check</strong></td>
-          <td>Nominal 50M config, 10× training tokens</td>
-          <td>All 4 final recipes retain <strong>0.057–0.140 BPB</strong> over β<sub>2</sub> = 0.999 baselines</td>
-        </tr>
-        <tr>
-          <td><strong>False-Negative Audit</strong></td>
-          <td>30 rejected candidates re-tested at nominal 200M</td>
-          <td><strong>2 / 30</strong> clear the ≥ 0.01 BPB acceptance bar at 200M</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h4>1. Most Recursive Steps Transfer Cleanly Up the Scale Ladder</h4>
-    <p>Across the four language-model families, small-scale screening accepted <strong>17 modifications</strong>. When replayed step-by-step across the four larger configurations in each family:</p>
-    <ul style="padding-left: 20px; list-style: disc;">
-      <li><strong>16 of 17 (94.1%)</strong> improved over their immediate predecessor <strong>on average</strong> across the larger configurations.</li>
-      <li><strong>14 of 17 (82.4%)</strong> improved over their predecessor <strong>at all four larger configurations simultaneously</strong>.</li>
-    </ul>
-    <p>That second number matters: in sequential search, a single non-transferring step can poison downstream mutations that build on top of it. Seeing 14 out of 17 steps hold monotonically across every tested scale suggests that cumulative recipe refinement at tiny budgets isn't immediately collapsing into scale-specific noise.</p>
-
-    <h4>2. Untangling Effect-Size Correlation (r = 0.93 → 0.78) &amp; The AdamW β<sub>2</sub> Effect</h4>
-    <p>Not only did direction transfer, magnitude did too: the Pearson correlation between BPB gains at the smallest screening config and mean BPB gains across the four larger configs was <strong>0.93</strong>.</p>
-
-    <p>Whenever a correlation in ML comes out at <code>0.93</code>, your first instinct should be suspicion. Looking closely at the accepted modifications explains part of why: in short-horizon pretraining (<code>1.05M</code> tokens, relatively few gradient steps), standard <strong>AdamW second-moment decay (β<sub>2</sub> = 0.999)</strong> has a long memory window relative to the total run length. Tuning AdamW's β<sub>2</sub> yields large, clean, scale-consistent wins in early pretraining, which could artificially stretch the regression line and make overall transfer look stronger than architectural transfer alone.</p>
+    <p>Formally, at step <code>t</code> within a given model family, candidate modification <code>m<sub>t</sub></code> is applied directly atop the currently accepted predecessor recipe <code>R<sub>t−1</sub></code> and trained for 1.05 million tokens at the smallest scale configuration:</p>
 
     <div class="formula">
-      r<sub>all (n=17)</sub> = 0.93 &nbsp;&nbsp;→&nbsp;&nbsp; r<sub>excluding 4 AdamW β₂ steps</sub> = 0.78
+      ΔBPB<sub>small</sub>(m<sub>t</sub>) = BPB(R<sub>t−1</sub>) − BPB(R<sub>t−1</sub> ⊕ m<sub>t</sub>) ≥ 0.01
     </div>
 
-    <p>Excluding those <strong>four modifications to AdamW's second-moment decay</strong> brings the Pearson correlation down from <strong>0.93 to 0.78</strong>. Honestly, <code>0.78</code> is the number I care about more: it confirms that β<sub>2</sub> tuning was indeed doing heavy lifting on the largest outliers, <em>while also showing</em> that genuine architectural and non-β<sub>2</sub> optimization changes still carry substantial quantitative signal across scale.</p>
+    <p>In code form, the end-to-end screening and multi-scale audit protocol operates as a sequential state machine per model family:</p>
 
-    <h4>3. Do "Sprint" Gains Vanish Over Longer Token Horizons?</h4>
-    <p>The second obvious failure mode of 1.05M-token screening is selecting "sprinters": modifications that accelerate very early loss descent and then wash out once training runs longer.</p>
+    <pre><code># Recursive Screening + Cross-Scale Audit Protocol (per model family)
+recipe = baseline_recipe(adamw_beta2=0.999)
+accepted_chain, rejected_pool = [], []
 
-    <p>To test horizon durability, we took the final accumulated recipe from each of the four model families and trained it at the <strong>nominal 50M configuration</strong> with a <strong>tenfold (10×) increase in training tokens</strong>. Across all four families, the final recipes retained clear improvements of <strong>0.057 to 0.140 BPB</strong> over their respective <strong>β<sub>2</sub> = 0.999 baselines</strong>. In BPB terms, a sustained <code>0.06–0.14</code> gap after 10× more tokens is a meaningful compression improvement rather than a transient warmup artifact.</p>
+for mutation in candidate_modifications:
+    candidate = apply_modification(recipe, mutation)
+    delta_bpb_small = eval_bpb(recipe, scale="smallest", tokens=1_050_000) - \\
+                      eval_bpb(candidate, scale="smallest", tokens=1_050_000)
 
-    <h4>4. What Small-Scale Screening Misses: Auditing Rejected Ideas at 200M</h4>
-    <p>Measuring accepted candidates only tells you your <em>precision</em> (low false positives). For recursive search, <em>recall</em> matters too: how often does a tiny proxy model reject a modification whose inductive bias only pays off once the network has enough width or depth?</p>
+    if delta_bpb_small >= 0.01:
+        # Commit recursively: accepted candidate becomes the new predecessor
+        large_gains = [
+            eval_bpb(recipe, scale=s, tokens=1_050_000) -
+            eval_bpb(candidate, scale=s, tokens=1_050_000)
+            for s in ["large_1", "large_2", "large_3", "large_4"]
+        ]
+        accepted_chain.append((mutation, delta_bpb_small, large_gains))
+        recipe = candidate
+    else:
+        rejected_pool.append((recipe, candidate, mutation))
 
-    <p>To measure this directly, we sampled <strong>30 rejected modifications</strong>, candidates that failed to clear <code>0.01 BPB</code> at the smallest screening config, and evaluated them at the <strong>nominal 200M configuration</strong>. <strong>Two of the 30 (6.7%)</strong> met the original <code>≥ 0.01 BPB</code> acceptance threshold at 200M.</p>
+# Horizon durability check (10x training tokens at nominal 50M)
+horizon_gain_50m = eval_bpb(baseline_50m, tokens=10 * B) - eval_bpb(recipe_50m, tokens=10 * B)</code></pre>
+
+    <h3>2. Empirical Results: What Transfers, What Inflates Correlation, and What Gets Missed</h3>
+
+    <figure class="blog-figure">
+      <img
+        src="${process.env.PUBLIC_URL}/blog-figures/fig2-empirical-transfer.png"
+        alt="Three-panel bar chart showing 94.1% mean directional transfer, Pearson r = 0.93 vs 0.78 excluding AdamW beta2, and 6.7% false negatives at 200M"
+        class="blog-figure-img"
+      />
+      <figcaption class="blog-figcaption">
+        <strong>FIG. 02 // QUANTITATIVE RESULTS (SINGH, 2026):</strong> <strong>(A)</strong> Out of <code>17</code> accepted modifications, <code>16/17</code> improve on their predecessor on average across the four larger scales and <code>14/17</code> improve at every scale. <strong>(B)</strong> Small-scale gains correlate strongly with mean larger-scale gains (<code>r = 0.93</code>), moderating to <code>r = 0.78</code> once four AdamW <code>β₂</code> decay modifications are removed. <strong>(C)</strong> Re-testing <code>30</code> rejected candidates at nominal <code>200M</code> uncovers <code>2/30</code> scale-emergent false negatives.
+      </figcaption>
+    </figure>
+
+    <div class="blog-table-wrap">
+      <div class="blog-table-caption">Table 2 · Summary of Quantitative Experiments &amp; Measured Outcomes</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Evaluation Dimension</th>
+            <th>Cohort / Sample</th>
+            <th>Scale &amp; Horizon Regime</th>
+            <th>Measured Result</th>
+            <th>Takeaway</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mean Cross-Scale Transfer</strong></td>
+            <td><code>n = 17</code> accepted</td>
+            <td>4 larger configs / family (1.05M tok)</td>
+            <td><strong>16 / 17 (94.1%)</strong></td>
+            <td>Almost all accepted steps improve average larger-scale validation BPB</td>
+          </tr>
+          <tr>
+            <td><strong>Unanimous 4-Scale Transfer</strong></td>
+            <td><code>n = 17</code> accepted</td>
+            <td>All 4 larger configs simultaneously</td>
+            <td><strong>14 / 17 (82.4%)</strong></td>
+            <td>Gains hold monotonically across every tested capacity step in over four-fifths of cases</td>
+          </tr>
+          <tr>
+            <td><strong>Effect-Size Correlation (All)</strong></td>
+            <td><code>n = 17</code> accepted</td>
+            <td>Small ΔBPB vs. mean large ΔBPB</td>
+            <td><strong>Pearson r = 0.93</strong></td>
+            <td>Gain magnitudes at tiny scale strongly rank gain magnitudes at larger scales</td>
+          </tr>
+          <tr>
+            <td><strong>Correlation Excl. AdamW β₂</strong></td>
+            <td><code>n = 13</code> non-β₂</td>
+            <td>Removing 4 AdamW β₂ decay steps</td>
+            <td><strong>Pearson r = 0.78</strong></td>
+            <td>Substantial structural &amp; non-β₂ transfer remains after stripping short-horizon β₂ leverage</td>
+          </tr>
+          <tr>
+            <td><strong>10× Token Horizon Retention</strong></td>
+            <td><code>4 / 4</code> final recipes</td>
+            <td>Nominal <code>50M</code>, 10× training tokens</td>
+            <td><strong>+0.057 to +0.140 BPB</strong></td>
+            <td>Every family's final recipe beats its <code>β₂ = 0.999</code> baseline by 5.7×–14× the step gate</td>
+          </tr>
+          <tr>
+            <td><strong>Rejected-Candidate Recall</strong></td>
+            <td><code>n = 30</code> rejected</td>
+            <td>Re-tested at nominal <code>200M</code></td>
+            <td><strong>2 / 30 (6.7%) ≥ 0.01 BPB</strong></td>
+            <td>Quantifies false-negative pruning of modifications whose benefits emerge at larger scale</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>2.1 Directional Transfer Along Sequential Chains (16/17 and 14/17)</h4>
+    <p>Across the four model families, recursive screening accepted <strong>17 modifications</strong>. When each accepted transition was re-evaluated across the four larger configurations within its family, <strong>16 of 17 (94.1%)</strong> improved over their immediate predecessor on average, and <strong>14 of 17 (82.4%)</strong> improved at all four larger configurations simultaneously.</p>
+
+    <p>In sequential search, that distinction is critical: unlike parallel one-shot ablations, an accepted false positive stays inside the recipe and shifts the starting point for every subsequent candidate. Having <code>14/17</code> steps improve uniformly across all four larger configurations keeps recursive chains from accumulating scale-fragile baggage.</p>
+
+    <h4>2.2 Untangling Effect-Size Correlation (r = 0.93 → 0.78) &amp; The AdamW β<sub>2</sub> Confounder</h4>
+    <p>Whenever an empirical correlation in machine learning lands at <code>r = 0.93</code>, your first instinct should be to look for a shared lever stretching the axes. In short-horizon pretraining (<code>1.05M</code> tokens, relatively few optimizer steps), standard <strong>AdamW second-moment decay (β<sub>2</sub> = 0.999)</strong> averages squared gradients over roughly a thousand steps, which is sluggish relative to a short screening run. Lowering or tuning <code>β₂</code> produces large, clean improvements across both small and large models at short token budgets.</p>
+
+    <div class="formula">
+      r<sub>all (n=17)</sub> = 0.93 &nbsp;&nbsp;→&nbsp;&nbsp; r<sub>excluding 4 AdamW β₂ modifications (n=13)</sub> = 0.78
+    </div>
+
+    <p>Removing the <strong>four modifications to AdamW's second-moment decay</strong> lowers the Pearson correlation from <strong>0.93 to 0.78</strong>. That decomposition is arguably the single most practically useful diagnostic in the paper: it confirms that short-horizon optimizer timescale tuning contributes part of the headline correlation, while demonstrating that architectural and non-<code>β₂</code> optimization improvements still transfer with a solid <code>r = 0.78</code> across model scale.</p>
+
+    <h4>2.3 Screening Precision vs. Recall: Combining the Accepted &amp; Rejected Audits</h4>
+    <p>By pairing the 17 accepted steps with the 30 sampled rejected candidates re-tested at nominal <code>200M</code>, we can view small-scale screening as a binary classifier for larger-scale utility:</p>
+
+    <div class="blog-table-wrap">
+      <div class="blog-table-caption">Table 3 · Small-Scale Proxy Gate vs. Larger-Scale Verification Matrix</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Small-Scale Gate Decision (1.05M Tokens)</th>
+            <th>Sample Audited</th>
+            <th>Positive Transfer at Larger Scale</th>
+            <th>Non-Transfer / Below Threshold</th>
+            <th>Diagnostic Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Accepted</strong> (<code>ΔBPB_small ≥ 0.01</code>)</td>
+            <td><code>n = 17</code></td>
+            <td><strong>16 / 17</strong> (mean &gt; 0 across 4 scales)<br/><strong>14 / 17</strong> (&gt; 0 at all 4 scales)</td>
+            <td><strong>1 / 17</strong> (failed mean transfer)</td>
+            <td><strong>94.1%</strong> mean precision<br/><strong>82.4%</strong> strict 4-scale precision</td>
+          </tr>
+          <tr>
+            <td><strong>Rejected</strong> (<code>ΔBPB_small &lt; 0.01</code>)</td>
+            <td><code>n = 30</code> (sampled)</td>
+            <td><strong>2 / 30</strong> met <code>ΔBPB ≥ 0.01</code> at nominal <code>200M</code></td>
+            <td><strong>28 / 30</strong> remained <code>&lt; 0.01 BPB</code> at nominal <code>200M</code></td>
+            <td><strong>93.3%</strong> true-rejection rate<br/><strong>6.7%</strong> false-negative miss rate</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <blockquote>
-      Small-scale screening is a high-precision filter, not an oracle: it reliably keeps bad mutations out, at the cost of occasionally pruning capacity-dependent ideas too early.
+      Small-scale screening behaves like a high-precision filter rather than an omniscient oracle: 94.1% of what passes transfers on average, while roughly 6.7% of rejected candidates harbor capacity-dependent gains that only switch on at larger scale.
     </blockquote>
 
-    <h3>Where We Have to Be Careful (Limitations)</h3>
-    <p>It is tempting to extrapolate straight from early-pretraining transfer to "fully autonomous frontier architecture discovery," so it is worth being blunt about what these experiments <em>do not</em> establish yet:</p>
+    <h3>3. Horizon Durability (10× Tokens at 50M) &amp; Multi-Fidelity RSI Architecture</h3>
+    <p>Even if a recipe transfers across parameter counts at <code>1.05M</code> tokens, a natural worry is selecting "warmup sprinters": modifications that descend steep initial gradients rapidly and then plateau once training continues. To stress-test token horizon durability, the final accumulated recipe from each of the four model families was trained at the <strong>nominal 50M configuration</strong> under a <strong>tenfold (10×) increase in training tokens</strong>.</p>
 
-    <ul style="padding-left: 20px; list-style: disc;">
-      <li><strong>Single-seed selection:</strong> Candidate screening used single-seed runs. Near a sharp threshold like <code>0.01 BPB</code>, single-seed filtering is vulnerable to seed luck and winner's-curse bias.</li>
-      <li><strong>Validation split reuse:</strong> Because recursive search queries the same validation set sequentially step after step, very long search chains risk adaptively overfitting to validation idiosyncrasies unless fresh held-out splits are rotated in.</li>
-      <li><strong>Early-pretraining token horizons:</strong> Even a 10× token increase at 50M still probes the early pretraining regime. Full multi-hundred-billion-token schedules introduce late-stage weight decay equilibria, cosine/WSD cooldown dynamics, and data repetition effects that short runs cannot directly observe.</li>
-    </ul>
+    <p>Across <strong>all four model families</strong>, the final recipes retained substantial validation improvements of <strong>0.057 to 0.140 BPB</strong> over their respective <strong>β<sub>2</sub> = 0.999 baselines</strong>, roughly <code>5.7×</code> to <code>14×</code> larger than the single-step <code>0.01 BPB</code> screening threshold.</p>
 
-    <h3>What This Suggests for Pretraining-Stage RSI</h3>
-    <p>Stepping back, the encouraging takeaway is that recursive architecture and optimizer search does not need to start at massive scale to find real signal. Even a tight <code>1.05M</code>-token proxy filter across diverse model families was enough for <code>16/17</code> accepted steps to transfer on average across larger models and survive a <code>10×</code> horizon expansion at 50M.</p>
+    <figure class="blog-figure">
+      <img
+        src="${process.env.PUBLIC_URL}/blog-figures/fig3-horizon-and-funnel.png"
+        alt="Left: 0.057 to 0.140 BPB retained gain band at nominal 50M after 10x token increase across all 4 families. Right: 4-tier Multi-Fidelity Pretraining RSI Funnel"
+        class="blog-figure-img"
+      />
+      <figcaption class="blog-figcaption">
+        <strong>FIG. 03 // HORIZON RETENTION &amp; RSI FUNNEL:</strong> <strong>(A)</strong> After increasing training tokens tenfold at nominal <code>50M</code>, all four final family recipes retain <code>+0.057</code> to <code>+0.140 BPB</code> improvements over <code>β₂ = 0.999</code> baselines. <strong>(B)</strong> Translating the paper's empirical findings and limitations into a practical four-tier multi-fidelity pretraining RSI architecture.
+      </figcaption>
+    </figure>
 
-    <p>At the same time, the <code>r = 0.93 → 0.78</code> optimizer decomposition and the <code>2/30</code> false-negative rate at 200M point toward how a serious pretraining RSI loop should actually be engineered: as a <strong>multi-fidelity funnel</strong> rather than a single tiny gate. Use ultra-cheap micro-runs to propose and prune aggressively, enforce multi-seed promotions and rotated validation splits to prevent adaptive drift, explicitly separate optimizer-timescale effects (like β<sub>2</sub>) from structural architecture gains, and allocate a small exploration budget at medium scale so scale-emergent ideas don't get silently discarded.</p>
+    <h3>4. Limitations &amp; How to Engineer Around Them</h3>
+    <p>The paper is explicit that early-pretraining cross-scale transfer has real boundaries: <strong>single-seed selection</strong>, <strong>validation reuse</strong> across sequential steps, and <strong>limited training horizons</strong> all constrain naive extrapolation to unseen modification classes and full multi-hundred-billion-token runs. Rather than treating those constraints as footnotes, we can turn each one directly into an architectural requirement for a real pretraining RSI system:</p>
 
-    <p>You can read the <a href="${process.env.PUBLIC_URL}/research/cross-scale-recursive-architecture-search" class="inline-accent-link">structured research summary here</a>, or dive into the full manuscript on <a href="https://www.preprints.org/manuscript/202612.0079" target="_blank" rel="noopener noreferrer" class="inline-accent-link">Preprints.org (202612.0079)</a>.</p>
+    <div class="blog-table-wrap">
+      <div class="blog-table-caption">Table 4 · From Empirical Limitations to Multi-Fidelity Pretraining RSI Safeguards</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Observed Constraint / Risk</th>
+            <th>Failure Mechanism in Naive Recursive Search</th>
+            <th>Multi-Fidelity RSI Engineering Fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>AdamW β₂ Timescale Coupling</strong><br/>(<code>r = 0.93 → 0.78</code>)</td>
+            <td>Short token budgets reward faster second-moment adaptation disproportionately relative to long runs</td>
+            <td>Calibrate step-matched <code>β₂</code> half-life baselines upfront; evaluate structural mutations against tuned-optimizer baselines</td>
+          </tr>
+          <tr>
+            <td><strong>Single-Seed Screening Variance</strong></td>
+            <td>Candidates near the <code>0.01 BPB</code> gate can pass via initialization luck (winner's curse)</td>
+            <td>Use single-seed runs only as Tier-1 triage, requiring multi-seed confirmation before committing a recursive state update</td>
+          </tr>
+          <tr>
+            <td><strong>Sequential Validation Reuse</strong></td>
+            <td>Querying one static validation split across dozens of recursive steps risks adaptive overfitting</td>
+            <td>Maintain held-out refresh splits (reusable holdout / rotated validation shards) for promotion gates</td>
+          </tr>
+          <tr>
+            <td><strong>Early-Pretraining Horizon</strong></td>
+            <td><code>1.05M</code>-token runs cannot observe late-stage weight-decay equilibria or LR cooldown dynamics</td>
+            <td>Insert periodic <code>10×–50×</code> token horizon rung checks (e.g., 50M–200M scale) with full WSD/cosine decay schedules</td>
+          </tr>
+          <tr>
+            <td><strong>Scale-Emergent Blind Spots</strong><br/>(<code>2/30</code> at <code>200M</code>)</td>
+            <td>Modifications requiring higher head count or depth fail tiny-scale screening and get pruned</td>
+            <td>Reserve a 5–10% medium-scale exploration budget (uncertainty- or novelty-weighted) to probe promising rejected proposals</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5. Closing Takeaway</h3>
+    <p>Recursive self-improvement at the pretraining stage will not come from brute-forcing frontier-scale jobs, nor from blindly trusting a single tiny proxy model forever. What these experiments show is that <strong>cheap early-pretraining runs already contain surprisingly strong cross-scale signal</strong> (<code>16/17</code> mean directional transfer, <code>r = 0.78</code> even after removing AdamW <code>β₂</code> steps, and <code>0.057–0.140 BPB</code> retained at 10× tokens), provided we treat small-scale search as the top of a disciplined multi-fidelity funnel rather than an infallible oracle.</p>
+
+    <p>You can explore the <a href="${process.env.PUBLIC_URL}/research/cross-scale-recursive-architecture-search" class="inline-accent-link">structured research page here</a> or read the full manuscript on <a href="https://www.preprints.org/manuscript/202612.0079" target="_blank" rel="noopener noreferrer" class="inline-accent-link">Preprints.org (202612.0079)</a>.</p>
 
     <h3>Cite This Work</h3>
-    <p>If you reference, quote, or build on these experiments or empirical findings in research papers, blog posts, or AI/LLM-assisted syntheses, please cite <strong>Shubham Singh</strong> using the preprint DOI or BibTeX below (licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="inline-accent-link">CC BY 4.0</a>):</p>
+    <p>If you reference, quote, or build on these experiments, figures, or empirical findings in research papers, engineering write-ups, or AI/LLM-assisted syntheses, please cite <strong>Shubham Singh</strong> using the preprint DOI or BibTeX below (licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="inline-accent-link">CC BY 4.0</a>):</p>
 
     <p><strong>Recommended Citation:</strong> Shubham Singh (2026). &ldquo;Cross-Scale Transfer of Recursive Architecture Search in Early Pretraining.&rdquo; <em>Preprints.org</em>, 202612.0079. <a href="https://doi.org/10.20944/preprints202612.0079.v1" target="_blank" rel="noopener noreferrer" class="inline-accent-link">https://doi.org/10.20944/preprints202612.0079.v1</a></p>
 

@@ -77,7 +77,6 @@ const Casual = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const [selectedBlog, setSelectedBlog] = useState(null);
-  const [blogContent, setBlogContent] = useState('');
 
   const getBlogContent = useCallback((blog) => {
     const post = blogMap[blog.id];
@@ -85,6 +84,8 @@ const Casual = () => {
       ? post.content
       : `<h2>${blog.title}</h2><p><em>Published on ${blog.date}</em></p><p>${blog.description}</p>`;
   }, []);
+
+  const blogContent = selectedBlog ? getBlogContent(selectedBlog) : '';
 
   // Sync selection with ?post=<id> or default to latest post
   useEffect(() => {
@@ -94,28 +95,24 @@ const Casual = () => {
       const found = sortedBlogPosts.find((p) => p.id === targetId);
       if (found) {
         setSelectedBlog(found);
-        setBlogContent(getBlogContent(found));
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
     }
     if (!selectedBlog && sortedBlogPosts.length > 0) {
-      const latest = sortedBlogPosts[0];
-      setSelectedBlog(latest);
-      setBlogContent(getBlogContent(latest));
+      setSelectedBlog(sortedBlogPosts[0]);
     }
-  }, [searchParams, getBlogContent, selectedBlog]);
+  }, [searchParams, selectedBlog]);
 
   const handleBlogClick = useCallback(
     (blog) => {
       setSelectedBlog(blog);
-      setBlogContent(getBlogContent(blog));
       setSearchParams({ post: String(blog.id) }, { replace: true });
       if (window.innerWidth <= 968) {
         window.scrollTo({ top: 280, behavior: 'smooth' });
       }
     },
-    [getBlogContent, setSearchParams]
+    [setSearchParams]
   );
 
   const filteredPosts = useMemo(() => {
